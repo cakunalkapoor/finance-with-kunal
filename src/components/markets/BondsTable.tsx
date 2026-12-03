@@ -12,8 +12,9 @@ import {
   type ChartView,
 } from "@/lib/chart-window";
 import { FONT_MONO } from "@/lib/utils";
-import SciFiCard, { CardHeader } from "@/components/ui/SciFiCard";
-import TrendSparkline from "@/components/markets/TrendSparkline";
+import { MarketTrend as TrendSparkline } from "./MarketCharts";
+import { MarketTableControls, QuoteDate, useMarketRows } from "./MarketTableControls";
+import { marketRowId } from "./terminal-data";
 import { ChangeStack } from "@/components/markets/StatStack";
 import RangeBar from "@/components/markets/RangeBar";
 
@@ -80,14 +81,18 @@ export default function BondsTable() {
     : [];
   const [chartView, setChartView] = useState<ChartView>("YTD");
   const view = views.includes(chartView) ? chartView : views[views.length - 1];
+  const tableName = "bond yields";
+  const controls = useMarketRows(SORTED_BOND_YIELDS, "rates", (row) => `${row.country} ${instrumentName(row.country)}`, [
+    { label: "Country", compare: (a, b) => a.country.localeCompare(b.country, "en") },
+    { label: "10Y yield: highest first", compare: (a, b) => b.yield - a.yield },
+    { label: "1W move: highest first", compare: (a, b) => (b.oneWeekMove ?? -Infinity) - (a.oneWeekMove ?? -Infinity) },
+  ]);
 
   return (
-    <SciFiCard>
-      <CardHeader
-        title="Government Bond Yields"
-        subtitle={`Refreshed ${BOND_UPDATED_AT} · latest observations, including intraday quotes · daily, monthly and yearly moves in basis points (bp) · monthly trends include historical averages`}
-      />
-      <div className="overflow-x-auto">
+    <div className="market-panel market-detail-table">
+      <div className="market-panel-head"><div><h2>Government bond yields</h2><p>Refreshed {BOND_UPDATED_AT} · latest observations, including intraday quotes · moves in basis points (bp) · monthly trends include historical averages</p></div></div>
+      <MarketTableControls name={tableName} {...controls} />
+      <div className="market-scroll-table" role="region" aria-label={tableName} tabIndex={0}>
         <table className="w-full text-xs" style={{ tableLayout: "fixed", minWidth: 620 }}>
           {/* Sized to sit two-up. 1D/1M/1Y move into one grouped cell rather
               than being dropped — see StatStack. */}
@@ -101,7 +106,7 @@ export default function BondsTable() {
           <thead>
             <tr
               style={{
-                background: "rgba(167,139,250,0.04)",
+                background: "var(--market-inset)",
                 borderBottom: "1px solid var(--color-space-border)",
               }}
             >
@@ -117,7 +122,7 @@ export default function BondsTable() {
                   }}
                 >
                   {h}
-                  {h === "10Y Yield" && <div className="mt-0.5 text-[9px] tracking-normal opacity-70">52W range</div>}
+                  {h === "10Y Yield" && <div className="mt-0.5 text-[9px] tracking-normal">52W range</div>}
                 </th>
               ))}
               <th
@@ -138,6 +143,7 @@ export default function BondsTable() {
                     <button
                       key={v}
                       onClick={() => setChartView(v)}
+                      aria-pressed={view === v}
                       className="px-1.5 py-0.5 rounded transition-all"
                       style={{
                         fontFamily: FONT_MONO,
@@ -161,18 +167,19 @@ export default function BondsTable() {
             </tr>
           </thead>
           <tbody>
-            {SORTED_BOND_YIELDS.map((bond, i) => {
+            {controls.matches.length === 0 && <tr><td colSpan={5} className="market-empty">No instruments match your filter.</td></tr>}
+            {controls.matches.map((bond, i) => {
               const requested = monthlyHorizonSlice(bond.trend, bond.asOf, view);
               const firstAvailable = requested.findIndex(value => value !== null);
               const windowed = firstAvailable < 0 ? [] : requested.slice(firstAvailable);
               const policyRate = POLICY_RATE_BY_COUNTRY.get(bond.country);
               return (
               <tr
-                key={bond.country}
+                key={bond.country} id={marketRowId("rates", bond.country)} tabIndex={-1}
                 style={{
                   borderBottom:
-                    i < SORTED_BOND_YIELDS.length - 1
-                      ? "1px solid rgba(44,38,72,0.7)"
+                    i < controls.matches.length - 1
+                      ? "1px solid var(--market-border)"
                       : "none",
                 }}
               >
@@ -226,17 +233,17 @@ export default function BondsTable() {
                     const age = asOfAgeDays(bond.asOf);
                     const stale = age > STALE_AFTER_DAYS;
                     return (
-                      <div
+                      <time className="market-row-date" dateTime={bond.asOf}
                         title={`${bond.source} · ${bond.cadence} series · observed ${formatAsOf(bond.asOf)}${WEEKLY_HISTORY_COUNTRIES.has(bond.country) ? " · trend includes weekly Investing.com history supplied as CSV" : ""}`}
                         style={{
-                          color: stale ? "#d97706" : "var(--color-text-muted)",
+                          color: stale ? "var(--market-amber)" : "var(--color-text-muted)",
                           fontFamily: FONT_MONO,
                           fontSize: "10px",
                           marginTop: "2px",
                         }}
                       >
                         {stale ? "⚠ " : ""}{formatAsOf(bond.asOf)}
-                      </div>
+                      </time>
                     );
                   })()}
                 </td>
@@ -257,6 +264,7 @@ export default function BondsTable() {
                   >
                     {policyRate ? `${policyRate.rate.toFixed(2)}%` : "—"}
                   </span>
+                  <QuoteDate asOf={policyRate?.asOf} />
                 </td>
 
                 <td className="px-4 py-3">
@@ -302,6 +310,6 @@ export default function BondsTable() {
         H/L bars show 52-week yield ranges, not bond prices. Investing.com&rsquo;s published ranges include intraday observations;
         each 52W source link gives the provider and range date. The current yield retains its own provider and observation date.
       </p>
-    </SciFiCard>
+    </div>
   );
 }

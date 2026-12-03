@@ -167,6 +167,8 @@ export interface HeatmapStock {
    *  BA.L, BRK-B). Carried through from the catalogue so a tile's link and its
    *  price can never refer to different listings. */
   yahoo?: string;
+  /** Latest available quote date in the source exchange’s calendar. */
+  asOf?: string;
   value: number;
   change: number | null;
 }

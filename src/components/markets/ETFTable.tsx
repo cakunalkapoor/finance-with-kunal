@@ -12,8 +12,9 @@ import {
   windowLabel,
   type ChartView,
 } from "@/lib/chart-window";
-import SciFiCard, { CardHeader } from "@/components/ui/SciFiCard";
-import TrendSparkline from "@/components/markets/TrendSparkline";
+import { MarketTrend as TrendSparkline } from "./MarketCharts";
+import { MarketTableControls, QuoteDate, useMarketRows } from "./MarketTableControls";
+import { marketRowId } from "./terminal-data";
 import ChartViewTabs from "@/components/markets/ChartViewTabs";
 import { ChangeStack } from "@/components/markets/StatStack";
 import RangeBar from "@/components/markets/RangeBar";
@@ -42,14 +43,18 @@ export default function ETFTable() {
   // 1W only when every row can draw it — see EquityMarketsTable.
   const views = viewsFor(ETFS.every((r) => (r.daily?.length ?? 0) >= 2));
   const headerDays = ETFS[0]?.dailyDates;
+  const tableName = "ETFs";
+  const controls = useMarketRows(ETFS, "etfs", (row) => `${row.ticker} ${row.symbol} ${row.name} ${row.listing} ${row.exposure} ${row.currency} ${row.hedged ? "hedged" : ""}`, [
+    { label: "Ticker", compare: (a, b) => a.ticker.localeCompare(b.ticker, "en") },
+    { label: "1W return: highest first", compare: (a, b) => b.weekChange - a.weekChange },
+    { label: "YTD return: highest first", compare: (a, b) => b.ytdChange - a.ytdChange },
+  ]);
 
   return (
-    <SciFiCard glow="cyan" cornerAccent>
-      <CardHeader
-        title="ETFs"
-        subtitle="16 funds · grouped by exposure, not ranked · hover a chart for the value at that point · click a ticker for the full quote on Yahoo Finance"
-      />
-      <div className="overflow-x-auto">
+    <div className="market-panel market-detail-table">
+      <div className="market-panel-head"><div><h2>ETFs</h2><p>Grouped by listing market · sorting applies within each market · Yahoo Finance closes</p></div></div>
+      <MarketTableControls name={tableName} {...controls} />
+      <div className="market-scroll-table" role="region" aria-label={tableName} tabIndex={0}>
         <table className="w-full text-xs" style={{ tableLayout: "fixed", minWidth: 620 }}>
           {/* Sized to sit two-up with the equity table. Exposure moves into the
               fund cell and the three periods share one cell, so a half-width
@@ -63,7 +68,7 @@ export default function ETFTable() {
           <thead>
             <tr
               style={{
-                background: "rgba(167,139,250,0.04)",
+                background: "var(--market-inset)",
                 borderBottom: "1px solid var(--color-space-border)",
               }}
             >
@@ -74,7 +79,7 @@ export default function ETFTable() {
                   style={TH_STYLE}
                 >
                   {h}
-                  {h === "Last" && <div className="mt-0.5 text-[9px] tracking-normal opacity-70">52W range</div>}
+                  {h === "Last" && <div className="mt-0.5 text-[9px] tracking-normal">52W range</div>}
                 </th>
               ))}
 
@@ -86,7 +91,6 @@ export default function ETFTable() {
                   style={{
                     fontSize: "9px",
                     letterSpacing: "0.05em",
-                    opacity: 0.7,
                     marginTop: "3px",
                     textTransform: "none",
                   }}
@@ -98,12 +102,13 @@ export default function ETFTable() {
           </thead>
 
           <tbody>
+            {controls.matches.length === 0 && <tr><td colSpan={4} className="market-empty">No instruments match your filter.</td></tr>}
             {GROUPS.map(({ listing, label, flag }) => {
-              const rows = ETFS.filter((e) => e.listing === listing).sort((a, b) => a.ticker.localeCompare(b.ticker, "en"));
+              const rows = controls.matches.filter((e) => e.listing === listing);
               if (rows.length === 0) return null;
 
               return [
-                <tr key={label} style={{ background: "rgba(167,139,250,0.02)" }}>
+                <tr key={label} style={{ background: "var(--market-inset)" }}>
                   <td
                     colSpan={COLUMN_COUNT}
                     className="px-4 py-2 font-semibold uppercase"
@@ -120,10 +125,10 @@ export default function ETFTable() {
 
                 ...rows.map((etf, i) => (
                   <tr
-                    key={etf.symbol}
+                    key={etf.symbol} id={marketRowId("etfs", etf.symbol)} tabIndex={-1}
                     style={{
                       borderBottom:
-                        i < rows.length - 1 ? "1px solid rgba(44,38,72,0.7)" : "none",
+                        i < rows.length - 1 ? "1px solid var(--market-border)" : "none",
                     }}
                   >
                     {/* Ticker — opens the quote on Yahoo, which is also the price source */}
@@ -161,7 +166,7 @@ export default function ETFTable() {
                         <span
                           className="rounded px-1 py-0.5"
                           style={{
-                            background: "rgba(167,139,250,0.10)",
+                            background: "var(--market-inset)",
                             color: "var(--color-text-secondary)",
                             fontFamily: FONT_MONO,
                             fontSize: "9px",
@@ -169,20 +174,20 @@ export default function ETFTable() {
                         >
                           {etf.exposure}
                         </span>
-                      {etf.hedged && (
-                        <span
-                          className="ml-1.5 rounded px-1 py-0.5"
-                          title="Currency-hedged share class — returns strip out the CAD/USD move"
-                          style={{
-                            background: "rgba(124,58,237,0.10)",
-                            color: "var(--color-neon-purple)",
-                            fontFamily: FONT_MONO,
-                            fontSize: "9px",
-                          }}
-                        >
-                          HEDGED
-                        </span>
-                      )}
+                        {etf.hedged && (
+                          <span
+                            className="ml-1.5 rounded px-1 py-0.5"
+                            title="Currency-hedged share class — returns strip out the CAD/USD move"
+                            style={{
+                              background: "var(--market-active)",
+                              color: "var(--market-amber)",
+                              fontFamily: FONT_MONO,
+                              fontSize: "9px",
+                            }}
+                          >
+                            HEDGED
+                          </span>
+                        )}
                       </div>
                     </td>
 
@@ -213,6 +218,7 @@ export default function ETFTable() {
                       >
                         {formatChange(etf.dailyChange)} 1D
                       </div>
+                      <QuoteDate asOf={etf.dailyDates?.at(-1)} />
                       <RangeBar value={etf.value} range={etf} label={`${etf.ticker} (${etf.currency})`} format={(n) => n.toFixed(2)} />
                     </td>
 
@@ -259,6 +265,6 @@ export default function ETFTable() {
         the CAD/USD move that VFV leaves in, which is most of the gap between their returns.
         {" "}52W bars show daily closing highs and lows over 52 calendar weeks, in each fund&rsquo;s quoted currency. Source: Yahoo Finance.
       </p>
-    </SciFiCard>
+    </div>
   );
 }

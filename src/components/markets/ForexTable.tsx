@@ -34,8 +34,9 @@ export default function ForexTable() {
 
   return (
     <AssetTable
+      section="currencies"
       title="Currencies"
-      subtitle="Spot rates vs USD · hover a chart for the value at that point · click a name for full detail on Investing.com"
+      subtitle="Spot rates vs USD · explore the trend for historical observations · click a name for full detail on Investing.com"
       rows={rows}
       formatTooltip={(n) => (n >= 10 ? n.toFixed(2) : n.toFixed(4))}
     />

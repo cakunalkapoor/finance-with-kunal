@@ -35,8 +35,9 @@ export default function CryptoTable() {
 
   return (
     <AssetTable
+      section="crypto"
       title="Crypto"
-      subtitle="Spot prices · USD · hover a chart for the value at that point · click a name for full detail on Investing.com"
+      subtitle="Spot prices · USD · explore the trend for historical observations · click a name for full detail on Investing.com"
       rows={rows}
       formatTooltip={formatPrice}
     />

@@ -6,10 +6,13 @@ import CryptoTable from "@/components/markets/CryptoTable";
 import ForexTable from "@/components/markets/ForexTable";
 import ETFTable from "@/components/markets/ETFTable";
 import MarketHeatmap from "@/components/markets/MarketHeatmap";
-import BriefingHero from "@/components/ui/BriefingHero";
-import Reveal from "@/components/ui/Reveal";
 import { BreadcrumbJsonLd } from "@/components/seo/JsonLd";
 import { pageMetadata } from "@/lib/seo";
+import { BOND_YIELDS, COMMODITIES, CRYPTO, DATA_UPDATED_AT, EQUITY_INDICES, ETFS, FOREX_RATES } from "@/lib/site-data";
+import MarketTerminal from "@/components/markets/MarketTerminal";
+import { MarketOverview, MarketSources, MarketVolatility } from "@/components/markets/MarketOverview";
+import { marketRowId, type MarketSearchItem } from "@/components/markets/terminal-data";
+import "./terminal.css";
 
 export const metadata = pageMetadata({
   title: "Markets",
@@ -27,66 +30,47 @@ export const metadata = pageMetadata({
   ],
 });
 
+const searchItems: MarketSearchItem[] = [
+  ...EQUITY_INDICES.map(({ name, symbol, region }) => ({ name, detail: `${symbol} · ${region === "USA" ? "United States" : region === "UK" ? "United Kingdom" : region} · Index`, href: `#${marketRowId("indices", symbol)}` })),
+  ...ETFS.map(({ name, symbol, ticker, listing }) => ({ name: ticker, detail: `${name} · ${listing} · ETF`, href: `#${marketRowId("etfs", symbol)}` })),
+  ...BOND_YIELDS.map(({ country, maturity }) => ({ name: `${country} ${maturity}`, detail: "Sovereign yield · Fixed income", href: `#${marketRowId("rates", country)}` })),
+  ...COMMODITIES.map(({ name, symbol }) => ({ name, detail: `${symbol} · Commodity futures`, href: `#${marketRowId("commodities", symbol)}` })),
+  { name: "OPEC Reference Basket", detail: "Commodity · Daily assessment", href: `#${marketRowId("commodities", "opec-basket")}` },
+  ...FOREX_RATES.map(({ name, symbol, pair }) => ({ name, detail: `${pair} · Currencies`, href: `#${marketRowId("currencies", symbol)}` })),
+  ...CRYPTO.map(({ name, symbol }) => ({ name, detail: `${symbol} · Cryptocurrency`, href: `#${marketRowId("crypto", symbol)}` })),
+];
+
+const panels = [
+  { id: "indices", label: "Global indices", Panel: EquityMarketsTable },
+  { id: "sectors", label: "Sector heatmaps", Panel: MarketHeatmap },
+  { id: "volatility", label: "Market volatility", Panel: MarketVolatility },
+  { id: "etfs", label: "ETFs", Panel: ETFTable },
+  { id: "rates", label: "Fixed income", Panel: BondsTable },
+  { id: "commodities", label: "Commodities", Panel: CommoditiesTable },
+  { id: "currencies", label: "Currencies", Panel: ForexTable },
+  { id: "crypto", label: "Cryptocurrency", Panel: CryptoTable },
+];
+
 export default function MarketsPage() {
   return (
     <>
       <BreadcrumbJsonLd items={[{ name: "Markets", path: "/markets" }]} />
-      <MarketTicker />
-
-      <div className="max-w-screen-2xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-5">
-        <BriefingHero
-          eyebrow="Markets briefing"
-          title="See the market before chasing the move."
-          description="A cross-asset view of equities, rates, commodities, currencies, crypto, and sector leadership—organized to surface direction, breadth, and risk appetite quickly."
-          accent="violet"
-          stats={[
-            { label: "Coverage", value: "6", detail: "Cross-asset views" },
-            { label: "Cadence", value: "7D", detail: "Weekly refresh" },
-            { label: "Focus", value: "360°", detail: "Global context" },
-          ]}
-        />
-
-        <Reveal>
-          <MarketHeatmap />
-        </Reveal>
-        {/* Two independently-packing columns rather than three two-up rows.
-            In a row grid every row is as tall as its taller card, so the
-            shorter one leaves dead space beneath it — ETFs (1612px) next to
-            Commodities (827px) left ~780px empty. Here each column stacks
-            flush and the split is chosen so both finish within ~100px of each
-            other: 2843px left vs 2744px right.
-
-            `items-start` is what stops the grid stretching a column to match
-            its neighbour. Below xl the two columns stack, giving the reading
-            order equities → ETFs → rates → commodities → FX → crypto.
-
-            Re-balance if a table's row count changes materially. */}
-        <div className="grid grid-cols-1 xl:grid-cols-2 gap-5 items-start">
-          <div className="space-y-5">
-            <Reveal>
-              <EquityMarketsTable />
-            </Reveal>
-            <Reveal>
-              <ETFTable />
-            </Reveal>
-          </div>
-
-          <div className="space-y-5">
-            <Reveal delay={100}>
-              <BondsTable />
-            </Reveal>
-            <Reveal delay={100}>
-              <CommoditiesTable />
-            </Reveal>
-            <Reveal>
-              <ForexTable />
-            </Reveal>
-            <Reveal>
-              <CryptoTable />
-            </Reveal>
-          </div>
+      <MarketTerminal
+        snapshot={DATA_UPDATED_AT}
+        snapshotIso={new Date(`${DATA_UPDATED_AT} UTC`).toISOString().slice(0, 10)}
+        searchItems={searchItems}
+        ticker={<MarketTicker label="1D close" scrollable />}
+      >
+        <MarketOverview />
+        <div className="market-detail-sections">
+          {panels.map(({ id, label, Panel }) => (
+            <section key={id} id={id} aria-label={label} tabIndex={-1}>
+              <Panel />
+            </section>
+          ))}
         </div>
-      </div>
+        <MarketSources />
+      </MarketTerminal>
     </>
   );
 }

@@ -3,6 +3,32 @@
 Deep reference for data sources and component internals. The quick overview is in
 [`../CLAUDE.md`](../CLAUDE.md) — read this file only when touching data or a specific component.
 
+## December 3, 2026 market snapshot
+
+The December 3 Vancouver refresh covers 13 equity indices, 16 ETFs, nine
+commodity futures, six currency series, four cryptoassets, 28 AI stocks and
+12 AI comparison indices. All ETFs and currencies have December 3 observations.
+The seven Asian equity indices and iron ore end December 2 in the saved Yahoo
+Finance feed. Crypto uses completed December 2 UTC closes. The heatmap has
+1,608 of 1,618 quotes, including 1,604 dated December 3. The remaining four
+quoted tiles retain their individual observation dates. The seventh saved
+heatmap snapshot powers the stock and sector hover line charts.
+
+Twelve 10-year yields have December 3 observations. Japan’s Ministry of Finance
+series and the paired US and Canadian yield curves end December 2. Published
+52-week ranges and the manual yield cross-checks were reread. The New York Fed
+reported a 3.89% effective rate for December 2. OPEC’s official daily feed again
+returned HTTP 403, and the verified basket assessment remains dated October 22.
+
+FRED, Bank of Canada, Statistics Canada and Eurostat were refreshed through the
+existing adapters. US weekly initial claims fell to 181,000 from a revised
+191,000. Canadian Q3 real GDP grew 0.5% quarter over quarter in the rounded
+release. Eurostat’s November HICP flash estimate eased to 3.7% year over year.
+
+The Markets terminal and Vantage AI quote previews use the site’s shared
+paper-and-green and near-black-and-lime themes. The closing quotes stay dated in
+the quote tables and previews. Markets and Vantage AI share a theme preference.
+
 ## Week ending November 27, 2026
 
 The November 27 Vancouver snapshot refreshes all 13 equity indices, 16 ETFs,
@@ -407,22 +433,28 @@ euro-area statistics. FRED remains fine for the ECB policy rates (`ECBDFR`,
   are gone; the equity table now shows 30-day realized volatility there, which IS computed from
   real closes. Don't reinstate index multiples without a provider that actually publishes them.
 
-Heatmap weekly changes are live Yahoo observations. Missing quotes are stored as `null`, rendered as
+Heatmap weekly changes use dated Yahoo Finance closes. Missing quotes are stored as `null`, rendered as
 `N/A`, and excluded from sector-return calculations; they must never default to a neutral 0% change.
 
 ---
 
 ## The heatmap pipeline
 
-Four stages, each writing an artefact the next one reads. Only stage 3 needs to run on the weekly
-refresh; stages 1–2 change only when index membership does.
+The weekly refresh runs stages 3 and 4. Stages 1 and 2 run when index membership changes.
 
 | # | Command | Reads | Writes |
 |---|---|---|---|
 | 1 | `npm run build:catalogue` | `data/index-constituents.xlsx` | `src/lib/heatmap-catalogue.json` |
 | 2 | `npm run fetch:sectors` | the catalogue | `src/lib/heatmap-sectors.json` |
 | 3 | `npm run fetch:heatmap` | the catalogue | `src/lib/heatmap-data.json` |
-| 4 | `npm run patch:heatmap` | all three | the heatmap section of `site-data.ts` |
+| 4 | `npm run patch:heatmap` | all three | the heatmap section of `site-data.ts` and `heatmap-return-history.json` |
+
+**Tile return charts** plot the one-week percentage moves from the saved heatmap snapshots.
+They include six archived publications from Oct 24 through Nov 27, 2026, with each source
+revision recorded in `heatmap-return-history.json`. The patch step adds the latest refresh
+under its newest included close date, replaces a rerun on the same date, and keeps the
+12 most recent snapshots. It uses the same sector aggregates and exchange-qualified
+symbols as the tiles. Missing quotes leave gaps and the plotted dates identify snapshots.
 
 **Membership and weights** come from `data/index-constituents.xlsx` — published index weights for all
 11 indices, so tile area is the real index weight rather than a hand-tuned estimate. Two of the

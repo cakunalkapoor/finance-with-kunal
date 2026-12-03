@@ -12,8 +12,9 @@ import {
   filterByHorizon,
   type ChartView,
 } from "@/lib/chart-window";
-import SciFiCard, { CardHeader } from "@/components/ui/SciFiCard";
-import TrendSparkline from "@/components/markets/TrendSparkline";
+import { MarketTrend as TrendSparkline } from "./MarketCharts";
+import { MarketTableControls, QuoteDate, useMarketRows } from "./MarketTableControls";
+import { marketRowId } from "./terminal-data";
 import ChartViewTabs from "@/components/markets/ChartViewTabs";
 import { ChangeStack } from "@/components/markets/StatStack";
 import RangeBar from "@/components/markets/RangeBar";
@@ -59,12 +60,14 @@ const TH_STYLE: CSSProperties = {
 
 export default function AssetTable({
   title,
+  section,
   subtitle,
   rows,
   rangeNote,
   formatTooltip = (n) => n.toFixed(2),
 }: {
   title: string;
+  section: string;
   subtitle: string;
   rows: AssetRow[];
   rangeNote?: string;
@@ -75,11 +78,18 @@ export default function AssetTable({
   // 1W only when every row can draw it — see EquityMarketsTable.
   const views = viewsFor(rows.filter((r) => !r.datedHistory).every((r) => (r.daily?.length ?? 0) >= 2));
   const headerDays = rows[0]?.dailyDates;
+  const tableName = title.toLowerCase();
+  const controls = useMarketRows(rows, section, (row) => `${row.name} ${row.key} ${row.sub}`, [
+    { label: "Name", compare: (a, b) => a.name.localeCompare(b.name, "en") },
+    { label: "1W return: highest first", compare: (a, b) => (b.weekChange ?? -Infinity) - (a.weekChange ?? -Infinity) },
+    { label: "YTD return: highest first", compare: (a, b) => b.ytdChange - a.ytdChange },
+  ]);
 
   return (
-    <SciFiCard>
-      <CardHeader title={title} subtitle={subtitle} />
-      <div className="overflow-x-auto">
+    <div className="market-panel market-detail-table">
+      <div className="market-panel-head"><div><h2>{title}</h2><p>{subtitle}</p></div></div>
+      <MarketTableControls name={tableName} {...controls} />
+      <div className="market-scroll-table" role="region" aria-label={tableName} tabIndex={0}>
         <table className="w-full text-xs" style={{ tableLayout: "fixed", minWidth: 620 }}>
           {/* Keep trend charts the same size; narrow tables scroll horizontally. */}
           <colgroup>
@@ -91,7 +101,7 @@ export default function AssetTable({
           <thead>
             <tr
               style={{
-                background: "rgba(167,139,250,0.04)",
+                background: "var(--market-inset)",
                 borderBottom: "1px solid var(--color-space-border)",
               }}
             >
@@ -102,7 +112,7 @@ export default function AssetTable({
                   style={TH_STYLE}
                 >
                   {h}
-                  {h === "Last" && <div className="mt-0.5 text-[9px] tracking-normal opacity-70">52W range</div>}
+                  {h === "Last" && <div className="mt-0.5 text-[9px] tracking-normal">52W range</div>}
                 </th>
               ))}
               <th className="px-4 py-2.5 text-left" style={TH_STYLE}>
@@ -111,7 +121,6 @@ export default function AssetTable({
                   style={{
                     fontSize: "9px",
                     letterSpacing: "0.05em",
-                    opacity: 0.7,
                     marginTop: "3px",
                     textTransform: "none",
                   }}
@@ -124,15 +133,16 @@ export default function AssetTable({
           </thead>
 
           <tbody>
-            {rows.map((row, i) => {
+            {controls.matches.length === 0 && <tr><td colSpan={4} className="market-empty">No instruments match your filter.</td></tr>}
+            {controls.matches.map((row, i) => {
               const dated = row.datedHistory ? filterByHorizon(row.datedHistory, chartView) : undefined;
               const slice = dated ? dated.map((point) => point.value) : seriesFor(chartView, row.sparkline, row.daily);
               return (
                 <tr
-                  key={row.key}
+                  key={row.key} id={marketRowId(section, row.key)} tabIndex={-1}
                   style={{
                     borderBottom:
-                      i < rows.length - 1 ? "1px solid rgba(44,38,72,0.7)" : "none",
+                      i < controls.matches.length - 1 ? "1px solid var(--market-border)" : "none",
                   }}
                 >
                   <td className="px-4 py-3">
@@ -195,6 +205,7 @@ export default function AssetTable({
                     >
                       {row.dailyChange == null ? "—" : formatChange(row.dailyChange)} 1D
                     </div>
+                    <QuoteDate asOf={row.datedHistory?.at(-1)?.date ?? row.dailyDates?.at(-1)} />
                     <RangeBar value={row.value} range={row.range52w ?? {}} label={`${row.name} (${row.sub})`}
                       format={formatTooltip} missingReason={row.rangeUnavailableReason} />
                   </td>
@@ -228,6 +239,6 @@ export default function AssetTable({
       <p className="border-t px-4 py-3 text-[10px] leading-5" style={{ color: "var(--color-text-muted)", borderColor: "var(--color-space-border)" }}>
         {rangeNote ?? "52W bars show daily closing highs and lows over 52 calendar weeks, in the row’s quoted units. Source: Yahoo Finance. A full range is shown as unavailable when it cannot be verified."}
       </p>
-    </SciFiCard>
+    </div>
   );
 }

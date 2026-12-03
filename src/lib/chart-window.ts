@@ -52,8 +52,8 @@ const FIXED_MONTHS: Record<Exclude<TimeHorizon, "YTD">, number> = {
 };
 
 /** Last data point's date. Falls back to today if DATA_UPDATED_AT is reformatted. */
-function lastPointDate(): Date {
-  const parsed = new Date(DATA_UPDATED_AT);
+function lastPointDate(asOf?: string): Date {
+  const parsed = new Date(asOf ? `${asOf}T00:00:00Z` : DATA_UPDATED_AT);
   return Number.isNaN(parsed.getTime()) ? new Date() : parsed;
 }
 
@@ -101,13 +101,13 @@ const MONTH_YEAR = new Intl.DateTimeFormat("en-US", {
 
 /** Date of point `i` within a slice of `length`, counting weeks back from the
  *  last data point. Approximate by design — see the note at the top. */
-export function pointDate(i: number, length: number): Date {
-  const last = lastPointDate();
+export function pointDate(i: number, length: number, asOf?: string): Date {
+  const last = lastPointDate(asOf);
   return new Date(last.getTime() - (length - 1 - i) * WEEK_MS);
 }
 
-export function pointLabel(i: number, length: number): string {
-  return MONTH_YEAR.format(pointDate(i, length));
+export function pointLabel(i: number, length: number, asOf?: string): string {
+  return MONTH_YEAR.format(pointDate(i, length, asOf));
 }
 
 /* ── The 1W window ──────────────────────────────────────────────────────────
@@ -171,10 +171,11 @@ export function seriesFor<T>(
 export function labelsFor(
   view: ChartView,
   length: number,
-  dailyDates?: readonly string[] | null
+  dailyDates?: readonly string[] | null,
+  asOf?: string,
 ): string[] {
   if (view === "1W") return (dailyDates ?? []).map((d) => dayLabel(d));
-  return Array.from({ length }, (_, i) => pointLabel(i, length));
+  return Array.from({ length }, (_, i) => pointLabel(i, length, asOf));
 }
 
 /* ── Monthly series (bond yield trends) ────────────────────────────────────

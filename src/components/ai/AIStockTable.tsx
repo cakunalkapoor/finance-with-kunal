@@ -23,8 +23,9 @@ import TrendSparkline from "@/components/markets/TrendSparkline";
 import ChartViewTabs from "@/components/markets/ChartViewTabs";
 import { ChangeStack } from "@/components/markets/StatStack";
 import RangeBar from "@/components/markets/RangeBar";
+import { MarketQuoteDetails, MarketQuotePopover, useMarketQuotePopover } from "@/components/markets/MarketQuotePreview";
 import type { CSSProperties } from "react";
-import type { AIStockLayer } from "@/types";
+import type { AIStock, AIStockLayer } from "@/types";
 
 const TH_STYLE: CSSProperties = {
   color: "var(--color-text-muted)",
@@ -61,6 +62,7 @@ const COLUMN_COUNT = 4;
 
 export default function AIStockTable() {
   const [chartView, setChartView] = useState<ChartView>("YTD");
+  const preview = useMarketQuotePopover<AIStock>();
 
   /* All 40 /ai series sit on one shared daily grid, so availability is a single
      question rather than a per-row one. */
@@ -70,7 +72,7 @@ export default function AIStockTable() {
     <SciFiCard glow="cyan" cornerAccent>
       <CardHeader
         title="The AI stack, priced"
-        subtitle={`${AI_STOCKS.length} listings · all prices and returns in USD · grouped by layer, not sector · not ranked · hover a chart for the value at that point · close of ${AI_STOCKS_ASOF}`}
+        subtitle={`${AI_STOCKS.length} listings · all prices and returns in USD · grouped by layer, not sector · not ranked · hover or select a ticker for a quote preview · close of ${AI_STOCKS_ASOF}`}
       />
       <div className="overflow-x-auto">
         <table className="w-full text-xs" style={{ tableLayout: "fixed", minWidth: 620 }}>
@@ -182,36 +184,25 @@ export default function AIStockTable() {
                       }}
                     >
                       <td className="px-4 py-3">
-                        <a
-                          href={yahooSymbolUrl(stock.symbol)}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          title={`${stock.ticker} on Yahoo Finance`}
-                          className="group inline-flex items-center gap-1 font-semibold text-[var(--color-text-primary)] transition-colors hover:text-[var(--color-neon-cyan)]"
-                        >
-                          <span
-                            className="underline-offset-2 group-hover:underline"
-                            style={{ fontFamily: FONT_MONO }}
-                          >
-                            {stock.ticker}
-                          </span>
-                          <ArrowUpRight
-                            size={11}
-                            strokeWidth={2.5}
-                            className="opacity-35 transition-opacity group-hover:opacity-100"
-                            aria-hidden
-                          />
-                        </a>
                         <div
-                          className="flex items-center gap-1"
-                          style={{
-                            color: "var(--color-text-muted)",
-                            fontFamily: FONT_MONO,
-                            fontSize: "10px",
-                          }}
+                          onPointerEnter={(event) => { if (event.pointerType === "mouse") preview.show(stock, event.currentTarget); }}
+                          onPointerLeave={preview.leave}
                         >
-                          <span title={stock.country}>{stock.flag}</span>
-                          <span className="truncate">{stock.company}</span>
+                          <div className="market-quote-trigger-group">
+                            <button type="button" className="market-quote-trigger" style={{ fontFamily: FONT_MONO }}
+                              aria-label={`Preview ${stock.ticker} · ${stock.company}`}
+                              aria-haspopup="dialog" aria-controls={preview.id}
+                              aria-expanded={preview.active?.quote.symbol === stock.symbol}
+                              onClick={(event) => preview.show(stock, event.currentTarget, true)}>{stock.ticker}</button>
+                            <a href={yahooSymbolUrl(stock.symbol)} target="_blank" rel="noopener noreferrer"
+                              className="market-quote-source-link" aria-label={`${stock.ticker} on Yahoo Finance`}
+                              title={`${stock.ticker} on Yahoo Finance`}><ArrowUpRight size={13} aria-hidden="true" /></a>
+                          </div>
+                          <div className="flex items-center gap-1"
+                            style={{ color: "var(--color-text-muted)", fontFamily: FONT_MONO, fontSize: "10px" }}>
+                            <span title={stock.country}>{stock.flag}</span>
+                            <span className="truncate">{stock.company}</span>
+                          </div>
                         </div>
                       </td>
 
@@ -279,6 +270,14 @@ export default function AIStockTable() {
           </tbody>
         </table>
       </div>
+
+      <MarketQuotePopover preview={preview} renderQuote={(stock, headingId, close) =>
+        <MarketQuoteDetails quote={stock} name={stock.company}
+          subtitle={`${stock.ticker} · ${stock.country} · Listed in ${stock.listingCurrency}`}
+          asOf={AI_STOCKS_ASOF} asOfLabel="USD snapshot" headingId={headingId}
+          href={yahooSymbolUrl(stock.symbol)} close={close}
+          format={(value) => `$${value.toFixed(2)}`} historyLabel="3M closing history · USD"
+          source="Yahoo Finance · closes converted to USD" />} />
 
       <p
         className="px-4 py-3 leading-5"

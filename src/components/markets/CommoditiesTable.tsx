@@ -53,6 +53,7 @@ export default function CommoditiesTable() {
 
   return (
     <AssetTable
+      section="commodities"
       title="Commodities"
       subtitle="Futures and physical basket prices · OPEC uses published daily basket assessments · each quote retains its own observation date"
       rangeNote={`52W bars cover 52 calendar weeks. Futures: Yahoo Finance daily closes. OPEC: daily basket-price assessments from the site owner’s supplied export, through ${latest.asOf}, in USD/bbl.`}

@@ -16,14 +16,15 @@ const marketItems: TickerItem[] = [
   })),
 ].sort((a, b) => a.label.localeCompare(b.label, "en"));
 
-export default function MarketTicker({ items = marketItems, label }: {
+export default function MarketTicker({ items = marketItems, label, scrollable = false }: {
   items?: readonly TickerItem[];
   label?: string;
+  scrollable?: boolean;
 }) {
   if (items.length === 0) return null;
 
   // Double for seamless loop
-  const doubled = [...items, ...items];
+  const displayed = scrollable ? items : [...items, ...items];
 
   return (
     <section
@@ -35,9 +36,9 @@ export default function MarketTicker({ items = marketItems, label }: {
           {label}
         </span>
       )}
-      <div className="ticker-mask min-w-0 flex-1 overflow-hidden">
-        <div className="ticker-track flex w-max" style={{ animationDuration: `${items.length * 2.5}s` }}>
-          {doubled.map((item, i) => (
+      <div className={scrollable ? "market-ticker-scroll min-w-0 flex-1" : "ticker-mask min-w-0 flex-1 overflow-hidden"} tabIndex={scrollable ? 0 : undefined} role={scrollable ? "region" : undefined} aria-label={scrollable ? "Market ticker quotations" : undefined}>
+        <div className={scrollable ? "flex w-max" : "ticker-track flex w-max"} style={scrollable ? undefined : { animationDuration: `${items.length * 2.5}s` }}>
+          {displayed.map((item, i) => (
             <div
               key={i}
               aria-hidden={i >= items.length || undefined}

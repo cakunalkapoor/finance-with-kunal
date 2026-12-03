@@ -12,20 +12,22 @@ import {
   windowLabel,
   type ChartView,
 } from "@/lib/chart-window";
-import SciFiCard, { CardHeader } from "@/components/ui/SciFiCard";
-import TrendSparkline from "@/components/markets/TrendSparkline";
+import { MarketTrend as TrendSparkline } from "./MarketCharts";
+import { MarketTableControls, QuoteDate, useMarketRows } from "./MarketTableControls";
+import { marketRowId } from "./terminal-data";
+import { MarketIndexPreview, MarketQuotePopover, useMarketQuotePopover } from "./MarketQuotePreview";
+import type { IndexQuote } from "@/types";
 import ChartViewTabs from "@/components/markets/ChartViewTabs";
 import { ChangeStack } from "@/components/markets/StatStack";
 import RangeBar from "@/components/markets/RangeBar";
 
-// P/E cell — shows current P/E and % variance from 10-year average.
 function VolCell({ value }: { value?: number }) {
   if (value == null) {
     return (
       <span style={{ color: "var(--color-text-muted)", fontFamily: FONT_MONO }}>—</span>
     );
   }
-  const color = value < 15 ? "#34d399" : value < 25 ? "#f59e0b" : "#fb7185";
+  const color = value < 15 ? "var(--market-up)" : value < 25 ? "var(--market-amber)" : "var(--market-down)";
   const bg =
     value < 15
       ? "rgba(52,211,153,0.11)"
@@ -70,16 +72,20 @@ export default function EquityMarketsTable() {
      dates; this is the same order of approximation the weekly labels already
      make, and it is stated to the day rather than the month. */
   const headerDays = SORTED_EQUITY_INDICES[0]?.dailyDates;
+  const tableName = "indices";
+  const preview = useMarketQuotePopover<IndexQuote>();
+  const controls = useMarketRows(SORTED_EQUITY_INDICES, "indices", (row) => `${row.name} ${row.symbol} ${marketName(row.region)}`, [
+    { label: "Region", compare: (a, b) => marketName(a.region).localeCompare(marketName(b.region), "en") },
+    { label: "1W return: highest first", compare: (a, b) => b.weekChange - a.weekChange },
+    { label: "YTD return: highest first", compare: (a, b) => b.ytdChange - a.ytdChange },
+    { label: "30D volatility: highest first", compare: (a, b) => (b.realizedVol ?? -Infinity) - (a.realizedVol ?? -Infinity) },
+  ]);
 
   return (
-    <SciFiCard glow="cyan" cornerAccent>
-      <CardHeader
-        title="Global Equity Markets"
-        // Counted from the data, not written out — the hardcoded "11" went
-        // stale the moment an index was added.
-        subtitle={`${SORTED_EQUITY_INDICES.length} Major Indices · 30d realized volatility · click an index for full detail on Investing.com`}
-      />
-      <div className="overflow-x-auto">
+    <div className="market-panel market-detail-table">
+      <div className="market-panel-head"><div><h2>Global indices</h2><p>Yahoo Finance closes and 52-week closing ranges · details on Investing.com</p></div></div>
+      <MarketTableControls name={tableName} {...controls} />
+      <div className="market-scroll-table" role="region" aria-label={tableName} tabIndex={0}>
         <table className="w-full text-xs" style={{ tableLayout: "fixed", minWidth: 620 }}>
           {/* Sized to sit two-up with the ETF table. Nine columns don't fit a
               half-width card, so related metrics share a cell instead of being
@@ -102,19 +108,19 @@ export default function EquityMarketsTable() {
           <thead>
             <tr
               style={{
-                background: "rgba(167,139,250,0.04)",
+                background: "var(--market-inset)",
                 borderBottom: "1px solid var(--color-space-border)",
               }}
             >
               <th className="px-4 py-2.5 text-left font-semibold tracking-widest uppercase" style={TH_STYLE}>Index</th>
               <th className="px-4 py-2.5 text-left font-semibold tracking-widest uppercase" style={TH_STYLE}>
                 <div>Last</div>
-                <div style={{ fontSize: "9px", letterSpacing: "0.05em", opacity: 0.7, marginTop: "1px" }}>52W range</div>
+                <div style={{ fontSize: "9px", letterSpacing: "0.05em", marginTop: "1px" }}>52W range</div>
               </th>
               <th className="px-4 py-2.5 text-left font-semibold tracking-widest uppercase" style={TH_STYLE}>Change</th>
               <th className="px-4 py-2.5 text-left font-semibold tracking-widest uppercase" style={TH_STYLE}>
                 <div>Volatility</div>
-                <div style={{ fontSize: "9px", letterSpacing: "0.05em", opacity: 0.7, marginTop: "1px" }}>30d realized</div>
+                <div style={{ fontSize: "9px", letterSpacing: "0.05em", marginTop: "1px" }}>30d realized</div>
               </th>
 
               {/* Chart column with the shared 1W / 3M / 6M / YTD / 2Y / 3Y toggle */}
@@ -125,7 +131,6 @@ export default function EquityMarketsTable() {
                   style={{
                     fontSize: "9px",
                     letterSpacing: "0.05em",
-                    opacity: 0.7,
                     marginTop: "3px",
                     textTransform: "none",
                   }}
@@ -137,36 +142,33 @@ export default function EquityMarketsTable() {
           </thead>
 
           <tbody>
-            {SORTED_EQUITY_INDICES.map((idx, i) => {
+            {controls.matches.length === 0 && <tr><td colSpan={5} className="market-empty">No instruments match your filter.</td></tr>}
+            {controls.matches.map((idx, i) => {
               return (
                 <tr
-                  key={idx.symbol}
+                  key={idx.symbol} id={marketRowId("indices", idx.symbol)} tabIndex={-1}
                   style={{
-                    borderBottom: i < SORTED_EQUITY_INDICES.length - 1
-                      ? "1px solid rgba(44,38,72,0.7)"
+                    borderBottom: i < controls.matches.length - 1
+                      ? "1px solid var(--market-border)"
                       : "none",
                   }}
                 >
-                  {/* Name — opens the index page on Investing.com */}
                   <td className="px-4 py-3">
                     <div className="flex items-center gap-2">
-                      <span className="text-base">{idx.flag}</span>
+                      <span className="text-base" aria-hidden="true">{idx.flag}</span>
                       <div>
-                        <a
-                          href={INVESTING_INDEX_URL[idx.symbol]}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          title={`${idx.name} on Investing.com`}
-                          className="group inline-flex items-center gap-1 font-semibold text-[var(--color-text-primary)] transition-colors hover:text-[var(--color-neon-cyan)]"
-                        >
-                          <span className="underline-offset-2 group-hover:underline">{idx.name}</span>
-                          <ArrowUpRight
-                            size={11}
-                            strokeWidth={2.5}
-                            className="opacity-35 transition-opacity group-hover:opacity-100"
-                            aria-hidden
-                          />
-                        </a>
+                        <div className="market-quote-trigger-group">
+                          <button type="button" className="market-quote-trigger"
+                            aria-haspopup="dialog" aria-controls={preview.id}
+                            aria-expanded={preview.active?.quote.symbol === idx.symbol}
+                            onPointerEnter={(event) => { if (event.pointerType === "mouse") preview.show(idx, event.currentTarget); }}
+                            onPointerLeave={preview.leave}
+                            onClick={(event) => preview.show(idx, event.currentTarget, true)}>{idx.name}</button>
+                          {INVESTING_INDEX_URL[idx.symbol] && <a
+                            href={INVESTING_INDEX_URL[idx.symbol]} target="_blank" rel="noopener noreferrer"
+                            className="market-quote-source-link" aria-label={`${idx.name} on Investing.com`}
+                            title={`${idx.name} on Investing.com`}><ArrowUpRight size={13} aria-hidden="true" /></a>}
+                        </div>
                         <div style={{ color: "var(--color-text-muted)", fontFamily: FONT_MONO, fontSize: "10px" }}>
                           {idx.region}
                         </div>
@@ -182,6 +184,7 @@ export default function EquityMarketsTable() {
                     <div className={getChangeColor(idx.dailyChange)} style={{ fontSize: "10px", fontFamily: FONT_MONO }}>
                       {formatChange(idx.dailyChange)} 1D
                     </div>
+                    <QuoteDate asOf={idx.dailyDates?.at(-1)} />
                     <div>
                       <RangeBar value={idx.value} range={idx} label={idx.name} />
                     </div>
@@ -225,6 +228,8 @@ export default function EquityMarketsTable() {
           </tbody>
         </table>
       </div>
-    </SciFiCard>
+      <MarketQuotePopover preview={preview} renderQuote={(quote, headingId, close) =>
+        <MarketIndexPreview quote={quote} headingId={headingId} href={INVESTING_INDEX_URL[quote.symbol]} close={close} />} />
+    </div>
   );
 }
