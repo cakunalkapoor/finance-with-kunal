@@ -1,5 +1,5 @@
 {
-  "reviewedAt": "2026-11-27",
+  "reviewedAt": "2026-12-06",
   "indicators": [
     {
       "id": "my-gdp",
@@ -82,8 +82,8 @@
       ],
       "context": "Real GDP growth measures output rather than price changes. Check the displayed annual or quarterly basis before comparing countries.",
       "sourceUrl": "https://open.dosm.gov.my/data-catalogue/gdp_qtr_real",
-      "reviewedAt": "2026-11-27",
-      "description": "Real GDP at constant 2015 prices, change from the same quarter a year earlier; not seasonally adjusted. Source: Department of Statistics Malaysia; CC BY 4.0. Reviewed 2026-11-27.",
+      "reviewedAt": "2026-12-06",
+      "description": "Real GDP at constant 2015 prices, change from the same quarter a year earlier; not seasonally adjusted. Source: Department of Statistics Malaysia; CC BY 4.0. Reviewed 2026-12-06.",
       "apiUrl": "https://storage.dosm.gov.my/gdp/gdp_qtr_real.csv",
       "observationLabels": {
         "2022-10": "Q4 2022",
@@ -317,8 +317,8 @@
       ],
       "context": "This annual inflation rate compares consumer prices with the same month a year earlier. A lower rate means prices are rising more slowly; it does not necessarily mean prices fell.",
       "sourceUrl": "https://open.dosm.gov.my/data-catalogue/cpi_headline_inflation",
-      "reviewedAt": "2026-11-27",
-      "description": "National all-items CPI, percentage change from the same month a year earlier. Source: Department of Statistics Malaysia; CC BY 4.0. Reviewed 2026-11-27.",
+      "reviewedAt": "2026-12-06",
+      "description": "National all-items CPI, percentage change from the same month a year earlier. Source: Department of Statistics Malaysia; CC BY 4.0. Reviewed 2026-12-06.",
       "apiUrl": "https://storage.dosm.gov.my/cpi/cpi_2d_inflation.csv"
     },
     {
@@ -530,8 +530,8 @@
       ],
       "context": "This is a survey-based unemployment rate. Population coverage, seasonal adjustment and reference windows can differ between countries.",
       "sourceUrl": "https://open.dosm.gov.my/data-catalogue/lfs_month",
-      "reviewedAt": "2026-11-27",
-      "description": "National Labour Force Survey unemployment rate, not seasonally adjusted. Population weights change from the 2010 Census to the 2020 Census from 2025, creating a potential break in the history. Source: Department of Statistics Malaysia; CC BY 4.0. Reviewed 2026-11-27.",
+      "reviewedAt": "2026-12-06",
+      "description": "National Labour Force Survey unemployment rate, not seasonally adjusted. Population weights change from the 2010 Census to the 2020 Census from 2025, creating a potential break in the history. Source: Department of Statistics Malaysia; CC BY 4.0. Reviewed 2026-12-06.",
       "apiUrl": "https://storage.dosm.gov.my/labour/lfs_month.csv"
     },
     {
@@ -541,12 +541,12 @@
       "flag": "🇧🇷",
       "category": "growth",
       "unit": "% YoY",
-      "value": 2.0,
-      "previousValue": 1.8,
-      "change": 0.2,
-      "direction": "up",
+      "value": 1.1,
+      "previousValue": 2.4,
+      "change": -1.3,
+      "direction": "down",
       "isPositiveGood": true,
-      "period": "Q2 2026",
+      "period": "Q3 2026",
       "timeSeries": [
         {
           "date": "2022-10",
@@ -594,25 +594,29 @@
         },
         {
           "date": "2025-07",
-          "value": 1.8
+          "value": 2.4
         },
         {
           "date": "2025-10",
-          "value": 1.8
+          "value": 2.2
         },
         {
           "date": "2026-01",
-          "value": 1.8
+          "value": 2.4
         },
         {
           "date": "2026-04",
-          "value": 2.0
+          "value": 2.4
+        },
+        {
+          "date": "2026-07",
+          "value": 1.1
         }
       ],
       "context": "Real GDP growth measures output rather than price changes. Check the displayed annual or quarterly basis before comparing countries.",
       "sourceUrl": "https://sidra.ibge.gov.br/tabela/5932",
-      "reviewedAt": "2026-11-27",
-      "description": "Real GDP at market prices, quarterly volume growth compared with the same quarter a year earlier; not seasonally adjusted. This is neither accumulated year-to-date nor rolling four-quarter growth. Source: IBGE / SIDRA. Reviewed 2026-11-27.",
+      "reviewedAt": "2026-12-06",
+      "description": "Real GDP at market prices, quarterly volume growth compared with the same quarter a year earlier; not seasonally adjusted. This is neither accumulated year-to-date nor rolling four-quarter growth. Source: IBGE / SIDRA. Reviewed 2026-12-06.",
       "apiUrl": "https://apisidra.ibge.gov.br/values/t/5932/n1/all/v/6561/p/last%2016/c11255/90707",
       "observationLabels": {
         "2022-10": "Q4 2022",
@@ -629,7 +633,8 @@
         "2025-07": "Q3 2025",
         "2025-10": "Q4 2025",
         "2026-01": "Q1 2026",
-        "2026-04": "Q2 2026"
+        "2026-04": "Q2 2026",
+        "2026-07": "Q3 2026"
       }
     },
     {
@@ -797,8 +802,8 @@
       ],
       "context": "This annual inflation rate compares consumer prices with the same month a year earlier. A lower rate means prices are rising more slowly; it does not necessarily mean prices fell.",
       "sourceUrl": "https://sidra.ibge.gov.br/tabela/7060",
-      "reviewedAt": "2026-11-27",
-      "description": "IPCA all-items consumer inflation, accumulated change over the preceding 12 months, national Brazil aggregate. Source: IBGE / SIDRA. Reviewed 2026-11-27.",
+      "reviewedAt": "2026-12-06",
+      "description": "IPCA all-items consumer inflation, accumulated change over the preceding 12 months, national Brazil aggregate. Source: IBGE / SIDRA. Reviewed 2026-12-06.",
       "apiUrl": "https://apisidra.ibge.gov.br/values/t/7060/n1/all/v/2265/p/last%2037/c315/7169"
     },
     {
@@ -966,8 +971,8 @@
       ],
       "context": "This is a survey-based unemployment rate. Population coverage, seasonal adjustment and reference windows can differ between countries.",
       "sourceUrl": "https://sidra.ibge.gov.br/tabela/6381",
-      "reviewedAt": "2026-11-27",
-      "description": "National Continuous PNAD unemployment rate, people aged 14+, not seasonally adjusted. Each monthly release describes the three-month moving quarter ending in that month. Source: IBGE / SIDRA. Reviewed 2026-11-27.",
+      "reviewedAt": "2026-12-06",
+      "description": "National Continuous PNAD unemployment rate, people aged 14+, not seasonally adjusted. Each monthly release describes the three-month moving quarter ending in that month. Source: IBGE / SIDRA. Reviewed 2026-12-06.",
       "apiUrl": "https://apisidra.ibge.gov.br/values/t/6381/n1/all/v/4099/p/last%2037",
       "observationLabels": {
         "2023-10": "Aug–Oct 2023 (3-month average)",
@@ -1060,12 +1065,12 @@
       "flag": "🇻🇳",
       "category": "inflation",
       "unit": "% YoY",
-      "value": 5.09,
-      "previousValue": 5.08,
-      "change": 0.01,
-      "direction": "up",
+      "value": 3.14,
+      "previousValue": 5.09,
+      "change": -1.95,
+      "direction": "down",
       "isPositiveGood": false,
-      "period": "Oct 2026",
+      "period": "Nov 2026",
       "timeSeries": [
         {
           "date": "2026-08",
@@ -1078,12 +1083,16 @@
         {
           "date": "2026-10",
           "value": 5.09
+        },
+        {
+          "date": "2026-11",
+          "value": 3.14
         }
       ],
       "context": "This annual inflation rate compares consumer prices with the same month a year earlier. A lower rate means prices are rising more slowly; it does not necessarily mean prices fell.",
-      "sourceUrl": "https://www.nso.gov.vn/bai-top/2026/11/bao-cao-tinh-hinh-kinh-te-xa-hoi-thang-muoi-va-10-thang-nam-2026/",
-      "reviewedAt": "2026-11-06",
-      "description": "All-items CPI, percentage change from the same month a year earlier. This is not the year-to-date average inflation rate. Source: National Statistics Office of Vietnam. Reviewed 2026-11-06.",
+      "sourceUrl": "https://www.nso.gov.vn/wp-content/uploads/2026/12/Thang-11.2026_EN-final.pdf",
+      "reviewedAt": "2026-12-06",
+      "description": "All-items CPI, percentage change from the same month a year earlier. This is not the year-to-date average inflation rate. Source: National Statistics Office of Vietnam. Reviewed 2026-12-06.",
       "sourceReferences": [
         {
           "label": "August 2026 CPI release",
@@ -1098,9 +1107,14 @@
           "label": "October 2026 CPI release",
           "url": "https://www.nso.gov.vn/bai-top/2026/11/bao-cao-tinh-hinh-kinh-te-xa-hoi-thang-muoi-va-10-thang-nam-2026/",
           "releaseDate": "2026-11-03"
+        },
+        {
+          "label": "November 2026 national CPI release",
+          "url": "https://www.nso.gov.vn/wp-content/uploads/2026/12/Thang-11.2026_EN-final.pdf",
+          "releaseDate": "2026-12-03"
         }
       ],
-      "historyNote": "Limited history · 3 verified observations from the cited releases."
+      "historyNote": "Limited history · 4 verified observations from the cited releases."
     },
     {
       "id": "vn-unemployment",
@@ -1207,12 +1221,12 @@
       "flag": "🇮🇩",
       "category": "inflation",
       "unit": "% YoY",
-      "value": 3.23,
-      "previousValue": 3.28,
-      "change": -0.05,
+      "value": 3.01,
+      "previousValue": 3.23,
+      "change": -0.22,
       "direction": "down",
       "isPositiveGood": false,
-      "period": "Oct 2026",
+      "period": "Nov 2026",
       "timeSeries": [
         {
           "date": "2026-08",
@@ -1225,12 +1239,16 @@
         {
           "date": "2026-10",
           "value": 3.23
+        },
+        {
+          "date": "2026-11",
+          "value": 3.01
         }
       ],
       "context": "This annual inflation rate compares consumer prices with the same month a year earlier. A lower rate means prices are rising more slowly; it does not necessarily mean prices fell.",
-      "sourceUrl": "https://ppid.bps.go.id/?mfd=0000",
-      "reviewedAt": "2026-11-06",
-      "description": "National headline all-items CPI inflation, change from the same month a year earlier; 2022 reference base. This national aggregate is not a provincial CPI reading. Source: BPS–Statistics Indonesia. Reviewed 2026-11-06.",
+      "sourceUrl": "https://www.bi.go.id/en/publikasi/ruang-media/news-release/Pages/sp_2826226.aspx",
+      "reviewedAt": "2026-12-06",
+      "description": "National headline all-items CPI inflation, change from the same month a year earlier; 2022 reference base. This national aggregate is not a provincial CPI reading. Source: BPS–Statistics Indonesia via Bank Indonesia. Reviewed 2026-12-06.",
       "sourceReferences": [
         {
           "label": "August 2026 national CPI release",
@@ -1246,9 +1264,14 @@
           "label": "October 2026 national CPI release",
           "url": "https://ppid.bps.go.id/?mfd=0000",
           "releaseDate": "2026-11-02"
+        },
+        {
+          "label": "November 2026 national CPI release",
+          "url": "https://www.bi.go.id/en/publikasi/ruang-media/news-release/Pages/sp_2826226.aspx",
+          "releaseDate": "2026-12-01"
         }
       ],
-      "historyNote": "Limited history · 3 verified observations from the cited releases."
+      "historyNote": "Limited history · 4 verified observations from the cited releases."
     },
     {
       "id": "id-unemployment",

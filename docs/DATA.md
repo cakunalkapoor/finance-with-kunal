@@ -3,6 +3,31 @@
 Deep reference for data sources and component internals. The quick overview is in
 [`../CLAUDE.md`](../CLAUDE.md) — read this file only when touching data or a specific component.
 
+## Week ending December 4, 2026
+
+The December 6 Vancouver refresh uses December 4 closes for all 13 equity
+indices, 16 ETFs, nine commodity futures, six currency series, 28 AI stocks and
+12 AI comparison indices. The four crypto series use December 4 UTC closes.
+The heatmap has quotes for 1,607 of 1,618 constituents, with 1,603 dated
+December 4. The weekly commentary and Market Brief use the saved returns.
+
+Twelve sovereign yields end December 4. The Japan Ministry of Finance series
+and the paired US and Canadian official yield curves end December 3. The
+New York Fed reported a 3.89% effective rate for December 3. The RBI raised its
+repo rate by 50 basis points to 6.00% on December 4. OPEC returned HTTP 403 and
+the basket retains its verified October 22 assessment.
+
+The November US and Canadian labour releases are reflected in the homepage and
+Economy dashboard. US payrolls fell by 6,000 and Canadian employment rose by
+about 24,000. India’s July–September GDP grew 7.9% YoY. The refresh also includes
+November PMIs, all 17 international indicators, six emerging-economy API checks,
+and official November inflation readings for Vietnam and Indonesia.
+
+Vantage AI updates Census BTOS cycle 202624, released December 3. Its reference
+period is November 2–15 and collection ran November 16–29. Current use is 24.6%
+and expected use is 28.3%. Challenger counted 20,992 November job-cut
+announcements citing AI out of 75,321 announced cuts.
+
 ## December 3, 2026 market snapshot
 
 The December 3 Vancouver refresh covers 13 equity indices, 16 ETFs, nine

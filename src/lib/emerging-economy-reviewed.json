@@ -1,5 +1,5 @@
 {
-  "reviewedAt": "2026-11-27",
+  "reviewedAt": "2026-12-06",
   "indicators": [
     {
       "id": "vn-gdp",
@@ -57,6 +57,10 @@
         {
           "date": "2026-10",
           "value": 5.09
+        },
+        {
+          "date": "2026-11",
+          "value": 3.14
         }
       ],
       "sourceReferences": [
@@ -73,11 +77,16 @@
           "label": "October 2026 CPI release",
           "url": "https://www.nso.gov.vn/bai-top/2026/11/bao-cao-tinh-hinh-kinh-te-xa-hoi-thang-muoi-va-10-thang-nam-2026/",
           "releaseDate": "2026-11-03"
+        },
+        {
+          "label": "November 2026 national CPI release",
+          "url": "https://www.nso.gov.vn/wp-content/uploads/2026/12/Thang-11.2026_EN-final.pdf",
+          "releaseDate": "2026-12-03"
         }
       ],
-      "sourceUrl": "https://www.nso.gov.vn/bai-top/2026/11/bao-cao-tinh-hinh-kinh-te-xa-hoi-thang-muoi-va-10-thang-nam-2026/",
-      "historyNote": "Limited history · 3 verified observations from the cited releases.",
-      "reviewedAt": "2026-11-06"
+      "sourceUrl": "https://www.nso.gov.vn/wp-content/uploads/2026/12/Thang-11.2026_EN-final.pdf",
+      "historyNote": "Limited history · 4 verified observations from the cited releases.",
+      "reviewedAt": "2026-12-06"
     },
     {
       "id": "vn-unemployment",
@@ -167,7 +176,7 @@
       "unit": "% YoY",
       "frequency": "monthly",
       "definition": "National headline all-items CPI inflation, change from the same month a year earlier; 2022 reference base. This national aggregate is not a provincial CPI reading.",
-      "provider": "BPS–Statistics Indonesia",
+      "provider": "BPS–Statistics Indonesia via Bank Indonesia",
       "observations": [
         {
           "date": "2026-08",
@@ -180,6 +189,10 @@
         {
           "date": "2026-10",
           "value": 3.23
+        },
+        {
+          "date": "2026-11",
+          "value": 3.01
         }
       ],
       "sourceReferences": [
@@ -197,11 +210,16 @@
           "label": "October 2026 national CPI release",
           "url": "https://ppid.bps.go.id/?mfd=0000",
           "releaseDate": "2026-11-02"
+        },
+        {
+          "label": "November 2026 national CPI release",
+          "url": "https://www.bi.go.id/en/publikasi/ruang-media/news-release/Pages/sp_2826226.aspx",
+          "releaseDate": "2026-12-01"
         }
       ],
-      "sourceUrl": "https://ppid.bps.go.id/?mfd=0000",
-      "historyNote": "Limited history · 3 verified observations from the cited releases.",
-      "reviewedAt": "2026-11-06"
+      "sourceUrl": "https://www.bi.go.id/en/publikasi/ruang-media/news-release/Pages/sp_2826226.aspx",
+      "historyNote": "Limited history · 4 verified observations from the cited releases.",
+      "reviewedAt": "2026-12-06"
     },
     {
       "id": "id-unemployment",

@@ -110,7 +110,7 @@ export default function AIPage() {
           stats={[
             { label: "2026 capex", value: figure(AI_CAPEX_CONTEXT, "capex-total"), detail: "Company-wide · four hyperscalers" },
             { label: "Q3 VC share", value: figure(AI_PRIVATE_CAPITAL, "ai-share"), detail: "Oct 2 global snapshot" },
-            { label: "AI job cuts", value: figure(AI_LABOUR, "leading-reason"), detail: "October employer attribution" },
+            { label: "AI job cuts", value: figure(AI_LABOUR, "leading-reason"), detail: "November employer attribution" },
           ]}
         />
 
@@ -227,11 +227,10 @@ export default function AIPage() {
                 columns={2}
                 glow="purple"
               >
-                October&rsquo;s roughly 3% AI-attributed share differs from the cumulative
-                share of about 20%. The 121,401
-                AI-attributed cuts through October are employer-announced plans; the data do
-                not establish how many jobs AI independently displaced. Technology-sector cuts
-                include every stated reason, so that total should not be added to AI cuts.
+                Employers cited AI in 28% of November announcements, up from about 3% in
+                October. The share for January through November was about 21%. Challenger
+                records the reasons employers give when announcing cuts. Technology-sector
+                totals cover all reported reasons and can overlap with AI-attributed cuts.
               </AIFigureSection>
             </Reveal>
           </div>

@@ -1,30 +1,30 @@
 import type { EconomicIndicator } from "@/types";
 
 /** Editorial review date; market observations keep DATA_UPDATED_AT and their own dates. */
-export const COMMENTARY_REVIEWED_AT = "Dec 3, 2026";
+export const COMMENTARY_REVIEWED_AT = "Dec 6, 2026";
 
 /** Interpretation of the sourced observations shown beside each economic chart. */
 export const ECONOMIC_CONTEXT: Record<string, string> = {
-  "opec-basket": "OPEC’s daily feed returned HTTP 403 on December 3. The latest verified physical-crude basket assessment dates to October 22.",
+  "opec-basket": "OPEC’s daily feed returned HTTP 403 on December 6. The latest verified physical-crude basket assessment dates to October 22.",
   "us-gdp": "The second estimate raised Q3 growth to a 4.3% annualized pace from an initial 3.4%, mainly because investment and consumer spending were revised higher. Real GDP grew at a 2.2% annualized pace in Q2.",
   "ea-gdp": "Eurostat reports euro-area real GDP growth of 0.4% quarter over quarter in Q3. The series uses the EA21 aggregate and reports quarterly growth.",
-  "china-gdp": "Q3 annual growth strengthened modestly, but the later October manufacturing PMI fell below 50. The quarterly GDP and monthly survey cover different periods and measures, so the more recent survey is a separate signal rather than a revision to GDP.",
-  "india-gdp": "The reported pace points to continued expansion. Comparisons across the base-year change need care, and this annual growth rate should not be ranked directly against annualised US quarterly GDP.",
+  "china-gdp": "Q3 annual growth strengthened modestly. The November manufacturing survey stayed below 50 and covers a more recent period than the GDP report.",
+  "india-gdp": "The November release attributed much of July–September growth to the secondary and services sectors. The 7.9% headline compares output with the same quarter a year earlier.",
   "us-jobless-claims": "Initial claims fell to 181,000 in the week ending November 28 from a revised 191,000. The four-week average was 194,000.",
-  "us-unemployment": "Unemployment edged down to 4.1% in October while labour-force participation rose to 61.9%. Both rates come from the household survey.",
-  "china-mfg-pmi": "The October reading fell below 50, reversing September’s move into expansion. Production and new orders also fell below that threshold. This is a diffusion survey of manufacturing conditions, not a percentage change in national output.",
-  "india-mfg-pmi": "The final October manufacturing PMI was revised slightly below the flash estimate. It remained expansionary but slowed from September; the index measures the breadth of business change.",
-  "taiwan-mfg-pmi": "The S&P Global October manufacturing PMI softened from September but stayed above 50. It differs from Taiwan’s separate CIER survey and cannot isolate AI-related semiconductor demand.",
-  "south-korea-mfg-pmi": "The October survey softened substantially from September while remaining above 50. It points to slower improvement in factory conditions, alongside a separate equity-market performance window.",
-  "india-services-pmi": "The final October services PMI was revised below the flash estimate but rose from September. It indicates faster expansion, not the percentage growth of service-sector output.",
+  "us-unemployment": "The household survey put labour-force participation at 61.8% in November and the employment-to-population ratio at 59.3%.",
+  "china-mfg-pmi": "The production index improved to 50.5 in November, while new orders stayed below 50 at 49.4.",
+  "india-mfg-pmi": "New orders grew at their fastest pace since February. The final reading came in below the 56.0 flash estimate.",
+  "taiwan-mfg-pmi": "Firms reported stronger domestic and export orders in November. This reading comes from the S&P Global survey. Taiwan’s CIER publishes a separate PMI.",
+  "south-korea-mfg-pmi": "Manufacturers reported faster production growth, supported by orders for semiconductors, related electronics and automobiles.",
+  "india-services-pmi": "Activity and new business expanded faster in November. The final reading was revised up from a flash estimate of 55.3.",
   "us-cpi": "The November 10 release reports a 0.4% monthly CPI rise in October. Its annual comparison is unavailable because October 2025 data were not collected. This annual-rate chart retains September’s adjusted-index calculation and does not estimate a missing October rate.",
   "ea-hicp": "Eurostat’s November flash estimate eased to 3.7% year over year from 4.0% in October. November’s full HICP release is due December 17.",
   "us-ppi": "October producer prices rose 0.3% month over month and 6.5% over 12 months in the BLS headline. This chart separately calculates 6.52% annual growth in the seasonally adjusted index. Price increases at producers do not automatically pass through to consumers.",
-  "brent-oil": "Brent futures fell 4.76% over the rolling week to $90.11 per barrel, while WTI gained 0.81% to $84.36.",
-  "natural-gas": "Henry Hub futures rose 12.73% over the rolling week to $3.685 per MMBtu.",
-  "us-payrolls": "Payroll growth picked up to 165K in October from a revised 60K in September. The August gain was revised up to 186K.",
-  "ca-unemployment": "Unemployment rose for a second consecutive month. Statistics Canada reported that 33,000 more people were looking for work in October.",
-  "ca-payrolls": "Employment was broadly flat in October after falling in August and September. The employment rate fell for a third straight month, to 60.5%.",
+  "brent-oil": "Brent futures fell 3.99% over the week ended December 4 to $91.63 per barrel. WTI rose 0.08% to $83.15.",
+  "natural-gas": "Henry Hub futures rose 2.66% over the week ended December 4 to $3.584 per MMBtu.",
+  "us-payrolls": "The December 4 release revised September and October payroll gains down by a combined 78,000.",
+  "ca-unemployment": "Statistics Canada reported that about 57,000 fewer people were looking for work in November.",
+  "ca-payrolls": "Full-time employment rose by about 47,000 while part-time employment fell by about 23,000. The employment rate held at 60.5%.",
   "us-fed-funds": "The card shows November’s 3.88% monthly average. Markets dates the daily effective rate separately. The Fed held its 3.75–4.00% target range on October 28.",
   "ca-policy-rate": "The October 28 decision raised the overnight target by 25 basis points to 2.50%. The increase came despite weaker employment as inflation remained elevated. The policy target is an anchor for financing conditions, not the interest rate every household or firm pays.",
   "us-trade-balance": "The September goods-and-services deficit narrowed from the revised August figure. Nominal trade balances combine price and volume effects; a narrower deficit alone cannot establish stronger domestic demand.",
@@ -36,10 +36,10 @@ export const ECONOMIC_CONTEXT: Record<string, string> = {
   "ca-cpi": "Headline inflation held steady in October. Gasoline prices rose 30.9% from a year earlier, partly because of the low comparison base in October 2025.",
   "us-retail-sales": "Faster nominal sales growth supports the spending picture. Because these figures include price changes, the increase cannot be read as the same-sized gain in the volume of goods and services purchased.",
   "ca-retail-sales": "Gasoline stations and fuel vendors led September’s nominal increase. Statistics Canada’s separate October advance estimate points to a 1.5% monthly decline and is subject to revision.",
-  "us-mfg-pmi": "The final October PMI was revised below the flash estimate and fell from September, while staying above 50. The survey indicates slower improvement in manufacturing conditions, not a percentage change in output.",
-  "us-services-pmi": "The final October survey was revised down from its flash estimate and softened from September. Above 50 still indicates expansion; this survey does not directly measure service-sector GDP growth.",
-  "ca-mfg-pmi": "October’s final manufacturing PMI fell below 50 after September’s expansion reading. The survey now signals deterioration in operating conditions rather than slower expansion.",
-  "ca-services-pmi": "October’s services PMI edged lower and remained below 50. It indicates continued contraction in surveyed activity, separate from the later official GDP estimate.",
+  "us-mfg-pmi": "Output and new orders expanded more slowly in November. The final index was below the 54.5 flash estimate.",
+  "us-services-pmi": "The index stayed above 50, with the weakest pace of services expansion since June. New business growth also slowed.",
+  "ca-mfg-pmi": "The headline moved just above 50 in November, while respondents reported a second consecutive monthly drop in output.",
+  "ca-services-pmi": "The November survey marked a sixth consecutive monthly decline in services activity. New business also contracted.",
 };
 
 export function economicCommentary(indicator: Pick<EconomicIndicator, "id" | "description">): string {

@@ -2,7 +2,7 @@
   "source": "https://www.opec.org/basket/basketDay.json",
   "supplement": null,
   "reviewedAt": "2026-10-25",
-  "refreshNote": "OPEC’s official daily feed returned HTTP 403 on December 3, 2026. The last verified basket assessment dates to October 22.",
+  "refreshNote": "OPEC’s official daily feed returned HTTP 403 on December 6, 2026. The last verified basket assessment dates to October 22.",
   "frequency": "Last available published daily quote in each month; not monthly averages",
   "timeSeries": [
     {

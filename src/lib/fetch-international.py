@@ -3,7 +3,7 @@
 
 Run: python3 src/lib/fetch-international.py --reviewed-on YYYY-MM-DD
 The ABS CPI release cap is deliberately reviewed separately from its observation
-month: October 2026 was released November 25.
+month: October 2026 was released November 25; November is scheduled for January 6.
 Writes atomically only after every configured series passes validation.
 """
 import argparse
@@ -166,7 +166,7 @@ def build_indicator(spec, raw, reviewed):
 def main():
     parser=argparse.ArgumentParser();parser.add_argument('--reviewed-on',required=True)
     args=parser.parse_args();date.fromisoformat(args.reviewed_on)
-    if args.reviewed_on not in ('2026-10-31', '2026-11-05', '2026-11-13', '2026-11-20', '2026-11-27'):
+    if args.reviewed_on not in ('2026-10-31', '2026-11-05', '2026-11-13', '2026-11-20', '2026-11-27', '2026-12-06'):
         raise SystemExit('Review the ABS CPI publication cap before refreshing a new review date.')
     result=[]
     for spec in definitions(args.reviewed_on):
