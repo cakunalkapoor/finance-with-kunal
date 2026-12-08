@@ -1,8 +1,8 @@
 {
   "source": "https://www.opec.org/basket/basketDay.json",
   "supplement": null,
-  "reviewedAt": "2026-10-25",
-  "refreshNote": "OPEC’s official daily feed returned HTTP 403 on December 6, 2026. The last verified basket assessment dates to October 22.",
+  "reviewedAt": "2026-12-07",
+  "refreshNote": null,
   "frequency": "Last available published daily quote in each month; not monthly averages",
   "timeSeries": [
     {
@@ -190,8 +190,16 @@
       "value": 107.3
     },
     {
-      "date": "2026-10-22",
-      "value": 115.09
+      "date": "2026-10-30",
+      "value": 115.64
+    },
+    {
+      "date": "2026-11-30",
+      "value": 85.08
+    },
+    {
+      "date": "2026-12-04",
+      "value": 82.94
     }
   ],
   "sourceLabel": "OPEC daily basket-price export supplied by the site owner",
@@ -4095,67 +4103,191 @@
     },
     {
       "date": "2026-10-01",
-      "value": 109.54
+      "value": 109.38
     },
     {
       "date": "2026-10-02",
-      "value": 110.1
+      "value": 109.94
     },
     {
       "date": "2026-10-05",
-      "value": 111.72
+      "value": 111.59
     },
     {
       "date": "2026-10-06",
-      "value": 108.59
+      "value": 108.44
     },
     {
       "date": "2026-10-07",
-      "value": 109.5
+      "value": 109.36
     },
     {
       "date": "2026-10-08",
-      "value": 114.03
+      "value": 113.89
     },
     {
       "date": "2026-10-09",
-      "value": 111.98
+      "value": 111.83
     },
     {
       "date": "2026-10-12",
-      "value": 113.18
+      "value": 113.04
     },
     {
       "date": "2026-10-13",
-      "value": 112.3
+      "value": 112.14
     },
     {
       "date": "2026-10-14",
-      "value": 111.6
+      "value": 111.43
     },
     {
       "date": "2026-10-15",
-      "value": 109.93
+      "value": 109.73
     },
     {
       "date": "2026-10-16",
-      "value": 108
+      "value": 107.74
     },
     {
       "date": "2026-10-19",
-      "value": 108.62
+      "value": 108.37
     },
     {
       "date": "2026-10-20",
-      "value": 111.01
+      "value": 110.78
     },
     {
       "date": "2026-10-21",
-      "value": 111.29
+      "value": 111.05
     },
     {
       "date": "2026-10-22",
-      "value": 115.09
+      "value": 114.84
+    },
+    {
+      "date": "2026-10-23",
+      "value": 118.18
+    },
+    {
+      "date": "2026-10-26",
+      "value": 117.07
+    },
+    {
+      "date": "2026-10-27",
+      "value": 115.01
+    },
+    {
+      "date": "2026-10-28",
+      "value": 114.52
+    },
+    {
+      "date": "2026-10-29",
+      "value": 112.63
+    },
+    {
+      "date": "2026-10-30",
+      "value": 115.64
+    },
+    {
+      "date": "2026-11-02",
+      "value": 103.05
+    },
+    {
+      "date": "2026-11-03",
+      "value": 99.41
+    },
+    {
+      "date": "2026-11-04",
+      "value": 96.4
+    },
+    {
+      "date": "2026-11-05",
+      "value": 90.56
+    },
+    {
+      "date": "2026-11-06",
+      "value": 92.96
+    },
+    {
+      "date": "2026-11-09",
+      "value": 91.73
+    },
+    {
+      "date": "2026-11-10",
+      "value": 86.02
+    },
+    {
+      "date": "2026-11-11",
+      "value": 86.78
+    },
+    {
+      "date": "2026-11-12",
+      "value": 87.79
+    },
+    {
+      "date": "2026-11-13",
+      "value": 90
+    },
+    {
+      "date": "2026-11-16",
+      "value": 89.33
+    },
+    {
+      "date": "2026-11-17",
+      "value": 86.45
+    },
+    {
+      "date": "2026-11-18",
+      "value": 85.45
+    },
+    {
+      "date": "2026-11-19",
+      "value": 85.86
+    },
+    {
+      "date": "2026-11-20",
+      "value": 84.79
+    },
+    {
+      "date": "2026-11-23",
+      "value": 83.8
+    },
+    {
+      "date": "2026-11-24",
+      "value": 81.51
+    },
+    {
+      "date": "2026-11-25",
+      "value": 82.94
+    },
+    {
+      "date": "2026-11-26",
+      "value": 86.28
+    },
+    {
+      "date": "2026-11-27",
+      "value": 87.01
+    },
+    {
+      "date": "2026-11-30",
+      "value": 85.08
+    },
+    {
+      "date": "2026-12-01",
+      "value": 84.15
+    },
+    {
+      "date": "2026-12-02",
+      "value": 87.2
+    },
+    {
+      "date": "2026-12-03",
+      "value": 85.79
+    },
+    {
+      "date": "2026-12-04",
+      "value": 82.94
     }
   ]
 }

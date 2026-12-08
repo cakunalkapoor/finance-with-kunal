@@ -20,18 +20,25 @@ test('legacy Date.UTC data remains compatible without evaluating feed JavaScript
 
 test('the supplied OPEC daily history establishes the complete range and dated returns', () => {
   const data=JSON.parse(readFileSync(new URL('../src/lib/opec-data.json',import.meta.url),'utf8'));
-  // Keep the supplied vintage stable when a later weekly import adds sessions.
-  const history=data.dailyObservations.filter(point=>point.date<='2026-10-22');
+  // Check the December 4 vintage even after a later import adds sessions.
+  const history=data.dailyObservations.filter(point=>point.date<='2026-12-04');
   const snapshot=opecSnapshot(history);
-  assert.equal(history.length,990);
-  assert.equal(snapshot.asOf,'2026-10-22');
-  assert.equal(snapshot.value,115.09);
+  assert.equal(history.length,1021);
+  assert.equal(snapshot.asOf,'2026-12-04');
+  assert.equal(snapshot.value,82.94);
+  assert.equal(history.find(point=>point.date==='2026-10-22').value,114.84);
   assert.equal(snapshot.low52w,58.39);
   assert.equal(snapshot.high52w,146.05);
-  assert.ok(Math.abs(snapshot.dailyChange-3.4145026507)<1e-8);
-  assert.ok(Math.abs(snapshot.weekChange-4.6938961157)<1e-8);
-  assert.ok(Math.abs(snapshot.monthChange-5.4034252221)<1e-8);
-  assert.ok(Math.abs(snapshot.ytdChange-88.7959317585)<1e-8);
+  assert.equal(snapshot.dailyChange,(82.94/85.79-1)*100);
+  assert.equal(snapshot.weekChange,(82.94/87.01-1)*100);
+  assert.equal(snapshot.monthChange,(82.94/96.40-1)*100);
+  assert.equal(snapshot.ytdChange,(82.94/60.96-1)*100);
+  const importedMonths=[...new Map(history.map(point=>[point.date.slice(0,7),point])).values()];
+  assert.deepEqual(importedMonths.slice(-3),[
+    {date:'2026-10-30',value:115.64},
+    {date:'2026-11-30',value:85.08},
+    {date:'2026-12-04',value:82.94},
+  ]);
   const months=new Map(data.dailyObservations.map(point=>[point.date.slice(0,7),point]));
   assert.deepEqual(data.timeSeries,[...months.values()]);
 });

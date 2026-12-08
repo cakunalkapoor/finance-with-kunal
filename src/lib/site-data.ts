@@ -3836,7 +3836,7 @@ export const HEATMAP_DATA: HeatmapSector[] = SP500_SECTORS;
 export const ECONOMIC_INDICATORS: EconomicIndicator[] = [
   {
     id: "opec-basket",
-    sourceUrl: "https://www.opec.org/basket/basketDayArchives.xml",
+    sourceUrl: opecData.sourceUrl,
     name: "OPEC Reference Basket",
     category: "energy",
     country: "OPEC",
@@ -3849,7 +3849,7 @@ export const ECONOMIC_INDICATORS: EconomicIndicator[] = [
     isPositiveGood: false,
     period: opecData.timeSeries.at(-1)!.date,
     timeSeries: opecData.timeSeries,
-    description: `OPEC's basket combines 12 physical crude grades. This economic chart shows the last available published daily quote in each month, not monthly averages; the change compares with the preceding month's last quote. The Markets table uses the full daily history for its range and period returns. Source: ${opecData.sourceLabel}. These are physical basket assessments, unlike Brent futures prices. Latest supplied observation: ${opecData.dailyObservations.at(-1)!.date}. Reviewed ${opecData.reviewedAt}.`,
+    description: `Each chart point is the last available daily assessment in its month. The change compares the latest assessment with the final one from the preceding month. The Markets table uses daily history for its range and period returns. Source: ${opecData.sourceLabel}. Latest observation ${opecData.dailyObservations.at(-1)!.date}. Reviewed ${opecData.reviewedAt}.`,
   },
   {
     // LIVE from FRED A191RL1Q225SBEA — Real GDP Q/Q annualised
@@ -6127,7 +6127,7 @@ export const WEEKLY_COMMENTARY: import("../types").WeeklyCommentary = {
       "id": "commodities",
       "title": "Commodities",
       "icon": "🛢️",
-      "body": "Over the week, Brent fell 3.99% to $91.63 per barrel and WTI edged up 0.08% to $83.15. Henry Hub natural gas gained 2.66%, gold rose 3.95% and silver gained 5.83%. The verified OPEC basket assessment dates to October 22."
+      "body": "Over the week, Brent fell 3.99% to $91.63 per barrel and WTI edged up 0.08% to $83.15. Henry Hub natural gas gained 2.66%, gold rose 3.95% and silver gained 5.83%. The OPEC Reference Basket fell 4.68% over the week to $82.94 per barrel on December 4."
     },
     {
       "id": "currencies",

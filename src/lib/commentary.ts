@@ -5,7 +5,7 @@ export const COMMENTARY_REVIEWED_AT = "Dec 6, 2026";
 
 /** Interpretation of the sourced observations shown beside each economic chart. */
 export const ECONOMIC_CONTEXT: Record<string, string> = {
-  "opec-basket": "OPEC’s daily feed returned HTTP 403 on December 6. The latest verified physical-crude basket assessment dates to October 22.",
+  "opec-basket": "OPEC’s reference basket tracks physical crude prices. The current month’s chart point can reflect a partial month.",
   "us-gdp": "The second estimate raised Q3 growth to a 4.3% annualized pace from an initial 3.4%, mainly because investment and consumer spending were revised higher. Real GDP grew at a 2.2% annualized pace in Q2.",
   "ea-gdp": "Eurostat reports euro-area real GDP growth of 0.4% quarter over quarter in Q3. The series uses the EA21 aggregate and reports quarterly growth.",
   "china-gdp": "Q3 annual growth strengthened modestly. The November manufacturing survey stayed below 50 and covers a more recent period than the GDP report.",
