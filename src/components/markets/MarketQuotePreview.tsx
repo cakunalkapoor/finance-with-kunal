@@ -85,7 +85,6 @@ type PriceQuote = Pick<IndexQuote, "symbol" | "value" | "realizedVol"> & MarketR
 export function MarketQuoteDetails({
   quote, name, subtitle, asOf, asOfLabel, headingId, href, close, price, history,
   format = indexPrice, historyLabel, source = "Yahoo Finance · weekly refresh",
-  positiveIsUp = true,
 }: {
   quote: PriceQuote;
   name: string;
@@ -100,18 +99,13 @@ export function MarketQuoteDetails({
   format?: (value: number) => string;
   historyLabel?: string;
   source?: string;
-  positiveIsUp?: boolean;
 }) {
   const assessments = quote.range52wBasis === "daily-assessments";
   const values = history?.values ?? seriesFor("3M", quote.sparkline);
   const labels = history?.labels ?? labelsFor("3M", values.length, undefined, asOf);
   const stats: QuoteStat[] = INDEX_RETURN_PERIODS.map(({ label, key }) => {
     const change = quote[key];
-    return {
-      label: `${label} ${positiveIsUp ? "return" : "quote move"}`,
-      value: change != null && Number.isFinite(change) ? formatChange(change) : "—",
-      tone: changeTone(change == null || positiveIsUp ? change : -change),
-    };
+    return { label: `${label} return`, value: change != null && Number.isFinite(change) ? formatChange(change) : "—", tone: changeTone(change) };
   });
   stats.push({
     label: assessments ? "52W assessment range" : "52W closing range",
@@ -126,7 +120,7 @@ export function MarketQuoteDetails({
     value={price ?? format(quote.value)} asOf={asOf} asOfLabel={asOfLabel ?? (assessments ? "Assessment" : "Close")}
     headingId={headingId} href={href} close={close} source={source}
     historyLabel={historyLabel ?? (assessments ? "3M assessment history" : "3M closing history")}
-    trend={{ values, labels, ariaLabel: `Explore ${name} historical ${assessments ? "assessments" : "closes"}`, format, positiveIsUp }}
+    trend={{ values, labels, ariaLabel: `Explore ${name} historical ${assessments ? "assessments" : "closes"}`, format }}
     stats={stats} />;
 }
 

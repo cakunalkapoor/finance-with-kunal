@@ -8,6 +8,7 @@ import ETFTable from "@/components/markets/ETFTable";
 import MarketHeatmap from "@/components/markets/MarketHeatmap";
 import { BreadcrumbJsonLd } from "@/components/seo/JsonLd";
 import { pageMetadata } from "@/lib/seo";
+import { usdQuotedPair } from "@/lib/forex-quotes";
 import { BOND_YIELDS, COMMODITIES, CRYPTO, DATA_UPDATED_AT, EQUITY_INDICES, ETFS, FOREX_RATES } from "@/lib/site-data";
 import MarketTerminal from "@/components/markets/MarketTerminal";
 import { MarketOverview, MarketSources, MarketVolatility } from "@/components/markets/MarketOverview";
@@ -36,7 +37,7 @@ const searchItems: MarketSearchItem[] = [
   ...BOND_YIELDS.map(({ country, maturity }) => ({ name: `${country} ${maturity}`, detail: "Sovereign yield · Fixed income", href: `#${marketRowId("rates", country)}` })),
   ...COMMODITIES.map(({ name, symbol }) => ({ name, detail: `${symbol} · Commodity futures`, href: `#${marketRowId("commodities", symbol)}` })),
   { name: "OPEC Reference Basket", detail: "Commodity · Daily assessment", href: `#${marketRowId("commodities", "opec-basket")}` },
-  ...FOREX_RATES.map(({ name, symbol, pair }) => ({ name, detail: `${pair} · Currencies`, href: `#${marketRowId("currencies", symbol)}` })),
+  ...FOREX_RATES.map(({ name, symbol, pair }) => ({ name, detail: `${usdQuotedPair(pair)} · Currencies`, href: `#${marketRowId("currencies", symbol)}` })),
   ...CRYPTO.map(({ name, symbol }) => ({ name, detail: `${symbol} · Cryptocurrency`, href: `#${marketRowId("crypto", symbol)}` })),
 ];
 

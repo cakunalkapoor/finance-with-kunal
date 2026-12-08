@@ -77,15 +77,14 @@ export const INVESTING_CRYPTO_URL: Record<string, string> = {
   "BNB-USD": "https://www.investing.com/crypto/bnb",
 };
 
-/** Investing.com FX pages, keyed by `ForexRate.symbol`. The dollar index is an
- *  index rather than a pair, so it lives under /indices/. */
-export const INVESTING_FOREX_URL: Record<string, string> = {
+/** Quote pages for the displayed FX pairs, keyed by provider symbol. */
+export const FOREX_QUOTE_URL: Record<string, string> = {
   "DX-Y.NYB": "https://www.investing.com/indices/usdollar",
   "EURUSD=X": "https://www.investing.com/currencies/eur-usd",
   "GBPUSD=X": "https://www.investing.com/currencies/gbp-usd",
-  "USDJPY=X": "https://www.investing.com/currencies/usd-jpy",
-  "USDCAD=X": "https://www.investing.com/currencies/usd-cad",
-  "USDINR=X": "https://www.investing.com/currencies/usd-inr",
+  "USDJPY=X": "https://www.xe.com/en-us/currencyconverter/convert/?Amount=1&From=JPY&To=USD",
+  "USDCAD=X": "https://www.investing.com/currencies/cad-usd",
+  "USDINR=X": "https://www.xe.com/en-us/currencyconverter/convert/?Amount=1&From=INR&To=USD",
 };
 
 /** Yahoo Finance quote page for any symbol. Unlike Investing.com's hand-written
