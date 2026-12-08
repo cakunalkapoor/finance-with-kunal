@@ -71,7 +71,7 @@ export default function AssetTable({
   subtitle: string;
   rows: AssetRow[];
   rangeNote?: string;
-  formatTooltip?: (value: number) => string;
+  formatTooltip?: (value: number, row: AssetRow) => string;
 }) {
   const [chartView, setChartView] = useState<ChartView>("YTD");
 
@@ -135,6 +135,7 @@ export default function AssetTable({
           <tbody>
             {controls.matches.length === 0 && <tr><td colSpan={4} className="market-empty">No instruments match your filter.</td></tr>}
             {controls.matches.map((row, i) => {
+              const format = (value: number) => formatTooltip(value, row);
               const dated = row.datedHistory ? filterByHorizon(row.datedHistory, chartView) : undefined;
               const slice = dated ? dated.map((point) => point.value) : seriesFor(chartView, row.sparkline, row.daily);
               return (
@@ -207,7 +208,7 @@ export default function AssetTable({
                     </div>
                     <QuoteDate asOf={row.datedHistory?.at(-1)?.date ?? row.dailyDates?.at(-1)} />
                     <RangeBar value={row.value} range={row.range52w ?? {}} label={`${row.name} (${row.sub})`}
-                      format={formatTooltip} missingReason={row.rangeUnavailableReason} />
+                      format={format} missingReason={row.rangeUnavailableReason} />
                   </td>
 
                   <td className="px-4 py-3">
@@ -227,7 +228,7 @@ export default function AssetTable({
                       values={slice}
                       labels={dated ? dated.map((point) => point.date) : labelsFor(chartView, slice.length, row.dailyDates)}
                       ariaLabel={`${row.name}, ${dated ? `${dated[0].date} to ${dated.at(-1)!.date}` : windowLabel(chartView, 156, row.dailyDates)}`}
-                      format={formatTooltip}
+                      format={format}
                     />}
                   </td>
                 </tr>

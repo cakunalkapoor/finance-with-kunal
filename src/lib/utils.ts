@@ -27,8 +27,12 @@ export function formatNumber(value: number, decimals = 2): string {
   });
 }
 
-/** Preserve the published precision of economic indicators in cards and notes.
- * PMI diffusion indices are conventionally reported to one decimal place. */
+export function formatCommodityPrice(value: number, unit: string, decimals = 2): string {
+  const number = formatNumber(value, decimals);
+  return unit === "US¢/bu" ? `${number}¢` : `$${number}`;
+}
+
+/** Preserve published precision, including one decimal place for PMI diffusion indices. */
 export function formatEconomicValue(
   value: number,
   category?: string,

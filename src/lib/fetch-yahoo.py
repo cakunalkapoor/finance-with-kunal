@@ -12,8 +12,8 @@ and derive everything from the close column:
   - value          → latest close
   - dailyChange    → latest vs prior-day close
   - weekChange     → latest vs the close on or before 7 calendar days earlier
-  - monthChange    → latest vs ~21 trading days back
-  - ytdChange      → latest vs first 2026 close
+  - monthChange    → latest vs the close on or before one calendar month earlier
+  - ytdChange      → latest vs last close of the previous calendar year
   - high52w / low52w → daily closing extremes over 52 calendar weeks
   - sparkline      → 156 evenly-spaced points across the trailing ~3y window
   - daily/dailyDates → closes from that weekly anchor through the latest session,
@@ -174,7 +174,7 @@ AI_STOCKS = [
     ("avgo",  "AVGO",      "AVGO",   "Broadcom",             "silicon",  "USD", "United States", "🇺🇸"),
     ("amd",   "AMD",       "AMD",    "AMD",                  "silicon",  "USD", "United States", "🇺🇸"),
     ("tsm",   "TSM",       "TSM",    "TSMC (ADR)",           "silicon",  "USD", "Taiwan",        "🇹🇼"),
-    ("asml",  "ASML",      "ASML",   "ASML (ADR)",           "silicon",  "USD", "Netherlands",   "🇳🇱"),
+    ("asml",  "ASML",      "ASML",   "ASML (Nasdaq)",        "silicon",  "USD", "Netherlands",   "🇳🇱"),
     ("mu",    "MU",        "MU",     "Micron",               "silicon",  "USD", "United States", "🇺🇸"),
     ("arm",   "ARM",       "ARM",    "Arm Holdings",         "silicon",  "USD", "United Kingdom","🇬🇧"),
     ("mrvl",  "MRVL",      "MRVL",   "Marvell",              "silicon",  "USD", "United States", "🇺🇸"),
@@ -286,11 +286,7 @@ def week_ending_friday(history, collapse_weekend=False):
 def derive(history, year=None):
     """history: DataFrame with at minimum a Close column.
 
-    `year` is the YTD anchor year. It defaults to the year of the LAST
-    observation rather than a constant: this used to be hard-coded to 2026, so
-    on the first refresh of 2027 every ytdChange on the site — indices, ETFs,
-    commodities, crypto, FX and the AI universe — would have been measured from
-    the first close of 2026 and published a 13-month "YTD" without erroring.
+    `year` defaults to the calendar year of the latest quote.
     """
     closes = history["Close"].dropna()
     if len(closes) == 0:
@@ -303,7 +299,10 @@ def derive(history, year=None):
         return closes.iloc[idx] if 0 <= idx < len(closes) else None
 
     prev_close = at_back(1)
-    month_ago = at_back(21)
+    closes_idx = closes.index
+    month_target = closes_idx[-1] - pd.DateOffset(months=1)
+    month_candidates = closes[closes_idx <= month_target]
+    month_ago = month_candidates.iloc[-1] if not month_candidates.empty else None
 
     # A weekly close is Friday-to-Friday, not "five rows back". Five rows is
     # only equivalent in a holiday-free week; Korea's Aug 17, 2026 closure made
@@ -314,15 +313,10 @@ def derive(history, year=None):
     wk_ago = week_candidates.iloc[-1] if len(week_candidates) else closes.iloc[0]
     week_start = week_candidates.index[-1] if len(week_candidates) else closes.index[0]
 
-    # YTD anchor — first close in `year`
-    closes_idx = closes.index
     if year is None:
         year = closes_idx[-1].year
-    ytd_anchor = None
-    for ts, val in zip(closes_idx, closes):
-        if ts.year == year:
-            ytd_anchor = val
-            break
+    year_candidates = closes[closes_idx.year == year - 1]
+    ytd_anchor = year_candidates.iloc[-1] if not year_candidates.empty else None
 
     # Calendar weeks, not 252 rows: crypto trades seven days a week.
     range_52w = closing_range_52w((ts.date().isoformat(), value) for ts, value in closes.items())

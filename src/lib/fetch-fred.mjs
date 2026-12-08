@@ -99,8 +99,9 @@ const MACRO = [
 // ── HTTP helpers ───────────────────────────────────────────────────────────────
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
-async function fredFetch(seriesId, limit) {
-  const url = `https://api.stlouisfed.org/fred/series/observations?series_id=${seriesId}&api_key=${API_KEY}&file_type=json&sort_order=desc&limit=${limit}`;
+async function fredFetch(seriesId, limit, endDate) {
+  const url = `https://api.stlouisfed.org/fred/series/observations?series_id=${seriesId}&api_key=${API_KEY}&file_type=json&sort_order=desc&limit=${limit}` +
+    (endDate ? `&observation_end=${encodeURIComponent(endDate)}` : "");
   let lastErr;
   for (let attempt = 0; attempt < 4; attempt++) {
     try {
@@ -226,7 +227,7 @@ async function main() {
   for (const b of BONDS) {
     process.stdout.write(`  ${b.id.padEnd(22)} ${b.country.padEnd(18)} `);
     try {
-      const obs = await fredFetch(b.id, b.limit);
+      const obs = await fredFetch(b.id, b.limit, process.env.REFRESH_AS_OF);
       const d = b.daily ? deriveBondDaily(obs) : deriveBond(obs);
       console.log(`${String(d?.value ?? "—").padStart(8)}%  asOf ${d?.asOf}`);
       // Carry provenance with the value. Without these the patcher fell back to

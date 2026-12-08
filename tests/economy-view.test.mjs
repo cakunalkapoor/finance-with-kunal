@@ -61,7 +61,7 @@ test('All Economy scopes enforce the minimum history while keeping eligible curv
   const emerging=JSON.parse(readFileSync(new URL('../src/lib/emerging-economy-data.json',import.meta.url),'utf8')).indicators;
   const india=JSON.parse(readFileSync(new URL('../src/lib/india-cpi-data.json',import.meta.url),'utf8')).indicators;
   const rows=[...original,...extra,...emerging,...india];
-  const counts={global:51,us:10,canada:9};
+  const counts={global:61,us:12,canada:11};
   const union=new Set();
   for(const coverage of view.ECONOMY_COVERAGE){
     const scoped=view.economyIndicators(rows,coverage.id);
@@ -69,11 +69,15 @@ test('All Economy scopes enforce the minimum history while keeping eligible curv
     for(const h of view.ECONOMY_HEADLINES[coverage.id])assert(scoped.some(i=>i.id===h.id),coverage.id+' missing '+h.id);
     for(const row of scoped)union.add(row.id);
   }
-  assert.equal(union.size,51);
+  assert.equal(union.size,counts.global);
   assert.deepEqual(view.economyIndicators(rows,'global'),rows.filter(view.hasEconomyHistory));
   assert(view.economyIndicators(rows,'global').every(view.hasEconomyHistory));
   assert.deepEqual(view.economyIndicators(rows,'global').filter(row=>row.country==='Mexico').map(row=>row.id),['mx-gdp']);
   assert(view.economyIndicators(rows,'global').some(row=>row.id==='india-cpi' && row.category==='inflation'));
+  for (const id of ['bd-cpi', 'cl-cpi', 'us-mfg-pmi', 'us-services-pmi', 'ca-mfg-pmi', 'ca-services-pmi',
+    'india-mfg-pmi', 'india-services-pmi', 'taiwan-mfg-pmi', 'south-korea-mfg-pmi']) {
+    assert(union.has(id), `Missing chart with sufficient history: ${id}`);
+  }
   const categories=new Set(view.economyCategories('global').map(c=>c.id));
   assert.deepEqual([...categories],['pmi','growth','employment','inflation','rates','energy']);
   for(const scope of ['us','canada']) {

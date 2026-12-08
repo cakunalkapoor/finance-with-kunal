@@ -91,8 +91,8 @@ export function MarketOverview() {
           <a href="#sectors" className="market-panel-link">Full heatmap <ArrowRight size={15} aria-hidden="true" /></a>
         </div>
         <ul className="market-sector-preview">
-          {[...covered.sectors].sort((a, b) => b.change - a.change).map(({ name, change }) =>
-            <li key={name} className={`market-${changeTone(change)}`}><span>{name}</span><strong>{formatChange(change)}</strong></li>,
+          {[...covered.sectors].sort((a, b) => (b.change ?? -Infinity) - (a.change ?? -Infinity)).map(({ name, change }) =>
+            <li key={name} className={`market-${changeTone(change)}`}><span>{name}</span><strong>{change == null ? "Unavailable" : formatChange(change)}</strong></li>,
           )}
         </ul>
       </section>}

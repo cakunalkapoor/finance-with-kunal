@@ -3,6 +3,28 @@
 Deep reference for data sources and component internals. The quick overview is in
 [`../CLAUDE.md`](../CLAUDE.md) — read this file only when touching data or a specific component.
 
+## December 8, 2026 public-source review
+
+The weekly market snapshot uses December 4 closes. One-month returns compare with the close
+on or before the same date one calendar month earlier. YTD returns start at the prior calendar
+year’s final close. The US and Canadian official yield curves end December 4, and the Markets
+policy-rate table shows the New York Fed’s December 7 effective rate.
+
+The heatmaps refresh weights for nine of 11 benchmarks. The workbook records the observation
+date and basis of each source, including any ETF holdings proxy. Each sector return weights only
+constituents with a quote from the latest available session for that index. The December 4
+snapshot has 1,610 quotes across 1,611 tiles.
+
+The Economy update includes the October US trade deficit and the revised euro-area and Japan
+GDP releases. Japan’s GDP series uses the Cabinet Office release CSV. Chile and Bangladesh CPI
+and eight PMI indicators now have enough monthly observations to display charts. The monthly
+PMI histories through December 2025 come from Trendonify’s public archive of S&P Global readings.
+The site retains the verified 2026 final PMI readings where the archive differs.
+
+Vantage AI includes Crunchbase’s October and November funding snapshots and newly reported
+deals. The November AI share is 75% in the December 2 snapshot. The quarterly chart keeps the
+original Q1–Q3 reporting vintages.
+
 ## Week ending December 4, 2026
 
 The December 6 Vancouver refresh uses December 4 closes for all 13 equity

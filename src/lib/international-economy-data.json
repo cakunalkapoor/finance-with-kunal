@@ -1,5 +1,5 @@
 {
-  "reviewedAt": "2026-12-06",
+  "reviewedAt": "2026-12-07",
   "indicators": [
     {
       "id": "uk-gdp",
@@ -81,7 +81,7 @@
           "value": 0.7
         }
       ],
-      "description": "Real GDP, chain-volume measure, seasonally adjusted; quarterly growth, not annualized. Q3 2026 first quarterly estimate, released November 12; subject to revision. Source: Office for National Statistics. Reviewed 2026-12-06.",
+      "description": "Real GDP, chain-volume measure, seasonally adjusted; quarterly growth, not annualized. Q3 2026 first quarterly estimate, released November 12; subject to revision. Source: Office for National Statistics. Reviewed 2026-12-07.",
       "sourceUrl": "https://www.ons.gov.uk/economy/grossdomesticproductgdp/timeseries/ihyq/pn2",
       "apiUrl": "https://www.ons.gov.uk/economy/grossdomesticproductgdp/timeseries/ihyq/pn2/data"
     },
@@ -297,7 +297,7 @@
           "value": 3.6
         }
       ],
-      "description": "All-items CPI, percentage change over 12 months; not seasonally adjusted. Source: Office for National Statistics. Reviewed 2026-12-06.",
+      "description": "All-items CPI, percentage change over 12 months; not seasonally adjusted. Source: Office for National Statistics. Reviewed 2026-12-07.",
       "sourceUrl": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/d7g7/mm23",
       "apiUrl": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/d7g7/mm23/data"
     },
@@ -505,7 +505,7 @@
           "value": 4.6
         }
       ],
-      "description": "ILO unemployment rate, age 16+, seasonally adjusted, rolling three-month average. The API dates observations by the middle month of each window. Source: Office for National Statistics. Reviewed 2026-12-06.",
+      "description": "ILO unemployment rate, age 16+, seasonally adjusted, rolling three-month average. The API dates observations by the middle month of each window. Source: Office for National Statistics. Reviewed 2026-12-07.",
       "sourceUrl": "https://www.ons.gov.uk/employmentandlabourmarket/peoplenotinwork/unemployment/timeseries/mgsx/lms",
       "apiUrl": "https://www.ons.gov.uk/employmentandlabourmarket/peoplenotinwork/unemployment/timeseries/mgsx/lms/data",
       "observationLabels": {
@@ -638,7 +638,7 @@
           "value": 0.1
         }
       ],
-      "description": "Chain-linked real GDP, seasonally and calendar adjusted, quarterly growth; not annualized. Source: Eurostat. Reviewed 2026-12-06.",
+      "description": "Chain-linked real GDP, seasonally and calendar adjusted, quarterly growth; not annualized. Source: Eurostat. Reviewed 2026-12-07.",
       "sourceUrl": "https://ec.europa.eu/eurostat/databrowser/view/namq_10_gdp/default/table?lang=en",
       "apiUrl": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/namq_10_gdp?format=JSON&geo=DE&s_adj=SCA&unit=CLV_PCH_PRE&na_item=B1GQ&lastTimePeriod=16",
       "observationLabels": {
@@ -823,7 +823,7 @@
           "value": 2.7
         }
       ],
-      "description": "All-items harmonised consumer-price inflation, COICOP 2018; annual rate of change. HICP is not the national CPI. Source: Eurostat. Reviewed 2026-12-06.",
+      "description": "All-items harmonised consumer-price inflation, COICOP 2018; annual rate of change. HICP is not the national CPI. Source: Eurostat. Reviewed 2026-12-07.",
       "sourceUrl": "https://ec.europa.eu/eurostat/databrowser/view/prc_hicp_minr/default/table?lang=en",
       "apiUrl": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/prc_hicp_minr?format=JSON&geo=DE&unit=RCH_A&coicop18=TOTAL&lastTimePeriod=37"
     },
@@ -1039,7 +1039,7 @@
           "value": 4.1
         }
       ],
-      "description": "Total unemployment rate, both sexes, seasonally adjusted, percentage of the labour force. Eurostat total covers ages 15–74. Source: Eurostat. Reviewed 2026-12-06.",
+      "description": "Total unemployment rate, both sexes, seasonally adjusted, percentage of the labour force. Eurostat total covers ages 15–74. Source: Eurostat. Reviewed 2026-12-07.",
       "sourceUrl": "https://ec.europa.eu/eurostat/databrowser/view/une_rt_m/default/table?lang=en",
       "apiUrl": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/une_rt_m?format=JSON&geo=DE&sex=T&age=TOTAL&unit=PC_ACT&s_adj=SA&lastTimePeriod=49"
     },
@@ -1123,7 +1123,7 @@
           "value": -0.2
         }
       ],
-      "description": "Chain-linked real GDP, seasonally and calendar adjusted, quarterly growth; not annualized. Source: Eurostat. Reviewed 2026-12-06.",
+      "description": "Chain-linked real GDP, seasonally and calendar adjusted, quarterly growth; not annualized. Source: Eurostat. Reviewed 2026-12-07.",
       "sourceUrl": "https://ec.europa.eu/eurostat/databrowser/view/namq_10_gdp/default/table?lang=en",
       "apiUrl": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/namq_10_gdp?format=JSON&geo=FR&s_adj=SCA&unit=CLV_PCH_PRE&na_item=B1GQ&lastTimePeriod=16"
     },
@@ -1291,7 +1291,7 @@
           "value": 3.2
         }
       ],
-      "description": "All-items harmonised consumer-price inflation, COICOP 2018; annual rate of change. HICP is not the national CPI. Source: Eurostat. Reviewed 2026-12-06.",
+      "description": "All-items harmonised consumer-price inflation, COICOP 2018; annual rate of change. HICP is not the national CPI. Source: Eurostat. Reviewed 2026-12-07.",
       "sourceUrl": "https://ec.europa.eu/eurostat/databrowser/view/prc_hicp_minr/default/table?lang=en",
       "apiUrl": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/prc_hicp_minr?format=JSON&geo=FR&unit=RCH_A&coicop18=TOTAL&lastTimePeriod=37"
     },
@@ -1507,7 +1507,7 @@
           "value": 8.3
         }
       ],
-      "description": "Total unemployment rate, both sexes, seasonally adjusted, percentage of the labour force. Eurostat total covers ages 15–74. Source: Eurostat. Reviewed 2026-12-06.",
+      "description": "Total unemployment rate, both sexes, seasonally adjusted, percentage of the labour force. Eurostat total covers ages 15–74. Source: Eurostat. Reviewed 2026-12-07.",
       "sourceUrl": "https://ec.europa.eu/eurostat/databrowser/view/une_rt_m/default/table?lang=en",
       "apiUrl": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/une_rt_m?format=JSON&geo=FR&sex=T&age=TOTAL&unit=PC_ACT&s_adj=SA&lastTimePeriod=49"
     },
@@ -1518,41 +1518,45 @@
       "name": "Japan Real GDP growth",
       "category": "growth",
       "unit": "% QoQ",
-      "context": "This is quarterly real GDP growth on a non-annualized basis. It measures output momentum rather than the annual pace often quoted in Japanese GDP headlines.",
-      "value": -0.0,
-      "previousValue": 0.4,
-      "change": -0.4,
+      "context": "The Cabinet Office’s second Q3 estimate put real GDP down 0.2% after a revised 0.6% rise in Q2. The release is dated December 8 in Japan.",
+      "value": -0.2,
+      "previousValue": 0.6,
+      "change": -0.8,
       "direction": "down",
       "isPositiveGood": true,
       "period": "Jul 2026",
       "timeSeries": [
         {
-          "date": "2023-01",
-          "value": 0.9
-        },
-        {
-          "date": "2023-04",
-          "value": 0.1
-        },
-        {
-          "date": "2023-07",
-          "value": -1.2
-        },
-        {
-          "date": "2023-10",
+          "date": "2022-10",
           "value": 0.4
         },
         {
+          "date": "2023-01",
+          "value": 0.7
+        },
+        {
+          "date": "2023-04",
+          "value": 0.2
+        },
+        {
+          "date": "2023-07",
+          "value": -1.1
+        },
+        {
+          "date": "2023-10",
+          "value": 0.5
+        },
+        {
           "date": "2024-01",
-          "value": -0.1
+          "value": 0.3
         },
         {
           "date": "2024-04",
-          "value": -0.1
+          "value": 0.0
         },
         {
           "date": "2024-07",
-          "value": 0.9
+          "value": 0.8
         },
         {
           "date": "2024-10",
@@ -1560,15 +1564,15 @@
         },
         {
           "date": "2025-01",
-          "value": 0.5
+          "value": 0.4
         },
         {
           "date": "2025-04",
-          "value": 0.2
+          "value": 0.6
         },
         {
           "date": "2025-07",
-          "value": -0.4
+          "value": -0.2
         },
         {
           "date": "2025-10",
@@ -1580,16 +1584,16 @@
         },
         {
           "date": "2026-04",
-          "value": 0.4
+          "value": 0.6
         },
         {
           "date": "2026-07",
-          "value": -0.0
+          "value": -0.2
         }
       ],
-      "description": "Real expenditure GDP, 2020 base, seasonally adjusted quarterly percentage change; not annualized. This service uses the API feature of Statistics Dashboard, but the contents of this service are not guaranteed by the Statistics Bureau of Japan. Source: Statistics Bureau / Cabinet Office of Japan. Reviewed 2026-12-06.",
-      "sourceUrl": "https://dashboard.e-stat.go.jp/en/",
-      "apiUrl": "https://dashboard.e-stat.go.jp/api/1.0/Json/getData?Lang=EN&RegionalRank=2&RegionCode=00000&MetaGetFlg=Y&SectionHeaderFlg=1&IndicatorCode=0705020501000040000&Cycle=2&IsSeasonalAdjustment=2&TimeFrom=20231Q00"
+      "description": "Real expenditure GDP, 2020 base, seasonally adjusted quarterly percentage change; not annualized. Source: Cabinet Office of Japan. Reviewed 2026-12-07.",
+      "sourceUrl": "https://www.esri.cao.go.jp/en/sna/data/sokuhou/files/2026/qe263_2/gdemenuea.html",
+      "apiUrl": "https://www.esri.cao.go.jp/jp/sna/data/data_list/sokuhou/files/2026/qe263_2/tables/ritu-jk2632.csv"
     },
     {
       "id": "jp-cpi",
@@ -1791,7 +1795,7 @@
           "value": 2.3
         }
       ],
-      "description": "All-items consumer price inflation, 2025 base, change from the same month a year earlier; original series. This service uses the API feature of Statistics Dashboard, but the contents of this service are not guaranteed by the Statistics Bureau of Japan. Source: Statistics Bureau / Cabinet Office of Japan. Reviewed 2026-12-06.",
+      "description": "All-items consumer price inflation, 2025 base, change from the same month a year earlier; original series. This service uses the API feature of Statistics Dashboard, but the contents of this service are not guaranteed by the Statistics Bureau of Japan. Source: Statistics Bureau / Cabinet Office of Japan. Reviewed 2026-12-07.",
       "sourceUrl": "https://dashboard.e-stat.go.jp/en/",
       "apiUrl": "https://dashboard.e-stat.go.jp/api/1.0/Json/getData?Lang=EN&RegionalRank=2&RegionCode=00000&MetaGetFlg=Y&SectionHeaderFlg=1&IndicatorCode=0703010601010030000&Cycle=1&IsSeasonalAdjustment=1&TimeFrom=20230100"
     },
@@ -1995,7 +1999,7 @@
           "value": 2.4
         }
       ],
-      "description": "Unemployment rate, both sexes, seasonally adjusted, monthly Labour Force Survey. This service uses the API feature of Statistics Dashboard, but the contents of this service are not guaranteed by the Statistics Bureau of Japan. Source: Statistics Bureau / Cabinet Office of Japan. Reviewed 2026-12-06.",
+      "description": "Unemployment rate, both sexes, seasonally adjusted, monthly Labour Force Survey. This service uses the API feature of Statistics Dashboard, but the contents of this service are not guaranteed by the Statistics Bureau of Japan. Source: Statistics Bureau / Cabinet Office of Japan. Reviewed 2026-12-07.",
       "sourceUrl": "https://dashboard.e-stat.go.jp/en/",
       "apiUrl": "https://dashboard.e-stat.go.jp/api/1.0/Json/getData?Lang=EN&RegionalRank=2&RegionCode=00000&MetaGetFlg=Y&SectionHeaderFlg=1&IndicatorCode=0301010000020020010&Cycle=1&IsSeasonalAdjustment=2&TimeFrom=20230100"
     },
@@ -2079,7 +2083,7 @@
           "value": 0.3
         }
       ],
-      "description": "Real GDP, chain volume measures, seasonally adjusted quarterly percentage change; not annualized. Source: Australian Bureau of Statistics. Reviewed 2026-12-06.",
+      "description": "Real GDP, chain volume measures, seasonally adjusted quarterly percentage change; not annualized. Source: Australian Bureau of Statistics. Reviewed 2026-12-07.",
       "sourceUrl": "https://www.abs.gov.au/statistics/economy/national-accounts/australian-national-accounts-national-income-expenditure-and-product/latest-release",
       "apiUrl": "https://data.api.abs.gov.au/rest/data/ANA_AGG/M2.GPM.20.AUS.Q?startPeriod=2022-Q3&format=csv"
     },
@@ -2175,7 +2179,7 @@
           "value": 4.9
         }
       ],
-      "description": "All-groups monthly CPI annual percentage change, weighted average of eight capital cities, original series. Later observation months are excluded until their releases are reviewed. Source: Australian Bureau of Statistics. Reviewed 2026-12-06.",
+      "description": "All-groups monthly CPI annual percentage change, weighted average of eight capital cities, original series. Later observation months are excluded until their releases are reviewed. Source: Australian Bureau of Statistics. Reviewed 2026-12-07.",
       "sourceUrl": "https://www.abs.gov.au/statistics/economy/price-indexes-and-inflation/consumer-price-index-australia/latest-release",
       "apiUrl": "https://data.api.abs.gov.au/rest/data/CPI/3.10001.10.50.M?startPeriod=2023-01&endPeriod=2026-10&format=csv"
     },
@@ -2379,7 +2383,7 @@
           "value": 4.9
         }
       ],
-      "description": "Unemployment rate, persons age 15+, Australia, seasonally adjusted monthly Labour Force Survey; rounded to the published one decimal place. Source: Australian Bureau of Statistics. Reviewed 2026-12-06.",
+      "description": "Unemployment rate, persons age 15+, Australia, seasonally adjusted monthly Labour Force Survey; rounded to the published one decimal place. Source: Australian Bureau of Statistics. Reviewed 2026-12-07.",
       "sourceUrl": "https://www.abs.gov.au/statistics/labour/employment-and-unemployment/labour-force-australia/latest-release",
       "apiUrl": "https://data.api.abs.gov.au/rest/data/LF/M13.3.1599.20.AUS.M?startPeriod=2023-01&format=csv"
     },
@@ -2463,9 +2467,9 @@
           "value": 0.97
         }
       ],
-      "description": "Real GDP, expenditure approach, seasonally adjusted quarterly growth; not annualized. OECD Main Economic Indicators, retrieved through FRED. Source: OECD Main Economic Indicators via FRED. Reviewed 2026-12-06.",
+      "description": "Real GDP, expenditure approach, seasonally adjusted quarterly growth; not annualized. OECD Main Economic Indicators, retrieved through FRED. Source: OECD Main Economic Indicators via FRED. Reviewed 2026-12-07.",
       "sourceUrl": "https://fred.stlouisfed.org/series/NAEXKP01KRQ657S",
-      "apiUrl": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=NAEXKP01KRQ657S&cosd=2022-10-01&coed=2026-12-06"
+      "apiUrl": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=NAEXKP01KRQ657S&cosd=2022-10-01&coed=2026-12-07"
     },
     {
       "id": "kr-unemployment",
@@ -2675,9 +2679,9 @@
           "value": 2.6
         }
       ],
-      "description": "Unemployment rate, total age 15+, seasonally adjusted. OECD Infra-Annual Labour Statistics, retrieved through FRED. Source: OECD Main Economic Indicators via FRED. Reviewed 2026-12-06.",
+      "description": "Unemployment rate, total age 15+, seasonally adjusted. OECD Infra-Annual Labour Statistics, retrieved through FRED. Source: OECD Main Economic Indicators via FRED. Reviewed 2026-12-07.",
       "sourceUrl": "https://fred.stlouisfed.org/series/LRHUTTTTKRM156S",
-      "apiUrl": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=LRHUTTTTKRM156S&cosd=2022-10-01&coed=2026-12-06"
+      "apiUrl": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=LRHUTTTTKRM156S&cosd=2022-10-01&coed=2026-12-07"
     }
   ]
 }

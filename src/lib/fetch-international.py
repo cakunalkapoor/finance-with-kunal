@@ -72,6 +72,24 @@ def parse_japan(data):
     return finite_points((r['VALUE']['@time'], r['VALUE']['$']) for r in rows)
 
 
+def parse_japan_gdp(body):
+    rows = list(csv.reader(io.StringIO(body)))
+    if (not any(row and row[0] == 'Real, Seasonally Adjusted Series (Quarter-to-Quarter Percent Change)' for row in rows)
+            or not any(len(row) > 1 and row[1] == 'GDP(Expenditure Approach)' for row in rows)):
+        raise ValueError('unexpected Cabinet Office GDP CSV layout')
+    observations = []
+    year = None
+    for row in rows:
+        quarter = re.fullmatch(r'(?:(\d{4})/\s*)?(1|4|7|10)-\s*(?:3|6|9|12)\.', row[0].strip()) if row else None
+        if not quarter:
+            continue
+        year = quarter[1] or year
+        if year is None:
+            raise ValueError('Cabinet Office GDP CSV is missing a year')
+        observations.append((f'{year}-{int(quarter[2]):02}', row[1].strip()))
+    return finite_points(observations, decimals=1)
+
+
 def parse_csv(body, value_key=None, decimals=2):
     rows = list(csv.DictReader(io.StringIO(body)))
     if not rows:
@@ -89,6 +107,8 @@ def definitions(reviewed):
     euro='https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/'
     absbase='https://data.api.abs.gov.au/rest/data/'
     jp='https://dashboard.e-stat.go.jp/api/1.0/Json/getData?Lang=EN&RegionalRank=2&RegionCode=00000&MetaGetFlg=Y&SectionHeaderFlg=1'
+    jp_gdp_release='https://www.esri.cao.go.jp/en/sna/data/sokuhou/files/2026/qe263_2/gdemenuea.html'
+    jp_gdp_csv='https://www.esri.cao.go.jp/jp/sna/data/data_list/sokuhou/files/2026/qe263_2/tables/ritu-jk2632.csv'
     rows=[]
     def add(id, country, flag, name, category, unit, definition, src, context):
         rows.append(dict(id=id,country=country,flag=flag,name=name,category=category,unit=unit,
@@ -109,7 +129,12 @@ def definitions(reviewed):
         ('gdp','Real GDP growth','growth','% QoQ','0705020501000040000','2','2','20231Q00','Real expenditure GDP, 2020 base, seasonally adjusted quarterly percentage change; not annualized.','This is quarterly real GDP growth on a non-annualized basis. It measures output momentum rather than the annual pace often quoted in Japanese GDP headlines.'),
         ('cpi','Consumer inflation (CPI)','inflation','% YoY','0703010601010030000','1','1','20230100','All-items consumer price inflation, 2025 base, change from the same month a year earlier; original series.','All-items inflation includes fresh food and energy. It should not be confused with Japan’s commonly quoted CPI excluding fresh food.'),
         ('unemployment','Unemployment rate','employment','%','0301010000020020010','1','2','20230100','Unemployment rate, both sexes, seasonally adjusted, monthly Labour Force Survey.','The seasonally adjusted unemployment rate helps distinguish labour-market changes from recurring seasonal patterns.')]:
-        add('jp-'+suffix,'Japan','🇯🇵','Japan '+name,cat,unit,definition+' '+JAPAN_CREDIT,source('japan',jp+f'&IndicatorCode={code}&Cycle={cycle}&IsSeasonalAdjustment={season}&TimeFrom={start}'),context)
+        if suffix == 'gdp' and reviewed >= '2026-12-07':
+            add('jp-gdp','Japan','🇯🇵','Japan '+name,cat,unit,definition,
+                source('japan-gdp',jp_gdp_csv,releaseUrl=jp_gdp_release,encoding='cp932'),
+                'The Cabinet Office’s second Q3 estimate put real GDP down 0.2% after a revised 0.6% rise in Q2. The release is dated December 8 in Japan.')
+        else:
+            add('jp-'+suffix,'Japan','🇯🇵','Japan '+name,cat,unit,definition+' '+JAPAN_CREDIT,source('japan',jp+f'&IndicatorCode={code}&Cycle={cycle}&IsSeasonalAdjustment={season}&TimeFrom={start}'),context)
     for suffix,name,cat,unit,query,definition,context,decimals in [
         ('gdp','Real GDP growth','growth','% QoQ','ANA_AGG/M2.GPM.20.AUS.Q?startPeriod=2022-Q3&format=csv','Real GDP, chain volume measures, seasonally adjusted quarterly percentage change; not annualized.','Quarterly real GDP measures the change in Australian output. The non-annualized basis differs from the US headline convention.',1),
         ('cpi','Consumer inflation (CPI)','inflation','% YoY','CPI/3.10001.10.50.M?startPeriod=2023-01&endPeriod=' + ('2026-10' if reviewed >= '2026-11-25' else '2026-09') + '&format=csv','All-groups monthly CPI annual percentage change, weighted average of eight capital cities, original series. Later observation months are excluded until their releases are reviewed.','The complete monthly CPI differs in coverage from the earlier monthly indicator. Do not splice the two series to extend its history.',1),
@@ -122,10 +147,10 @@ def definitions(reviewed):
     return rows
 
 
-def fetch_text(url):
+def fetch_text(url, encoding='utf-8-sig'):
     request=urllib.request.Request(url,headers={'User-Agent':'Finance with Kunal economic data refresh'})
     with urllib.request.urlopen(request,timeout=40) as response:
-        return response.read().decode('utf-8-sig')
+        return response.read().decode(encoding)
 
 
 def build_indicator(spec, raw, reviewed):
@@ -137,6 +162,7 @@ def build_indicator(spec, raw, reviewed):
         if spec['id']=='uk-unemployment':
             labels={period_date(r['date']):r['label']+' (3-month average)' for r in data['months']}
     elif kind=='japan':points=parse_japan(data)
+    elif kind=='japan-gdp':points=parse_japan_gdp(raw)
     elif kind=='eurostat':
         points=parse_eurostat(data)
         periods={int(v): k for k,v in data['dimension']['time']['category']['index'].items()}
@@ -155,7 +181,8 @@ def build_indicator(spec, raw, reviewed):
     if lag>(9 if spec['category']=='growth' else 4):raise ValueError(spec['id']+': stale series')
     change=round(last['value']-prev['value'],2)
     source_url=src['url'].removesuffix('/data') if kind=='ons' else ('https://fred.stlouisfed.org/series/'+src['series'] if kind=='fred' else 'https://ec.europa.eu/eurostat/databrowser/view/'+('namq_10_gdp' if spec['category']=='growth' else 'prc_hicp_minr' if spec['category']=='inflation' else 'une_rt_m')+'/default/table?lang=en' if kind=='eurostat' else 'https://dashboard.e-stat.go.jp/en/' if kind=='japan' else 'https://www.abs.gov.au/statistics/'+('economy/national-accounts/australian-national-accounts-national-income-expenditure-and-product/latest-release' if spec['category']=='growth' else 'economy/price-indexes-and-inflation/consumer-price-index-australia/latest-release' if spec['category']=='inflation' else 'labour/employment-and-unemployment/labour-force-australia/latest-release'))
-    provider={'ons':'Office for National Statistics','eurostat':'Eurostat','japan':'Statistics Bureau / Cabinet Office of Japan','abs':'Australian Bureau of Statistics','fred':'OECD Main Economic Indicators via FRED'}[kind]
+    source_url=src.get('releaseUrl',source_url)
+    provider={'ons':'Office for National Statistics','eurostat':'Eurostat','japan':'Statistics Bureau / Cabinet Office of Japan','japan-gdp':'Cabinet Office of Japan','abs':'Australian Bureau of Statistics','fred':'OECD Main Economic Indicators via FRED'}[kind]
     period=labels.get(last['date'],datetime.strptime(last['date'],'%Y-%m').strftime('%b %Y'))
     result={k:spec[k] for k in ['id','country','flag','name','category','unit','context']}
     result.update(value=last['value'],previousValue=prev['value'],change=change,direction='up' if change>0 else 'down' if change<0 else 'neutral',isPositiveGood=spec['category']=='growth',period=period,timeSeries=points,description=spec['definition']+' Source: '+provider+'. Reviewed '+reviewed+'.',sourceUrl=source_url,apiUrl=src['url'])
@@ -166,11 +193,11 @@ def build_indicator(spec, raw, reviewed):
 def main():
     parser=argparse.ArgumentParser();parser.add_argument('--reviewed-on',required=True)
     args=parser.parse_args();date.fromisoformat(args.reviewed_on)
-    if args.reviewed_on not in ('2026-10-31', '2026-11-05', '2026-11-13', '2026-11-20', '2026-11-27', '2026-12-06'):
+    if args.reviewed_on not in ('2026-10-31', '2026-11-05', '2026-11-13', '2026-11-20', '2026-11-27', '2026-12-06', '2026-12-07'):
         raise SystemExit('Review the ABS CPI publication cap before refreshing a new review date.')
     result=[]
     for spec in definitions(args.reviewed_on):
-        raw=fetch_text(spec['source']['url'])
+        raw=fetch_text(spec['source']['url'],spec['source'].get('encoding','utf-8-sig'))
         indicator=build_indicator(spec,raw,args.reviewed_on);result.append(indicator)
         print(indicator['id'],indicator['period'],indicator['value'],len(indicator['timeSeries']),'observations')
     target=ROOT/'international-economy-data.json';temporary=target.with_suffix('.tmp')

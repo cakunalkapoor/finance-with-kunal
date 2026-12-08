@@ -3,7 +3,7 @@
 import { Component, useEffect, useRef, useState, type ReactNode } from "react";
 import dynamic from "next/dynamic";
 import { ArrowUpRight, LineChart, X } from "lucide-react";
-import { DATA_UPDATED_AT, EQUITY_INDICES, HEATMAP_INDICES } from "@/lib/site-data";
+import { EQUITY_INDICES, HEATMAP_INDICES } from "@/lib/site-data";
 import { yahooQuoteUrl } from "@/lib/external-links";
 import { getCompanyName } from "@/lib/ticker-names";
 import { formatChange } from "@/lib/utils";
@@ -75,7 +75,10 @@ export default function MarketHeatmap() {
   return (
     <div className="market-panel">
       <div className="market-panel-head">
-        <div><h2>Sector heatmaps</h2><p>{active.description} · snapshot {DATA_UPDATED_AT}</p></div>
+        <div>
+          <h2>Sector heatmaps</h2>
+          <p>{active.description}{active.quoteAsOf && ` · Yahoo Finance weekly returns through ${marketDate(active.quoteAsOf)}`}</p>
+        </div>
         <div className="market-heatmap-actions">
           <label className="market-select">
             <span className="sr-only">Heatmap index</span>
@@ -108,11 +111,11 @@ export default function MarketHeatmap() {
           <li key={name} className={`market-${changeTone(change)}`}>
             <button type="button" aria-haspopup="dialog" aria-controls={history.id}
               aria-expanded={history.active?.quote.group === "sectors" && history.active.quote.key === name}
-              aria-label={`${name}, ${formatChange(change)} weekly return. View history`}
+              aria-label={`${name}, ${change == null ? "weekly return unavailable" : `${formatChange(change)} weekly return`}. View history`}
               onClick={(event) => history.show({
                 indexId: active.id, group: "sectors", key: name, title: name, indexName: active.name,
               }, event.currentTarget, true)}>
-              <span>{name}</span><strong>{formatChange(change)}</strong>
+              <span>{name}</span><strong>{change == null ? "Unavailable" : formatChange(change)}</strong>
             </button>
           </li>,
         )}

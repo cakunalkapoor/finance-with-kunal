@@ -1,13 +1,13 @@
 import type { EconomicIndicator } from "@/types";
 
 /** Editorial review date; market observations keep DATA_UPDATED_AT and their own dates. */
-export const COMMENTARY_REVIEWED_AT = "Dec 6, 2026";
+export const COMMENTARY_REVIEWED_AT = "Dec 8, 2026";
 
 /** Interpretation of the sourced observations shown beside each economic chart. */
 export const ECONOMIC_CONTEXT: Record<string, string> = {
   "opec-basket": "OPEC’s reference basket tracks physical crude prices. The current month’s chart point can reflect a partial month.",
   "us-gdp": "The second estimate raised Q3 growth to a 4.3% annualized pace from an initial 3.4%, mainly because investment and consumer spending were revised higher. Real GDP grew at a 2.2% annualized pace in Q2.",
-  "ea-gdp": "Eurostat reports euro-area real GDP growth of 0.4% quarter over quarter in Q3. The series uses the EA21 aggregate and reports quarterly growth.",
+  "ea-gdp": "Eurostat’s December 7 estimate put Q3 growth at 0.4% quarter over quarter and revised Q2 growth to 0.7%.",
   "china-gdp": "Q3 annual growth strengthened modestly. The November manufacturing survey stayed below 50 and covers a more recent period than the GDP report.",
   "india-gdp": "The November release attributed much of July–September growth to the secondary and services sectors. The 7.9% headline compares output with the same quarter a year earlier.",
   "us-jobless-claims": "Initial claims fell to 181,000 in the week ending November 28 from a revised 191,000. The four-week average was 194,000.",
@@ -27,7 +27,7 @@ export const ECONOMIC_CONTEXT: Record<string, string> = {
   "ca-payrolls": "Full-time employment rose by about 47,000 while part-time employment fell by about 23,000. The employment rate held at 60.5%.",
   "us-fed-funds": "The card shows November’s 3.88% monthly average. Markets dates the daily effective rate separately. The Fed held its 3.75–4.00% target range on October 28.",
   "ca-policy-rate": "The October 28 decision raised the overnight target by 25 basis points to 2.50%. The increase came despite weaker employment as inflation remained elevated. The policy target is an anchor for financing conditions, not the interest rate every household or firm pays.",
-  "us-trade-balance": "The September goods-and-services deficit narrowed from the revised August figure. Nominal trade balances combine price and volume effects; a narrower deficit alone cannot establish stronger domestic demand.",
+  "us-trade-balance": "The October goods-and-services deficit widened as the goods deficit increased and the services surplus shrank.",
   "ca-trade-balance": "September’s merchandise surplus increased from the revised August reading. This goods-only measure excludes services and differs in coverage from the US goods-and-services balance.",
   "us-tax-receipts": "The higher annualised revenue pace is a fiscal inflow measure. A judgement about the deficit also requires expenditure data; this is neither one quarter's cash collected nor the budget balance.",
   "ca-tax-receipts": "The increase strengthens the reported federal revenue side. The series is total government revenue at an annualised pace, so it is broader than taxes alone and cannot establish an improvement in the budget balance.",

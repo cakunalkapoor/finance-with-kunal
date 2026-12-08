@@ -6,7 +6,7 @@ import { COMMODITIES } from "@/lib/site-data";
 import opecData from "@/lib/opec-data.json";
 import { opecSnapshot } from "@/lib/opec-history.mjs";
 import { INVESTING_COMMODITY_URL } from "@/lib/external-links";
-import { formatNumber } from "@/lib/utils";
+import { formatCommodityPrice, formatNumber } from "@/lib/utils";
 import AssetTable, { type AssetRow } from "@/components/markets/AssetTable";
 
 export default function CommoditiesTable() {
@@ -17,8 +17,7 @@ export default function CommoditiesTable() {
     sub: c.unit,
     value: c.value,
     range52w: c,
-    // Gold and iron ore run to four figures; soybeans and copper don't.
-    price: c.value >= 1000 ? `$${formatNumber(c.value, 0)}` : `$${formatNumber(c.value)}`,
+    price: formatCommodityPrice(c.value, c.unit, c.value >= 1000 && c.unit !== "US¢/bu" ? 0 : 2),
     dailyChange: c.dailyChange,
     weekChange: c.weekChange,
     monthChange: c.monthChange,
@@ -58,7 +57,7 @@ export default function CommoditiesTable() {
       subtitle="Futures and physical basket prices · OPEC uses published daily basket assessments · each quote retains its own observation date"
       rangeNote={`52W bars cover 52 calendar weeks. Futures: Yahoo Finance daily closes. OPEC: daily basket-price assessments from the site owner’s supplied export, through ${latest.asOf}, in USD/bbl.`}
       rows={rows}
-      formatTooltip={(n) => (n >= 1000 ? formatNumber(n, 0) : formatNumber(n))}
+      formatTooltip={(value, row) => row.sub === "US¢/bu" ? formatCommodityPrice(value, row.sub) : formatNumber(value, value >= 1000 ? 0 : 2)}
     />
   );
 }

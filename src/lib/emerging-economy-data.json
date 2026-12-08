@@ -1,5 +1,5 @@
 {
-  "reviewedAt": "2026-12-06",
+  "reviewedAt": "2026-12-08",
   "indicators": [
     {
       "id": "my-gdp",
@@ -82,8 +82,8 @@
       ],
       "context": "Real GDP growth measures output rather than price changes. Check the displayed annual or quarterly basis before comparing countries.",
       "sourceUrl": "https://open.dosm.gov.my/data-catalogue/gdp_qtr_real",
-      "reviewedAt": "2026-12-06",
-      "description": "Real GDP at constant 2015 prices, change from the same quarter a year earlier; not seasonally adjusted. Source: Department of Statistics Malaysia; CC BY 4.0. Reviewed 2026-12-06.",
+      "reviewedAt": "2026-12-08",
+      "description": "Real GDP at constant 2015 prices, change from the same quarter a year earlier; not seasonally adjusted. Source: Department of Statistics Malaysia; CC BY 4.0. Reviewed 2026-12-08.",
       "apiUrl": "https://storage.dosm.gov.my/gdp/gdp_qtr_real.csv",
       "observationLabels": {
         "2022-10": "Q4 2022",
@@ -317,8 +317,8 @@
       ],
       "context": "This annual inflation rate compares consumer prices with the same month a year earlier. A lower rate means prices are rising more slowly; it does not necessarily mean prices fell.",
       "sourceUrl": "https://open.dosm.gov.my/data-catalogue/cpi_headline_inflation",
-      "reviewedAt": "2026-12-06",
-      "description": "National all-items CPI, percentage change from the same month a year earlier. Source: Department of Statistics Malaysia; CC BY 4.0. Reviewed 2026-12-06.",
+      "reviewedAt": "2026-12-08",
+      "description": "National all-items CPI, percentage change from the same month a year earlier. Source: Department of Statistics Malaysia; CC BY 4.0. Reviewed 2026-12-08.",
       "apiUrl": "https://storage.dosm.gov.my/cpi/cpi_2d_inflation.csv"
     },
     {
@@ -530,8 +530,8 @@
       ],
       "context": "This is a survey-based unemployment rate. Population coverage, seasonal adjustment and reference windows can differ between countries.",
       "sourceUrl": "https://open.dosm.gov.my/data-catalogue/lfs_month",
-      "reviewedAt": "2026-12-06",
-      "description": "National Labour Force Survey unemployment rate, not seasonally adjusted. Population weights change from the 2010 Census to the 2020 Census from 2025, creating a potential break in the history. Source: Department of Statistics Malaysia; CC BY 4.0. Reviewed 2026-12-06.",
+      "reviewedAt": "2026-12-08",
+      "description": "National Labour Force Survey unemployment rate, not seasonally adjusted. Population weights change from the 2010 Census to the 2020 Census from 2025, creating a potential break in the history. Source: Department of Statistics Malaysia; CC BY 4.0. Reviewed 2026-12-08.",
       "apiUrl": "https://storage.dosm.gov.my/labour/lfs_month.csv"
     },
     {
@@ -615,8 +615,8 @@
       ],
       "context": "Real GDP growth measures output rather than price changes. Check the displayed annual or quarterly basis before comparing countries.",
       "sourceUrl": "https://sidra.ibge.gov.br/tabela/5932",
-      "reviewedAt": "2026-12-06",
-      "description": "Real GDP at market prices, quarterly volume growth compared with the same quarter a year earlier; not seasonally adjusted. This is neither accumulated year-to-date nor rolling four-quarter growth. Source: IBGE / SIDRA. Reviewed 2026-12-06.",
+      "reviewedAt": "2026-12-08",
+      "description": "Real GDP at market prices, quarterly volume growth compared with the same quarter a year earlier; not seasonally adjusted. This is neither accumulated year-to-date nor rolling four-quarter growth. Source: IBGE / SIDRA. Reviewed 2026-12-08.",
       "apiUrl": "https://apisidra.ibge.gov.br/values/t/5932/n1/all/v/6561/p/last%2016/c11255/90707",
       "observationLabels": {
         "2022-10": "Q4 2022",
@@ -802,8 +802,8 @@
       ],
       "context": "This annual inflation rate compares consumer prices with the same month a year earlier. A lower rate means prices are rising more slowly; it does not necessarily mean prices fell.",
       "sourceUrl": "https://sidra.ibge.gov.br/tabela/7060",
-      "reviewedAt": "2026-12-06",
-      "description": "IPCA all-items consumer inflation, accumulated change over the preceding 12 months, national Brazil aggregate. Source: IBGE / SIDRA. Reviewed 2026-12-06.",
+      "reviewedAt": "2026-12-08",
+      "description": "IPCA all-items consumer inflation, accumulated change over the preceding 12 months, national Brazil aggregate. Source: IBGE / SIDRA. Reviewed 2026-12-08.",
       "apiUrl": "https://apisidra.ibge.gov.br/values/t/7060/n1/all/v/2265/p/last%2037/c315/7169"
     },
     {
@@ -971,8 +971,8 @@
       ],
       "context": "This is a survey-based unemployment rate. Population coverage, seasonal adjustment and reference windows can differ between countries.",
       "sourceUrl": "https://sidra.ibge.gov.br/tabela/6381",
-      "reviewedAt": "2026-12-06",
-      "description": "National Continuous PNAD unemployment rate, people aged 14+, not seasonally adjusted. Each monthly release describes the three-month moving quarter ending in that month. Source: IBGE / SIDRA. Reviewed 2026-12-06.",
+      "reviewedAt": "2026-12-08",
+      "description": "National Continuous PNAD unemployment rate, people aged 14+, not seasonally adjusted. Each monthly release describes the three-month moving quarter ending in that month. Source: IBGE / SIDRA. Reviewed 2026-12-08.",
       "apiUrl": "https://apisidra.ibge.gov.br/values/t/6381/n1/all/v/4099/p/last%2037",
       "observationLabels": {
         "2023-10": "Aug–Oct 2023 (3-month average)",
@@ -1384,13 +1384,117 @@
       "flag": "🇧🇩",
       "category": "inflation",
       "unit": "% YoY",
-      "value": 8.27,
-      "previousValue": 8.34,
-      "change": -0.07,
+      "value": 7.97,
+      "previousValue": 8.27,
+      "change": -0.3,
       "direction": "down",
       "isPositiveGood": false,
-      "period": "Oct 2026",
+      "period": "Nov 2026",
       "timeSeries": [
+        {
+          "date": "2023-10",
+          "value": 9.93
+        },
+        {
+          "date": "2023-11",
+          "value": 9.49
+        },
+        {
+          "date": "2023-12",
+          "value": 9.41
+        },
+        {
+          "date": "2024-01",
+          "value": 9.86
+        },
+        {
+          "date": "2024-02",
+          "value": 9.67
+        },
+        {
+          "date": "2024-03",
+          "value": 9.81
+        },
+        {
+          "date": "2024-04",
+          "value": 9.74
+        },
+        {
+          "date": "2024-05",
+          "value": 9.89
+        },
+        {
+          "date": "2024-06",
+          "value": 9.72
+        },
+        {
+          "date": "2024-07",
+          "value": 11.66
+        },
+        {
+          "date": "2024-08",
+          "value": 10.49
+        },
+        {
+          "date": "2024-09",
+          "value": 9.92
+        },
+        {
+          "date": "2024-10",
+          "value": 10.87
+        },
+        {
+          "date": "2024-11",
+          "value": 11.38
+        },
+        {
+          "date": "2024-12",
+          "value": 10.89
+        },
+        {
+          "date": "2025-01",
+          "value": 9.94
+        },
+        {
+          "date": "2025-02",
+          "value": 9.32
+        },
+        {
+          "date": "2025-03",
+          "value": 9.35
+        },
+        {
+          "date": "2025-04",
+          "value": 9.17
+        },
+        {
+          "date": "2025-05",
+          "value": 9.05
+        },
+        {
+          "date": "2025-06",
+          "value": 8.48
+        },
+        {
+          "date": "2025-07",
+          "value": 8.55
+        },
+        {
+          "date": "2025-08",
+          "value": 8.29
+        },
+        {
+          "date": "2025-09",
+          "value": 8.36
+        },
+        {
+          "date": "2025-10",
+          "value": 8.17
+        },
+        {
+          "date": "2025-11",
+          "value": 8.29
+        },
         {
           "date": "2025-12",
           "value": 8.49
@@ -1434,13 +1538,21 @@
         {
           "date": "2026-10",
           "value": 8.27
+        },
+        {
+          "date": "2026-11",
+          "value": 7.97
         }
       ],
       "context": "This annual inflation rate compares consumer prices with the same month a year earlier. A lower rate means prices are rising more slowly; it does not necessarily mean prices fell.",
-      "sourceUrl": "https://www.bb.org.bd/pub/weekly/selectedindi/15_november%202026.pdf",
-      "reviewedAt": "2026-11-20",
-      "description": "National headline CPI inflation on a point-to-point year-over-year basis, 2021–22 base. The latest reading comes from Table 14, row b, of the November 15 weekly indicators. Source: Bangladesh Bureau of Statistics via Bangladesh Bank. Reviewed 2026-11-20.",
+      "sourceUrl": "https://www.bssnews.net/business/454277",
+      "reviewedAt": "2026-12-07",
+      "description": "National headline CPI inflation on a point-to-point year-over-year basis, 2021–22 base. Source: Bangladesh Bureau of Statistics via Bangladesh Bank and Bangladesh Sangbad Sangstha. Reviewed 2026-12-07.",
       "sourceReferences": [
+        {
+          "label": "Bangladesh Bank Quarterly, Table II.1 (Oct 2023–Jun 2026)",
+          "url": "https://www.bb.org.bd/pub/quaterly/bbquarterly/bangladesh%20bank%20quarterly%2C%20%20vol%20xxiii%2C%20no%204.pdf#page=69"
+        },
         {
           "label": "October 25 indicators, Table 14: point-to-point CPI",
           "url": "https://www.bb.org.bd/pub/weekly/selectedindi/25_october%202026.pdf",
@@ -1450,9 +1562,13 @@
           "label": "November 15 indicators, Table 14: point-to-point CPI",
           "url": "https://www.bb.org.bd/pub/weekly/selectedindi/15_november%202026.pdf",
           "releaseDate": "2026-11-15"
+        },
+        {
+          "label": "November inflation release as reported by Bangladesh Sangbad Sangstha",
+          "url": "https://www.bssnews.net/business/454277",
+          "releaseDate": "2026-12-07"
         }
-      ],
-      "historyNote": "Limited history · 11 verified observations from the cited releases."
+      ]
     },
     {
       "id": "mx-cpi",
@@ -1632,13 +1748,197 @@
       "flag": "🇨🇱",
       "category": "inflation",
       "unit": "% YoY",
-      "value": 4.5,
-      "previousValue": 4.1,
-      "change": 0.4,
+      "value": 4.8,
+      "previousValue": 4.5,
+      "change": 0.3,
       "direction": "up",
       "isPositiveGood": false,
-      "period": "Oct 2026",
+      "period": "Nov 2026",
       "timeSeries": [
+        {
+          "date": "2022-10",
+          "value": 12.8
+        },
+        {
+          "date": "2022-11",
+          "value": 13.3
+        },
+        {
+          "date": "2022-12",
+          "value": 12.8
+        },
+        {
+          "date": "2023-01",
+          "value": 12.3
+        },
+        {
+          "date": "2023-02",
+          "value": 11.9
+        },
+        {
+          "date": "2023-03",
+          "value": 11.1
+        },
+        {
+          "date": "2023-04",
+          "value": 9.9
+        },
+        {
+          "date": "2023-05",
+          "value": 8.7
+        },
+        {
+          "date": "2023-06",
+          "value": 7.6
+        },
+        {
+          "date": "2023-07",
+          "value": 6.5
+        },
+        {
+          "date": "2023-08",
+          "value": 5.3
+        },
+        {
+          "date": "2023-09",
+          "value": 5.1
+        },
+        {
+          "date": "2023-10",
+          "value": 5.0
+        },
+        {
+          "date": "2023-11",
+          "value": 4.8
+        },
+        {
+          "date": "2023-12",
+          "value": 3.9
+        },
+        {
+          "date": "2024-01",
+          "value": 3.8
+        },
+        {
+          "date": "2024-02",
+          "value": 4.5
+        },
+        {
+          "date": "2024-03",
+          "value": 3.7
+        },
+        {
+          "date": "2024-04",
+          "value": 4.0
+        },
+        {
+          "date": "2024-05",
+          "value": 4.1
+        },
+        {
+          "date": "2024-06",
+          "value": 4.2
+        },
+        {
+          "date": "2024-07",
+          "value": 4.6
+        },
+        {
+          "date": "2024-08",
+          "value": 4.7
+        },
+        {
+          "date": "2024-09",
+          "value": 4.1
+        },
+        {
+          "date": "2024-10",
+          "value": 4.7
+        },
+        {
+          "date": "2024-11",
+          "value": 4.2
+        },
+        {
+          "date": "2024-12",
+          "value": 4.5
+        },
+        {
+          "date": "2025-01",
+          "value": 4.9
+        },
+        {
+          "date": "2025-02",
+          "value": 4.7
+        },
+        {
+          "date": "2025-03",
+          "value": 4.9
+        },
+        {
+          "date": "2025-04",
+          "value": 4.5
+        },
+        {
+          "date": "2025-05",
+          "value": 4.4
+        },
+        {
+          "date": "2025-06",
+          "value": 4.1
+        },
+        {
+          "date": "2025-07",
+          "value": 4.3
+        },
+        {
+          "date": "2025-08",
+          "value": 4.0
+        },
+        {
+          "date": "2025-09",
+          "value": 4.4
+        },
+        {
+          "date": "2025-10",
+          "value": 3.4
+        },
+        {
+          "date": "2025-11",
+          "value": 3.4
+        },
+        {
+          "date": "2025-12",
+          "value": 3.5
+        },
+        {
+          "date": "2026-01",
+          "value": 2.8
+        },
+        {
+          "date": "2026-02",
+          "value": 2.4
+        },
+        {
+          "date": "2026-03",
+          "value": 2.8
+        },
+        {
+          "date": "2026-04",
+          "value": 4.0
+        },
+        {
+          "date": "2026-05",
+          "value": 3.9
+        },
+        {
+          "date": "2026-06",
+          "value": 4.3
+        },
+        {
+          "date": "2026-07",
+          "value": 3.5
+        },
         {
           "date": "2026-08",
           "value": 4.1
@@ -1650,30 +1950,27 @@
         {
           "date": "2026-10",
           "value": 4.5
+        },
+        {
+          "date": "2026-11",
+          "value": 4.8
         }
       ],
       "context": "This annual inflation rate compares consumer prices with the same month a year earlier. A lower rate means prices are rising more slowly; it does not necessarily mean prices fell.",
-      "sourceUrl": "https://www.ine.gob.cl/sala-de-prensa/prensa/general/noticia/2026/11/06/%C3%ADndice-de-precios-al-consumidor-%28ipc%29-de-octubre-present%C3%B3-una-variaci%C3%B3n-mensual-de-0-5",
-      "reviewedAt": "2026-11-06",
-      "description": "National all-items consumer price inflation, percentage change over twelve months. Source: National Statistics Institute of Chile. Reviewed 2026-11-06.",
+      "sourceUrl": "https://si3.bcentral.cl/siete/ES/Siete/Cuadro/CAP_PRECIOS/MN_CAP_PRECIOS/IPC_VAREMP_2023?idSerie=F074.IPC.V12.Z.EP23.C.M",
+      "reviewedAt": "2026-12-07",
+      "description": "National all-items CPI, annual percentage change, from the official linked series on the 2023 base. Source: National Statistics Institute of Chile via the Central Bank of Chile. Reviewed 2026-12-07.",
       "sourceReferences": [
         {
-          "label": "August 2026 CPI release",
-          "url": "https://www.ine.gob.cl/sala-de-prensa/prensa/general/noticia/2026/09/08/%C3%ADndice-de-precios-al-consumidor-%28ipc%29-de-agosto-present%C3%B3-una-variaci%C3%B3n-mensual-de-0-6",
-          "releaseDate": "2026-09-08"
+          "label": "Central Bank of Chile linked annual CPI series (2023 base)",
+          "url": "https://si3.bcentral.cl/siete/ES/Siete/Cuadro/CAP_PRECIOS/MN_CAP_PRECIOS/IPC_VAREMP_2023?idSerie=F074.IPC.V12.Z.EP23.C.M"
         },
         {
-          "label": "September 2026 CPI release",
-          "url": "https://www.ine.gob.cl/press-room/news/2026/10/09/in-september-the-monthly-variation-of-the-consumer-price-index-%28cpi%29-was-0.4",
-          "releaseDate": "2026-10-09"
-        },
-        {
-          "label": "October 2026 CPI release",
-          "url": "https://www.ine.gob.cl/sala-de-prensa/prensa/general/noticia/2026/11/06/%C3%ADndice-de-precios-al-consumidor-%28ipc%29-de-octubre-present%C3%B3-una-variaci%C3%B3n-mensual-de-0-5",
-          "releaseDate": "2026-11-06"
+          "label": "INE November CPI bulletin",
+          "url": "https://www.ine.gob.cl/docs/default-source/%C3%ADndice-de-precios-al-consumidor/boletines/espa%C3%B1ol/2026/boletin-%C3%ADndice-de-precios-al-consumidor-noviembre-2026.pdf#page=1",
+          "releaseDate": "2026-12-07"
         }
-      ],
-      "historyNote": "Limited history · 3 verified observations from the cited releases."
+      ]
     },
     {
       "id": "cl-unemployment",

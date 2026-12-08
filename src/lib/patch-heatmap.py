@@ -10,7 +10,7 @@ Writes: replaces the heatmap section in site-data.ts (SP500_SECTORS through the
         src/lib/heatmap-return-history.json (dated one-week returns).
 
 For each constituent:
-  - value  = published index weight, renormalised over the names we carry
+  - value  = sourced weight, renormalised over the names we carry
   - change = WEEKLY change % from Yahoo Finance, or null when unavailable
 
 Sector aggregates:
@@ -40,9 +40,6 @@ SECTOR_ORDER = [
     "Communication", "Healthcare", "Industrials", "Energy", "Materials",
     "Utilities", "Real Estate", "Other",
 ]
-
-DESCRIPTION = "1-week % change · tile size = index weight · source: Yahoo Finance"
-
 
 def ts_escape(s):
     return s.replace("\\", "\\\\").replace('"', '\\"')
@@ -88,7 +85,7 @@ def build_sectors_ts(var_name, constituents, sectors_map, quotes_by_ticker):
         lines.append(f"    value: {round(total_w, 4)},")
         change = round(weighted / available_w, 2) if available_w else None
         returns["sectors"][sector] = change
-        lines.append(f"    change: {change if change is not None else 0.0},")
+        lines.append(f"    change: {'null' if change is None else change},")
         lines.append("    children: [")
         lines.append(",\n".join(children) + ",")
         lines.append("    ],")
@@ -129,16 +126,19 @@ def main():
     blocks, index_rows, counts, returns = [], [], {}, {}
     for idx_id, idx in catalogue.items():
         var = idx_id.upper()
-        quotes_by_ticker = {r["ticker"]: r for r in live.get(idx_id, [])}
+        quotes = [row for row in live.get(idx_id, []) if row.get("asOf") and row.get("weekChange") is not None]
+        quote_date = max((row["asOf"] for row in quotes), default=None)
+        quotes_by_ticker = {row["ticker"]: row for row in quotes if row["asOf"] == quote_date}
         block, returns[idx_id] = build_sectors_ts(var, idx["constituents"], sectors_map, quotes_by_ticker)
         blocks.append(block)
+        description = f'Tile weights from {idx["weightLabel"]} ({idx["asOf"]}), scaled to the stocks shown'
         index_rows.append(
             f'  {{ id: "{idx_id}", name: "{idx["name"]}", flag: "{idx["flag"]}", '
-            f'description: "{DESCRIPTION}", sectors: {var}_SECTORS }},'
+            f'description: "{ts_escape(description)}", quoteAsOf: {json.dumps(quote_date)}, sectors: {var}_SECTORS }},'
         )
-        counts[idx_id] = len(idx["constituents"])
+        counts[idx_id] = (len(idx["constituents"]), len(quotes_by_ticker))
 
-    total = sum(counts.values())
+    total = sum(count for count, _ in counts.values())
     header = f"""// ─────────────────────────────────────────────────────────────────────────────
 // HEATMAP CONSTITUENTS — LIVE WEEKLY % CHANGE from Yahoo Finance (yfinance)
 //
@@ -147,8 +147,8 @@ def main():
 //   npm run fetch:heatmap   && npm run patch:heatmap
 //
 // 11 indices, {total} constituents. Each ticker carries:
-//   - value:  published index weight (%), renormalised over the names carried
-//   - asOf:  the quote date from Yahoo, when available
+//   - value:  sourced weight (%), renormalised over the names carried
+//   - asOf:   the quote date from Yahoo, using only the latest session per index
 //   - change: WEEKLY change % (last close vs the close on or before 7 calendar
 //             days earlier), or null
 //
@@ -181,8 +181,7 @@ def main():
     SITE.write_text(pre + header + "\n\n".join(blocks) + "\n\n" + tail + src[end:])
 
     print("✓ patched site-data.ts")
-    for k, c in counts.items():
-        quoted = sum(1 for r in live.get(k, []) if r.get("weekChange") is not None)
+    for k, (c, quoted) in counts.items():
         print(f"  {k:10} {c:>4} tickers · {quoted:>4} quoted")
     print(f"  {'─' * 30}\n  Total: {total} constituents across {len(counts)} indices")
 

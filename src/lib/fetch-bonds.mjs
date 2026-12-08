@@ -38,6 +38,7 @@ import { fileURLToPath } from "node:url";
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const PROJECT   = path.resolve(__dirname, "..", "..");
 const OUT       = path.join(PROJECT, "src", "lib", "bonds-data.json");
+const refreshAsOf = process.env.REFRESH_AS_OF;
 
 const env      = fs.readFileSync(path.join(PROJECT, ".env.local"), "utf-8");
 const FRED_KEY = env.match(/^FRED_API_KEY=(.+)$/m)?.[1]?.trim() ?? "";
@@ -255,7 +256,8 @@ async function main() {
     let found = false;
     for (const { label, fn } of sources) {
       try {
-        const rows = await fn();
+        const fetched = await fn();
+        const rows = refreshAsOf ? fetched?.filter((row) => row.date <= refreshAsOf) : fetched;
         if (rows?.length) {
           const bond = await padTrend(buildBond(rows, country, flag, label, /IRLTLT/.test(label) ? "monthly" : cadence), trendFallback);
           bonds[key] = bond;

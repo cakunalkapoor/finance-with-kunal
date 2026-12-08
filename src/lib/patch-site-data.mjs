@@ -453,14 +453,15 @@ function patchEconomicIndicator(id, macroRec, { weekly = false } = {}) {
   }, tsLiteral(timeSeries));
 }
 // Yahoo-backed energy cards (Brent, NatGas): live weekly value + sparkline history.
-// NOTE: these cards' `description` prose is NOT patched here — the weekly task
-// rewrites it to match the new direction/value.
 function patchCommodityIndicator(id, rec) {
   if (process.argv.includes("--bonds-only")) return false;
   if (!rec || rec.value == null) return false;
   if (!rec.weeklyHistory?.length) throw new Error(`${id}: dated weekly observations required; fetch Yahoo again`);
+  if (!rec.daily || rec.daily.length < 2 || !Number.isFinite(rec.daily[0])) {
+    throw new Error(`${id}: dated weekly anchor required; fetch Yahoo again`);
+  }
   const wk = Number(rec.weekChange ?? 0);
-  const prev = +(rec.value / (1 + wk / 100)).toFixed(2);
+  const prev = rec.daily[0];
   return patchIndicatorObject(id, {
     value: rec.value,
     previousValue: prev,

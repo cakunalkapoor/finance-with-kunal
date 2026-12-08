@@ -31,6 +31,14 @@ class InternationalSources(unittest.TestCase):
         raw='TIME_PERIOD,OBS_VALUE\n2026-08,4.71834873\n2026-09,4.731234\n'
         self.assertEqual(source.parse_csv(raw,decimals=1),[{'date':'2026-08','value':4.7},{'date':'2026-09','value':4.7}])
 
+    def test_japan_cabinet_office_quarters_use_the_gdp_column(self):
+        raw = ('"Real, Seasonally Adjusted Series (Quarter-to-Quarter Percent Change)"\n'
+               ',GDP(Expenditure Approach),PrivateConsumption\n'
+               '2026/ 1- 3.,0.5,0.7\n4- 6.,0.6,-0.4\n7- 9.,-0.2,-0.2\n')
+        self.assertEqual(source.parse_japan_gdp(raw), [
+            {'date': '2026-01', 'value': 0.5}, {'date': '2026-04', 'value': 0.6}, {'date': '2026-07', 'value': -0.2},
+        ])
+
     def test_snapshot_endpoints_dates_deltas_and_sources_reconcile(self):
         snapshot=json.loads(PATH.with_name('international-economy-data.json').read_text())
         self.assertEqual(len(snapshot['indicators']),17)

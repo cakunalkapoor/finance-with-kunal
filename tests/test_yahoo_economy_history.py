@@ -36,6 +36,13 @@ class DatedWeeklyHistoryTests(unittest.TestCase):
         result = yahoo.derive(pd.DataFrame({"Close": range(100, 100 + len(dates))}, index=dates))
         self.assertEqual(result["weeklyHistory"][-1], {"date": "2026-10-29", "value": result["value"]})
 
+    def test_returns_use_the_prior_year_close_and_the_previous_calendar_month(self):
+        dates = pd.date_range("2025-12-30", "2026-02-07", tz="UTC")
+        history = pd.DataFrame({"Close": range(100, 100 + len(dates))}, index=dates)
+        result = yahoo.derive(history)
+        self.assertEqual(result["ytdChange"], 37.62)
+        self.assertEqual(result["monthChange"], 28.70)
+
 
 if __name__ == "__main__":
     unittest.main()

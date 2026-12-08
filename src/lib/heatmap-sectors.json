@@ -759,6 +759,10 @@
     "name": "Nissui Corporation",
     "sector": "Consumer Staples"
   },
+  "1347.HK": {
+    "name": "Hua Hong Grace Semiconductor Limited",
+    "sector": "Technology"
+  },
   "137310.KS": {
     "name": "SD Biosensor, Inc.",
     "sector": "Healthcare"
@@ -1082,6 +1086,10 @@
   "2337.TW": {
     "name": "Macronix International Co., Ltd.",
     "sector": "Technology"
+  },
+  "2338.HK": {
+    "name": "Weichai Power Co., Ltd.",
+    "sector": "Consumer Disc."
   },
   "2344.TW": {
     "name": "Winbond Electronics Corporation",
@@ -2266,10 +2274,6 @@
     "name": "FUJIFILM Holdings Corporation",
     "sector": "Industrials"
   },
-  "4902.T": {
-    "name": "Konica Minolta, Inc.",
-    "sector": "Industrials"
-  },
   "4904.TW": {
     "name": "Far EasTone Telecommunications Co., Ltd.",
     "sector": "Communication"
@@ -2293,6 +2297,10 @@
   "499790.KS": {
     "name": "GS P&L",
     "sector": "Industrials"
+  },
+  "5016.T": {
+    "name": "JX Advanced Metals Corporation",
+    "sector": "Technology"
   },
   "5019.T": {
     "name": "Idemitsu Kosan Co.,Ltd.",
@@ -2357,10 +2365,6 @@
   "5434.TW": {
     "name": "Topco Scientific Co.,Ltd.",
     "sector": "Technology"
-  },
-  "543A.T": {
-    "name": "ARCHION Corporation",
-    "sector": "Industrials"
   },
   "5469.TW": {
     "name": "HannStar Board Corporation",
@@ -2598,6 +2602,10 @@
     "name": "WinWay Technology Co., Ltd.",
     "sector": "Technology"
   },
+  "6525.T": {
+    "name": "Kokusai Electric Corporation",
+    "sector": "Technology"
+  },
   "6526.T": {
     "name": "Socionext Inc.",
     "sector": "Industrials"
@@ -2762,10 +2770,6 @@
     "name": "Nitto Denko Corporation",
     "sector": "Materials"
   },
-  "7004.T": {
-    "name": "Kanadevia Corporation",
-    "sector": "Industrials"
-  },
   "7011.T": {
     "name": "Mitsubishi Heavy Industries, Ltd.",
     "sector": "Industrials"
@@ -2792,10 +2796,6 @@
   },
   "7203.T": {
     "name": "Toyota Motor Corporation",
-    "sector": "Consumer Disc."
-  },
-  "7211.T": {
-    "name": "Mitsubishi Motors Corporation",
     "sector": "Consumer Disc."
   },
   "7261.T": {
@@ -3162,10 +3162,6 @@
     "name": "SoftBank Corp.",
     "sector": "Communication"
   },
-  "9501.T": {
-    "name": "Tokyo Electric Power Company Holdings, Incorporated",
-    "sector": "Utilities"
-  },
   "9502.T": {
     "name": "Chubu Electric Power Company, Incorporated",
     "sector": "Utilities"
@@ -3197,6 +3193,10 @@
   "9633.HK": {
     "name": "Nongfu Spring Co., Ltd.",
     "sector": "Consumer Staples"
+  },
+  "9697.T": {
+    "name": "Capcom Co., Ltd.",
+    "sector": "Communication"
   },
   "9735.T": {
     "name": "SECOM CO., LTD.",
@@ -3273,6 +3273,10 @@
   "9999.HK": {
     "name": "NetEase, Inc.",
     "sector": "Communication"
+  },
+  "A": {
+    "name": "Agilent Technologies, Inc.",
+    "sector": "Healthcare"
   },
   "AAF.L": {
     "name": "Airtel Africa Plc",
@@ -3459,10 +3463,6 @@
     "name": "Amgen Inc.",
     "sector": "Healthcare"
   },
-  "AMP": {
-    "name": "Ameriprise Financial, Inc.",
-    "sector": "Financials"
-  },
   "AMT": {
     "name": "American Tower Corporation",
     "sector": "Real Estate"
@@ -3523,10 +3523,6 @@
     "name": "Arm Holdings plc",
     "sector": "Technology"
   },
-  "ARX.TO": {
-    "name": "ARC Resources Ltd.",
-    "sector": "Energy"
-  },
   "ASIANPAINT.NS": {
     "name": "Asian Paints Limited",
     "sector": "Materials"
@@ -3542,10 +3538,6 @@
   "ATD.TO": {
     "name": "Alimentation Couche-Tard Inc.",
     "sector": "Consumer Disc."
-  },
-  "ATH.TO": {
-    "name": "Athabasca Oil Corporation",
-    "sector": "Energy"
   },
   "ATRL.TO": {
     "name": "AtkinsRéalis Group Inc.",
@@ -3660,6 +3652,10 @@
     "name": "Brookfield Business Corporation",
     "sector": "Industrials"
   },
+  "BBY.L": {
+    "name": "Balfour Beatty plc",
+    "sector": "Industrials"
+  },
   "BCE.TO": {
     "name": "BCE Inc.",
     "sector": "Communication"
@@ -3675,6 +3671,10 @@
   "BDX": {
     "name": "Becton, Dickinson and Company",
     "sector": "Healthcare"
+  },
+  "BE": {
+    "name": "Bloom Energy Corporation",
+    "sector": "Industrials"
   },
   "BEI-UN.TO": {
     "name": "Boardwalk Real Estate Investment Trust",
@@ -3692,10 +3692,6 @@
     "name": "Brookfield Renewable Partners L.P.",
     "sector": "Utilities"
   },
-  "BEZ.L": {
-    "name": "Beazley plc",
-    "sector": "Financials"
-  },
   "BGEO.L": {
     "name": "Lion Finance Group PLC",
     "sector": "Financials"
@@ -3708,8 +3704,8 @@
     "name": "Bausch Health Companies Inc.",
     "sector": "Healthcare"
   },
-  "BIP-UN.TO": {
-    "name": "Brookfield Infrastructure Partners L.P.",
+  "BIP.TO": {
+    "name": "Brookfield Infrastructure Partners Inc.",
     "sector": "Utilities"
   },
   "BIR.TO": {
@@ -3731,10 +3727,6 @@
   "BLND.L": {
     "name": "British Land Company PLC",
     "sector": "Real Estate"
-  },
-  "BLX.TO": {
-    "name": "Boralex Inc.",
-    "sector": "Utilities"
   },
   "BMO.TO": {
     "name": "Bank of Montreal",
@@ -3786,6 +3778,10 @@
   },
   "BRK-B": {
     "name": "Berkshire Hathaway Inc.",
+    "sector": "Financials"
+  },
+  "BSE.NS": {
+    "name": "BSE Limited",
     "sector": "Financials"
   },
   "BSX": {
@@ -3860,10 +3856,6 @@
     "name": "Commerzbank AG",
     "sector": "Financials"
   },
-  "CBRE": {
-    "name": "CBRE Group, Inc.",
-    "sector": "Real Estate"
-  },
   "CCA.TO": {
     "name": "Cogeco Communications Inc.",
     "sector": "Communication"
@@ -3916,10 +3908,6 @@
     "name": "The Cigna Group",
     "sector": "Healthcare"
   },
-  "CIEN": {
-    "name": "Ciena Corporation",
-    "sector": "Technology"
-  },
   "CIGI.TO": {
     "name": "Colliers International Group Inc.",
     "sector": "Real Estate"
@@ -3951,6 +3939,10 @@
   "CME": {
     "name": "CME Group Inc.",
     "sector": "Financials"
+  },
+  "CMG": {
+    "name": "Chipotle Mexican Grill, Inc.",
+    "sector": "Consumer Disc."
   },
   "CMI": {
     "name": "Cummins Inc.",
@@ -4075,10 +4067,6 @@
   "CTEC.L": {
     "name": "Convatec Group PLC",
     "sector": "Healthcare"
-  },
-  "CTVA": {
-    "name": "Corteva, Inc.",
-    "sector": "Materials"
   },
   "CU.TO": {
     "name": "Canadian Utilities Limited",
@@ -4228,17 +4216,13 @@
     "name": "DexCom, Inc.",
     "sector": "Healthcare"
   },
-  "EA": {
-    "name": "Electronic Arts Inc.",
-    "sector": "Communication"
-  },
-  "EBAY": {
-    "name": "eBay Inc.",
-    "sector": "Consumer Disc."
-  },
   "ECL": {
     "name": "Ecolab Inc.",
     "sector": "Materials"
+  },
+  "ED": {
+    "name": "Consolidated Edison, Inc.",
+    "sector": "Utilities"
   },
   "EDR.TO": {
     "name": "Endeavour Silver Corp.",
@@ -4308,10 +4292,6 @@
     "name": "Siemens Energy AG",
     "sector": "Industrials"
   },
-  "ENT.L": {
-    "name": "Entain Plc",
-    "sector": "Consumer Disc."
-  },
   "ENX.PA": {
     "name": "Euronext N.V.",
     "sector": "Financials"
@@ -4372,9 +4352,17 @@
     "name": "Experian plc",
     "sector": "Industrials"
   },
+  "EZJ.L": {
+    "name": "easyJet plc",
+    "sector": "Industrials"
+  },
   "F": {
     "name": "Ford Motor Company",
     "sector": "Consumer Disc."
+  },
+  "FANG": {
+    "name": "Diamondback Energy, Inc.",
+    "sector": "Energy"
   },
   "FAST": {
     "name": "Fastenal Company",
@@ -4416,14 +4404,6 @@
   "FITB": {
     "name": "Fifth Third Bancorp",
     "sector": "Financials"
-  },
-  "FIX": {
-    "name": "Comfort Systems USA, Inc.",
-    "sector": "Industrials"
-  },
-  "FLEX": {
-    "name": "Flex Ltd.",
-    "sector": "Technology"
   },
   "FM.TO": {
     "name": "First Quantum Minerals Ltd.",
@@ -4649,6 +4629,10 @@
     "name": "Robinhood Markets, Inc.",
     "sector": "Financials"
   },
+  "HOT.DE": {
+    "name": "HOCHTIEF Aktiengesellschaft",
+    "sector": "Industrials"
+  },
   "HPE": {
     "name": "Hewlett Packard Enterprise Company",
     "sector": "Technology"
@@ -4680,10 +4664,6 @@
   "HWM": {
     "name": "Howmet Aerospace Inc.",
     "sector": "Industrials"
-  },
-  "HWX.TO": {
-    "name": "Headwater Exploration Inc.",
-    "sector": "Energy"
   },
   "IAG.L": {
     "name": "International Consolidated Airlines Group S.A.",
@@ -4793,6 +4773,10 @@
     "name": "ITC Limited",
     "sector": "Consumer Staples"
   },
+  "ITH.L": {
+    "name": "Ithaca Energy plc",
+    "sector": "Energy"
+  },
   "ITRK.L": {
     "name": "Intertek Group plc",
     "sector": "Industrials"
@@ -4829,10 +4813,6 @@
     "name": "JSW Steel Limited",
     "sector": "Materials"
   },
-  "JWEL.TO": {
-    "name": "Jamieson Wellness Inc.",
-    "sector": "Consumer Staples"
-  },
   "K.TO": {
     "name": "Kinross Gold Corporation",
     "sector": "Materials"
@@ -4861,10 +4841,6 @@
     "name": "Kingfisher plc",
     "sector": "Consumer Disc."
   },
-  "KHC": {
-    "name": "The Kraft Heinz Company",
-    "sector": "Consumer Staples"
-  },
   "KKR": {
     "name": "KKR & Co. Inc.",
     "sector": "Financials"
@@ -4872,6 +4848,10 @@
   "KLAC": {
     "name": "KLA Corporation",
     "sector": "Technology"
+  },
+  "KMB": {
+    "name": "Kimberly-Clark Corporation",
+    "sector": "Consumer Staples"
   },
   "KMI": {
     "name": "Kinder Morgan, Inc.",
@@ -4908,10 +4888,6 @@
   "LAND.L": {
     "name": "Land Securities Group Plc",
     "sector": "Real Estate"
-  },
-  "LB.TO": {
-    "name": "Laurentian Bank of Canada",
-    "sector": "Financials"
   },
   "LGEN.L": {
     "name": "Legal & General Group Plc",
@@ -5110,6 +5086,10 @@
     "name": "Merck KGaA",
     "sector": "Healthcare"
   },
+  "MRNA": {
+    "name": "Moderna, Inc.",
+    "sector": "Healthcare"
+  },
   "MRO.L": {
     "name": "Melrose Industries PLC",
     "sector": "Industrials"
@@ -5128,6 +5108,10 @@
   },
   "MS": {
     "name": "Morgan Stanley",
+    "sector": "Financials"
+  },
+  "MSCI": {
+    "name": "MSCI Inc.",
     "sector": "Financials"
   },
   "MSFT": {
@@ -5178,6 +5162,10 @@
     "name": "Nebius Group N.V.",
     "sector": "Communication"
   },
+  "NDAQ": {
+    "name": "Nasdaq, Inc.",
+    "sector": "Financials"
+  },
   "NEE": {
     "name": "NextEra Energy, Inc.",
     "sector": "Utilities"
@@ -5202,17 +5190,9 @@
     "name": "National Grid plc",
     "sector": "Utilities"
   },
-  "NG.TO": {
-    "name": "NovaGold Resources Inc.",
-    "sector": "Materials"
-  },
   "NGEX.TO": {
     "name": "NGEx Minerals Ltd.",
     "sector": "Materials"
-  },
-  "NKE": {
-    "name": "NIKE, Inc.",
-    "sector": "Consumer Disc."
   },
   "NOC": {
     "name": "Northrop Grumman Corporation",
@@ -5317,10 +5297,6 @@
   "PAAS.TO": {
     "name": "Pan American Silver Corp.",
     "sector": "Materials"
-  },
-  "PAH3.DE": {
-    "name": "Porsche Automobil Holding SE",
-    "sector": "Consumer Disc."
   },
   "PANW": {
     "name": "Palo Alto Networks, Inc.",
@@ -5427,10 +5403,6 @@
     "name": "PrairieSky Royalty Ltd.",
     "sector": "Energy"
   },
-  "PSN.L": {
-    "name": "Persimmon Plc",
-    "sector": "Consumer Disc."
-  },
   "PSON.L": {
     "name": "Pearson plc",
     "sector": "Communication"
@@ -5531,10 +5503,6 @@
     "name": "Renault SA",
     "sector": "Consumer Disc."
   },
-  "ROK": {
-    "name": "Rockwell Automation, Inc.",
-    "sector": "Industrials"
-  },
   "ROP": {
     "name": "Roper Technologies, Inc.",
     "sector": "Technology"
@@ -5619,17 +5587,13 @@
     "name": "Standard Life plc",
     "sector": "Financials"
   },
-  "SDR.L": {
-    "name": "Schroders plc",
-    "sector": "Financials"
-  },
   "SEA.TO": {
     "name": "Seabridge Gold Inc.",
     "sector": "Materials"
   },
-  "SES.TO": {
-    "name": "SECURE Waste Infrastructure Corp.",
-    "sector": "Industrials"
+  "SGD.TO": {
+    "name": "Snowline Gold Corp.",
+    "sector": "Materials"
   },
   "SGE.L": {
     "name": "The Sage Group plc",
@@ -5840,6 +5804,10 @@
     "name": "Tata Steel Limited",
     "sector": "Materials"
   },
+  "TBX.TO": {
+    "name": "TRIBUTARY EXPLORATION INC",
+    "sector": "Energy"
+  },
   "TCS.NS": {
     "name": "Tata Consultancy Services Limited",
     "sector": "Technology"
@@ -5976,13 +5944,13 @@
     "name": "TerraVest Industries Inc.",
     "sector": "Energy"
   },
-  "TXG.TO": {
-    "name": "Torex Gold Resources Inc.",
-    "sector": "Materials"
-  },
   "TXN": {
     "name": "Texas Instruments Incorporated",
     "sector": "Technology"
+  },
+  "TXR.TO": {
+    "name": "Torex Resources Inc.",
+    "sector": "Materials"
   },
   "UBER": {
     "name": "Uber Technologies, Inc.",
@@ -6044,6 +6012,10 @@
     "name": "Valero Energy Corporation",
     "sector": "Energy"
   },
+  "VMRK": {
+    "name": "Vivmark Residential",
+    "sector": "Real Estate"
+  },
   "VNA.DE": {
     "name": "Vonovia SE",
     "sector": "Real Estate"
@@ -6068,13 +6040,13 @@
     "name": "Vertex Pharmaceuticals Incorporated",
     "sector": "Healthcare"
   },
-  "VST": {
-    "name": "Vistra Corp.",
-    "sector": "Utilities"
-  },
   "VTR": {
     "name": "Ventas, Inc.",
     "sector": "Real Estate"
+  },
+  "VYLR": {
+    "name": "Vylor Inc.",
+    "sector": "Financials"
   },
   "VZ": {
     "name": "Verizon Communications Inc.",
@@ -6088,9 +6060,9 @@
     "name": "Westinghouse Air Brake Technologies Corporation",
     "sector": "Industrials"
   },
-  "WBD": {
-    "name": "Warner Bros. Discovery, Inc.",
-    "sector": "Communication"
+  "WAT": {
+    "name": "Waters Corporation",
+    "sector": "Healthcare"
   },
   "WCN.TO": {
     "name": "Waste Connections, Inc.",
@@ -6128,10 +6100,6 @@
     "name": "West Fraser Timber Co. Ltd.",
     "sector": "Materials"
   },
-  "WIPRO.NS": {
-    "name": "Wipro Limited",
-    "sector": "Technology"
-  },
   "WM": {
     "name": "Waste Management, Inc.",
     "sector": "Industrials"
@@ -6152,6 +6120,10 @@
     "name": "Wheaton Precious Metals Corp.",
     "sector": "Materials"
   },
+  "WPP.L": {
+    "name": "WPP plc",
+    "sector": "Communication"
+  },
   "WSP.TO": {
     "name": "WSP Global Inc.",
     "sector": "Industrials"
@@ -6171,6 +6143,10 @@
   "XOM": {
     "name": "ExxonMobil Holdings Corporation",
     "sector": "Energy"
+  },
+  "YUM": {
+    "name": "Yum! Brands, Inc.",
+    "sector": "Consumer Disc."
   },
   "ZAL.DE": {
     "name": "Zalando SE",

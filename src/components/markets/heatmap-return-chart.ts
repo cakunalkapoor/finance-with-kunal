@@ -10,7 +10,7 @@ export type HeatmapReturnTarget = {
   key: string;
 };
 
-type IndexReturns = Record<HeatmapReturnTarget["group"], Record<string, number | null>>;
+type IndexReturns = Record<HeatmapReturnTarget["group"], Partial<Record<string, number | null>>>;
 const snapshots: ReadonlyArray<{ date: string; indices: Record<string, IndexReturns> }> = history;
 const publishedThrough = new Date(`${DATA_UPDATED_AT} UTC`).toISOString().slice(0, 10);
 const shortDate = new Intl.DateTimeFormat("en-US", { month: "short", day: "numeric", timeZone: "UTC" });

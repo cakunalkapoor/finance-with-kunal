@@ -5,9 +5,8 @@ Build the heatmap constituent catalogue from the index membership workbook.
 Reads:  data/index-constituents.xlsx  ("All Constituents" sheet)
 Writes: src/lib/heatmap-catalogue.json
 
-The workbook carries published index weights for 11 indices. It replaces the
-hand-tuned weight tables that used to live inline in patch-heatmap.py, so tile
-area is now the real index weight rather than an estimate.
+The workbook carries dated administrator weights, tracker holdings and other
+estimates for 11 indices. Tile area uses these sourced weights.
 
 Two indices in the workbook are whole-market listings rather than index
 membership (TAIEX 1095 rows, KOSPI 832), and the S&P 500's tail is far below
@@ -62,6 +61,16 @@ INDEX_SUFFIX = {
     "kospi": ".KS", "twse": ".TW",
 }
 
+WEIGHT_LABEL = {
+    "sp500": "IVV holdings proxy", "ndx": "CNDX holdings proxy",
+    "tsx": "XIC holdings proxy", "ftse": "FTSE 100 ETF holdings proxy",
+    "dax": "DAX ETF holdings proxy", "cac": "CAC 40 ETF holdings proxy",
+    "nifty50": "Nifty 50 BeES holdings proxy", "nikkei": "CSOP Nikkei 225 ETF holdings proxy",
+    "hsi": "indicative Hang Seng rebalance weights",
+    "kospi": "reported top weights and estimated weights for other stocks",
+    "twse": "reported top weights and estimated weights for other stocks",
+}
+
 
 # ──────────────────────────────────────────────────────────────────────────────
 # Placeholder rows to drop.
@@ -96,8 +105,8 @@ SYMBOL_OVERRIDES = {
 
 
 def y_us(t):
-    # Share classes use a dash on Yahoo: BRK.B -> BRK-B
-    return t.replace(".", "-")
+    # Vendors write share classes with a dot or space. Yahoo uses a dash.
+    return t.replace(".", "-").replace(" ", "-")
 
 
 def y_tsx(t):
@@ -184,6 +193,7 @@ def main():
             "flag": flag,
             "suffix": INDEX_SUFFIX[idx_id],
             "asOf": as_of.get(idx_id),
+            "weightLabel": WEIGHT_LABEL[idx_id],
             "sourceCount": len(items),
             "coverage": round(cover / total * 100, 2) if total else 0.0,
             "constituents": kept,

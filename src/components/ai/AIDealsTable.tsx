@@ -101,7 +101,7 @@ export default function AIDealsTable() {
                 borderBottom: "1px solid var(--color-space-border)",
               }}
             >
-              {["Company", "Announced/committed (USD)", "Post-money (USD)", "Date"].map((h) => (
+              {["Company", "Announced/reported (USD)", "Post-money (USD)", "Announcement or report"].map((h) => (
                 <th
                   key={h}
                   className="px-4 py-2.5 text-left font-semibold tracking-widest uppercase whitespace-nowrap"
@@ -113,7 +113,7 @@ export default function AIDealsTable() {
             </tr>
           </thead>
           <tbody>
-            {[...AI_DEALS].sort((a, b) => a.company.localeCompare(b.company, "en")).map((deal, i) => (
+            {[...AI_DEALS].sort((a, b) => b.date.localeCompare(a.date) || a.company.localeCompare(b.company, "en")).map((deal, i) => (
               <tr
                 key={`${deal.company}-${deal.date}`}
                 style={{
@@ -144,7 +144,7 @@ export default function AIDealsTable() {
                       fontSize: "10px",
                     }}
                   >
-                    {deal.round} · {deal.leadInvestors}
+                    {deal.round}{deal.leadInvestors && ` · ${deal.leadInvestors}`}
                   </div>
                 </td>
                 <td

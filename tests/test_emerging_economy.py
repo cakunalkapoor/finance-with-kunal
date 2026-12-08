@@ -84,7 +84,8 @@ class EmergingSources(unittest.TestCase):
             self.assertTrue(row['sourceUrl'].startswith('https://'))
             if 'apiUrl' not in row:
                 self.assertTrue(row['sourceReferences'])
-                self.assertTrue(row['historyNote'])
+                if len(points) < 37:
+                    self.assertTrue(row['historyNote'])
         fiscal = next(row for row in snapshot['indicators'] if row['id'] == 'bd-gdp')
         year, month = map(int, fiscal['timeSeries'][-1]['date'].split('-'))
         fiscal_start = year if month >= 7 else year - 1

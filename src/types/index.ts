@@ -155,8 +155,8 @@ export interface ForexRate extends MarketRange52w {
 
 export interface HeatmapSector {
   name: string;
-  value: number; // market cap weight
-  change: number;
+  value: number; // normalized weight of the constituents shown
+  change: number | null;
   children?: HeatmapStock[];
 }
 
@@ -178,6 +178,7 @@ export interface HeatmapIndex {
   name: string;
   flag: string;
   description: string;
+  quoteAsOf: string | null;
   sectors: HeatmapSector[];
 }
 
@@ -448,9 +449,9 @@ export interface AIDeal {
   amount: number;
   /** Post-money valuation, USD billions. Omitted where not disclosed. */
   valuation?: number;
-  /** Announcement date, ISO yyyy-mm-dd. */
+  /** Announcement or reporting date, ISO yyyy-mm-dd. */
   date: string;
-  leadInvestors: string;
+  leadInvestors?: string;
   source: string;
   sourceUrl: string;
 }

@@ -23,6 +23,7 @@ import {
   AI_CAPEX_CONTEXT,
   AI_CHIPS,
   AI_DATA_ASOF,
+  AMAZON_Q3_FILING,
   AI_FX_SOURCES,
   AI_LABOUR,
   AI_PRIVATE_CAPITAL,
@@ -109,7 +110,7 @@ export default function AIPage() {
           // literal here would silently drift from them on the next revision.
           stats={[
             { label: "2026 capex", value: figure(AI_CAPEX_CONTEXT, "capex-total"), detail: "Company-wide · four hyperscalers" },
-            { label: "Q3 VC share", value: figure(AI_PRIVATE_CAPITAL, "ai-share"), detail: "Oct 2 global snapshot" },
+            { label: "AI share of venture funding", value: figure(AI_PRIVATE_CAPITAL, "november-share"), detail: "November global snapshot" },
             { label: "AI job cuts", value: figure(AI_LABOUR, "leading-reason"), detail: "November employer attribution" },
           ]}
         />
@@ -141,7 +142,7 @@ export default function AIPage() {
               >
                 Anthropic&rsquo;s final prospectus reports {figure(AI_REVENUE, "anthropic")}
                 {" "}in company revenue for the September quarter. OpenAI&rsquo;s roughly $50B
-                is an annualized pace net of partner shares. NVIDIA Data Center and Google
+                is a reported annualized pace. NVIDIA Data Center and Google
                 Cloud disclose quarterly revenue for individual businesses, while TSMC
                 reports accelerators as a share of company revenue.
               </AIFigureSection>
@@ -165,6 +166,11 @@ export default function AIPage() {
                 revenue over time; it does not establish the return on that spending. The four
                 capex plans include businesses beyond AI and use different lease conventions.
                 The electricity figure is an IEA projection for 2030, not observed 2026 demand.
+                The AWS portion of the backlog is reported in the{" "}
+                <a href={AMAZON_Q3_FILING} target="_blank" rel="noopener noreferrer"
+                  className="font-semibold underline-offset-2 hover:underline">
+                  Amazon Q3 filing
+                </a>.
               </AIFigureSection>
             </Reveal>
 
@@ -197,7 +203,7 @@ export default function AIPage() {
                   rel="noopener noreferrer"
                   className="font-semibold underline-offset-2 hover:underline"
                 >
-                  Federal Reserve
+                  {AI_FX_SOURCES.skHynix.label}
                 </a>{" "}
                 and{" "}
                 <a
@@ -206,7 +212,7 @@ export default function AIPage() {
                   rel="noopener noreferrer"
                   className="font-semibold underline-offset-2 hover:underline"
                 >
-                  Yahoo EUR/USD
+                  {AI_FX_SOURCES.asml.label}
                 </a>{" "}
                 exchange rates, respectively, and rounded to the nearest $0.1B.
               </AIFigureSection>
@@ -227,7 +233,7 @@ export default function AIPage() {
                 columns={2}
                 glow="purple"
               >
-                Employers cited AI in 28% of November announcements, up from about 3% in
+                Employers cited AI for 28% of announced November job cuts, up from about 3% in
                 October. The share for January through November was about 21%. Challenger
                 records the reasons employers give when announcing cuts. Technology-sector
                 totals cover all reported reasons and can overlap with AI-attributed cuts.
@@ -246,23 +252,18 @@ export default function AIPage() {
                 figures={AI_PRIVATE_CAPITAL}
                 columns={2}
               >
-                AI accounted for $102B of $159B in reported Q3 venture funding, about 64%.
-                That remains a large concentration even though it is below the earlier Q1
-                and Q2 snapshots. The three H1 OpenAI and Anthropic announcements sum to $217B,
-                about 42% of the later $515B H1 total. These figures mix announced or committed
-                rounds with funding-database snapshots, so they do not measure cash deployed
-                or investment returns. Quarter vintages and later revisions remain labelled.
-                Reuters&rsquo; October 19 report describes talks for another roughly $30B
-                OpenAI round; those prospective terms are excluded from the announced-round
-                table and totals.{" "}
+                Crunchbase reported a 75% AI share in November, up from 66% in October.
+                Its November total includes OpenAI&rsquo;s reported $11B first close. The separate
+                $26B private placement that closed alongside Anthropic&rsquo;s IPO includes a portion
+                of Google&rsquo;s earlier commitment, according to{" "}
                 <a
-                  href="https://live.euronext.com/en/financial-news/exclusive-openai-seeks-accelerate-fundraising-ahead-anthropic-ipo-sources-say"
+                  href="https://www.sec.gov/Archives/edgar/data/2130357/000162828026075973/ant-20261119.htm"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="font-semibold underline-offset-2 hover:underline"
                 >
-                  Reported financing talks
-                </a>
+                  Anthropic&rsquo;s SEC filing
+                </a>.
               </AIFigureSection>
             </Reveal>
           </div>

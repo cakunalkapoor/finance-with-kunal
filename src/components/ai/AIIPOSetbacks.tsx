@@ -2,7 +2,6 @@ import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import SciFiCard, { CardHeader } from "@/components/ui/SciFiCard";
 import { BLOG_ARTICLES } from "@/lib/blog-data";
-import { AI_DATA_ASOF } from "@/lib/ai-data";
 import { FONT_MONO } from "@/lib/utils";
 
 /** Reuse the article's dated evidence so the briefing and full analysis agree. */
@@ -15,7 +14,7 @@ export default function AIIPOSetbacks() {
       <SciFiCard glow="purple">
         <CardHeader
           title="AI infrastructure IPO setbacks"
-          subtitle={`Selected cases · reporting reviewed ${AI_DATA_ASOF} · original currencies retained`}
+          subtitle={`Selected cases · original analysis published ${article.date} · original currencies retained`}
         />
         <p className="px-4 pb-4 text-xs leading-6 sm:px-5" style={{ color: "var(--color-text-secondary)" }}>
           Public-market funding is testing the AI buildout. A withdrawn offering, a reported

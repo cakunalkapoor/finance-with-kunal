@@ -64,7 +64,7 @@ export default function AICapexChart() {
       formatter: (params: any) => {
         const rows = Array.isArray(params) ? params : [params];
         const idx = rows[0]?.dataIndex ?? 0;
-        const plan = AI_CAPEX[idx];
+        const plan = SORTED_CAPEX[idx];
         const range =
           plan.low === plan.high ? `$${plan.low}B` : `$${plan.low}–${plan.high}B`;
         return `<div style="padding:2px 4px;max-width:230px">
