@@ -11,6 +11,7 @@ export function ChangeStack({
   suffix = "%",
   /** Bond moves are already in percentage POINTS, so they're signed but not "%". */
   raw = false,
+  positiveIsUp = !raw,
   missingLabel = "—",
 }: {
   /** A `null` value renders as a dash — some rows genuinely have no figure for
@@ -19,6 +20,7 @@ export function ChangeStack({
   digits?: number;
   suffix?: string;
   raw?: boolean;
+  positiveIsUp?: boolean;
   missingLabel?: string;
 }) {
   return (
@@ -38,7 +40,7 @@ export function ChangeStack({
           <span
             title={title}
             className={`font-semibold whitespace-nowrap ${
-              value == null ? "" : getChangeColor(value, !raw)
+              value == null ? "" : getChangeColor(value, positiveIsUp)
             }`}
             style={{
               fontFamily: FONT_MONO,

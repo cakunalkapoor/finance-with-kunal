@@ -33,6 +33,8 @@ export interface AssetRow {
   sub: string;
   /** Preformatted, because $84.62, 1.3421 and 99.66 all want different rules. */
   price: string;
+  /** Whether a rising quote means the named asset is strengthening. */
+  positiveIsUp?: boolean;
   value: number;
   range52w?: MarketRange52w;
   rangeUnavailableReason?: string;
@@ -178,18 +180,19 @@ export default function AssetTable({
                       {row.price}
                     </span>
                     <div
-                      className={`font-semibold ${row.dailyChange == null ? "" : getChangeColor(row.dailyChange)}`}
+                      className={`font-semibold ${row.dailyChange == null ? "" : getChangeColor(row.dailyChange, row.positiveIsUp)}`}
                       style={{ fontFamily: FONT_MONO, fontSize: "10px" }}
                     >
                       {row.dailyChange == null ? "—" : formatChange(row.dailyChange)} 1D
                     </div>
                     <QuoteDate asOf={row.datedHistory?.at(-1)?.date ?? row.dailyDates?.at(-1)} />
                     <RangeBar value={row.value} range={row.range52w ?? {}} label={`${row.name} (${row.sub})`}
-                      format={format} missingReason={row.rangeUnavailableReason} />
+                      format={format} missingReason={row.rangeUnavailableReason} positiveIsUp={row.positiveIsUp} />
                   </td>
 
                   <td className="px-4 py-3">
                     <ChangeStack
+                      positiveIsUp={row.positiveIsUp}
                       items={[
                         { label: "1W", value: row.weekChange },
                         { label: "1M", value: row.monthChange },
@@ -206,6 +209,7 @@ export default function AssetTable({
                       labels={dated ? dated.map((point) => point.date) : labelsFor(chartView, slice.length, row.dailyDates)}
                       ariaLabel={`${row.name}, ${dated ? `${dated[0].date} to ${dated.at(-1)!.date}` : windowLabel(chartView, 156, row.dailyDates)}`}
                       format={format}
+                      positiveIsUp={row.positiveIsUp}
                     />}
                   </td>
                 </tr>
@@ -216,9 +220,11 @@ export default function AssetTable({
       </div>
       <MarketQuotePopover preview={preview} renderQuote={(row, headingId, close) => {
         const dated = row.datedHistory && filterByHorizon(row.datedHistory, "3M");
+        const subtitle = row.positiveIsUp === false ? `${row.sub} · Higher quote means a weaker local currency` : row.sub;
         return <MarketQuoteDetails quote={{ ...row, ...row.range52w, symbol: row.key, flag: row.icon }}
-          name={row.name} subtitle={row.sub} price={row.price} asOf={row.datedHistory?.at(-1)?.date ?? row.dailyDates?.at(-1)}
+          name={row.name} subtitle={subtitle} price={row.price} asOf={row.datedHistory?.at(-1)?.date ?? row.dailyDates?.at(-1)}
           headingId={headingId} href={row.href} close={close} format={(value) => formatTooltip(value, row)}
+          positiveIsUp={row.positiveIsUp}
           history={dated && { values: dated.map(({ value }) => value), labels: dated.map(({ date }) => marketDate(date)) }}
           source={dated ? row.range52w?.range52wSource : undefined} />;
       }} />

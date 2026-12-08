@@ -7,6 +7,7 @@ export default function RangeBar({
   value, range, label, format = (n) => formatNumber(n, n > 10000 ? 0 : 2),
   missingReason = "A full year of daily observations is unavailable.",
   showSource = false,
+  positiveIsUp = true,
 }: {
   value: number;
   range: MarketRange52w;
@@ -14,6 +15,7 @@ export default function RangeBar({
   format?: (value: number) => string;
   missingReason?: string;
   showSource?: boolean;
+  positiveIsUp?: boolean;
 }) {
   const position = rangePosition(value, range.low52w, range.high52w);
   if (position == null) {
@@ -34,12 +36,12 @@ export default function RangeBar({
   return (
     <div className="mt-1.5 flex w-full min-w-0 flex-col gap-1 text-[10px]" style={{ fontFamily: FONT_MONO }}>
       <div role="img" aria-label={description} title={description} className="flex min-w-0 flex-col gap-1">
-        <div className="font-semibold" style={{ color: "var(--color-market-up)" }}>H: {format(high)}</div>
+        <div className="font-semibold" style={{ color: positiveIsUp ? "var(--color-market-up)" : "var(--color-market-down)" }}>H: {format(high)}</div>
         <div className="relative h-1 rounded-full" style={{ background: "var(--color-space-border)" }} aria-hidden>
           <div className="absolute top-0 left-0 h-full rounded-full" style={{ width: `${position}%`, background: "linear-gradient(90deg, rgba(167,139,250,0.4), rgba(167,139,250,0.8))" }} />
           <div className="absolute top-1/2 -translate-y-1/2 size-1.5 rounded-full" style={{ left: `calc(${position}% - 3px)`, background: "var(--color-neon-cyan)", boxShadow: "0 0 4px var(--color-neon-cyan)" }} />
         </div>
-        <div className="font-semibold" style={{ color: "var(--color-market-down)" }}>L: {format(low)}</div>
+        <div className="font-semibold" style={{ color: positiveIsUp ? "var(--color-market-down)" : "var(--color-market-up)" }}>L: {format(low)}</div>
       </div>
       {showSource && range.range52wSourceUrl && (
         <a href={range.range52wSourceUrl} target="_blank" rel="noopener noreferrer"

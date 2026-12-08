@@ -21,6 +21,7 @@ export default function ForexTable() {
     value: fx.value,
     range52w: fx,
     price: formatRate(fx.value, fx.pair),
+    positiveIsUp: !fx.pair.startsWith("USD/"),
     dailyChange: fx.dailyChange,
     weekChange: fx.weekChange,
     monthChange: fx.monthChange,
@@ -36,7 +37,7 @@ export default function ForexTable() {
     <AssetTable
       section="currencies"
       title="Currencies"
-      subtitle="Spot rates vs USD"
+      subtitle="Percentages show moves in the displayed quotes. Higher USD/CAD, USD/INR, and USD/JPY quotes mean a weaker local currency."
       rows={rows}
       formatTooltip={(n) => (n >= 10 ? n.toFixed(2) : n.toFixed(4))}
     />
