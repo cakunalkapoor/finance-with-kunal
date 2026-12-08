@@ -1,7 +1,6 @@
 "use client";
 
 import { useState } from "react";
-import { ArrowUpRight } from "lucide-react";
 import { BOND_YIELDS, BOND_UPDATED_AT, POLICY_RATES } from "@/lib/site-data";
 import { INVESTING_BOND_URL } from "@/lib/external-links";
 import {
@@ -14,9 +13,11 @@ import {
 import { FONT_MONO } from "@/lib/utils";
 import { MarketTrend as TrendSparkline } from "./MarketCharts";
 import { MarketTableControls, QuoteDate, useMarketRows } from "./MarketTableControls";
-import { marketRowId } from "./terminal-data";
+import { MarketQuoteCard, MarketQuotePopover, MarketQuoteTrigger, useMarketQuotePopover, type QuoteStat } from "./MarketQuotePreview";
+import { changeTone, marketRowId } from "./terminal-data";
 import { ChangeStack } from "@/components/markets/StatStack";
 import RangeBar from "@/components/markets/RangeBar";
+import type { BondYield } from "@/types";
 
 // Every row carries its own observation date. A daily source older than ten
 // days needs attention even if the rest of the site was refreshed today.
@@ -51,6 +52,34 @@ function instrumentName(country: string): string {
   return INSTRUMENT[country] ?? "Govt Bond";
 }
 
+function formatYield(value: number): string {
+  return `${YIELD_FORMAT.format(value)}%`;
+}
+
+function BondQuotePreview({ bond, headingId, close }: { bond: BondYield; headingId: string; close: () => void }) {
+  const values = monthlyHorizonSlice(bond.trend, bond.asOf, "3M");
+  const labels = values.map((_, index) => monthlyPointLabel(index, values.length, bond.asOf));
+  const moves = [
+    { label: "1D move", move: bond.dailyMove },
+    { label: "1W move", move: bond.oneWeekMove },
+    { label: "1M move", move: bond.oneMonthMove },
+    { label: "1Y move", move: bond.oneYearMove },
+  ].map<QuoteStat>(({ label, move }) => ({
+    label,
+    value: move == null ? "N/A" : `${move >= 0 ? "+" : ""}${(move * 100).toFixed(1)} bp`,
+    tone: changeTone(move == null ? null : -move),
+  }));
+  const range = bond.low52w != null && bond.high52w != null
+    ? `${formatYield(bond.low52w)} – ${formatYield(bond.high52w)}` : "Unavailable";
+
+  return <MarketQuoteCard name={bond.country} icon={bond.flag} subtitle={`${bond.maturity} ${instrumentName(bond.country)}`}
+    value={formatYield(bond.yield)} asOf={bond.asOf} asOfLabel="Yield observed" headingId={headingId}
+    href={INVESTING_BOND_URL[bond.country]} close={close} source={`${bond.source} · latest yield`}
+    historyLabel="3M yield history · monthly observations"
+    trend={{ values, labels, ariaLabel: `Explore ${bond.country} ${bond.maturity} yield history`, format: formatYield, positiveIsUp: false }}
+    stats={[...moves, { label: "52W yield range", value: range, wide: true }]} />;
+}
+
 function asOfAgeDays(asOf: string): number {
   const t = Date.parse(`${asOf}T00:00:00Z`);
   if (!Number.isFinite(t) || !Number.isFinite(REFRESHED_AT)) return 0;
@@ -80,6 +109,7 @@ export default function BondsTable() {
     ? perRow.reduce((acc, hs) => acc.filter((h) => hs.includes(h)))
     : [];
   const [chartView, setChartView] = useState<ChartView>("YTD");
+  const preview = useMarketQuotePopover<BondYield>();
   const view = views.includes(chartView) ? chartView : views[views.length - 1];
   const tableName = "bond yields";
   const controls = useMarketRows(SORTED_BOND_YIELDS, "rates", (row) => `${row.country} ${instrumentName(row.country)}`, [
@@ -185,23 +215,12 @@ export default function BondsTable() {
               >
                 <td className="px-4 py-3">
                   <div className="flex items-center gap-2">
-                    <span className="text-base">{bond.flag}</span>
+                    <span className="text-base" aria-hidden="true">{bond.flag}</span>
                     <div>
-                      <a
-                        href={INVESTING_BOND_URL[bond.country]}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        title={`${bond.country} ${bond.maturity} bond yield on Investing.com`}
-                        className="group inline-flex items-center gap-1 font-semibold text-[var(--color-text-primary)] transition-colors hover:text-[var(--color-neon-cyan)]"
-                      >
-                        <span className="underline-offset-2 group-hover:underline">{bond.country}</span>
-                        <ArrowUpRight
-                          size={11}
-                          strokeWidth={2.5}
-                          className="opacity-35 transition-opacity group-hover:opacity-100"
-                          aria-hidden
-                        />
-                      </a>
+                      <MarketQuoteTrigger preview={preview} quote={bond} expanded={preview.active?.quote.country === bond.country}
+                        href={INVESTING_BOND_URL[bond.country]} hrefTitle={`${bond.country} ${bond.maturity} bond yield on Investing.com`}>
+                        {bond.country}
+                      </MarketQuoteTrigger>
                       <div
                         style={{
                           color: "var(--color-text-muted)",
@@ -224,10 +243,10 @@ export default function BondsTable() {
                       fontSize: "13px",
                     }}
                   >
-                    {YIELD_FORMAT.format(bond.yield)}%
+                    {formatYield(bond.yield)}
                   </span>
                   <RangeBar value={bond.yield} range={bond} label={`${bond.country} 10Y yield`}
-                    format={(n) => `${YIELD_FORMAT.format(n)}%`} showSource
+                    format={formatYield} showSource
                     missingReason="A current, published 52-week yield range has not been verified for this benchmark." />
                   {(() => {
                     const age = asOfAgeDays(bond.asOf);
@@ -295,7 +314,7 @@ export default function BondsTable() {
                       monthlyPointLabel(j, windowed.length, bond.asOf),
                     )}
                     ariaLabel={`${bond.country} 10Y yield, ${monthlyWindowLabel(windowed.length, bond.asOf)}`}
-                    format={(n) => `${YIELD_FORMAT.format(n)}%`}
+                    format={formatYield}
                     // A falling yield is the "good" direction for bond prices.
                     positiveIsUp={false}
                   />
@@ -306,6 +325,8 @@ export default function BondsTable() {
           </tbody>
         </table>
       </div>
+      <MarketQuotePopover preview={preview} renderQuote={(bond, headingId, close) =>
+        <BondQuotePreview key={bond.country} bond={bond} headingId={headingId} close={close} />} />
       <p className="border-t px-4 py-3 text-[10px] leading-5" style={{ color: "var(--color-text-muted)", borderColor: "var(--color-space-border)" }}>
         H/L bars show 52-week yield ranges, not bond prices. Investing.com&rsquo;s published ranges include intraday observations;
         each 52W source link gives the provider and range date. The current yield retains its own provider and observation date.

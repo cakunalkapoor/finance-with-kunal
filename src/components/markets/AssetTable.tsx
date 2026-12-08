@@ -1,7 +1,6 @@
 "use client";
 
 import { useState } from "react";
-import { ArrowUpRight } from "lucide-react";
 import type { CSSProperties } from "react";
 import { formatChange, getChangeColor, FONT_MONO } from "@/lib/utils";
 import {
@@ -14,7 +13,8 @@ import {
 } from "@/lib/chart-window";
 import { MarketTrend as TrendSparkline } from "./MarketCharts";
 import { MarketTableControls, QuoteDate, useMarketRows } from "./MarketTableControls";
-import { marketRowId } from "./terminal-data";
+import { MarketQuoteDetails, MarketQuotePopover, MarketQuoteTrigger, useMarketQuotePopover } from "./MarketQuotePreview";
+import { marketDate, marketRowId } from "./terminal-data";
 import ChartViewTabs from "@/components/markets/ChartViewTabs";
 import { ChangeStack } from "@/components/markets/StatStack";
 import RangeBar from "@/components/markets/RangeBar";
@@ -74,6 +74,7 @@ export default function AssetTable({
   formatTooltip?: (value: number, row: AssetRow) => string;
 }) {
   const [chartView, setChartView] = useState<ChartView>("YTD");
+  const preview = useMarketQuotePopover<AssetRow>();
 
   // 1W only when every row can draw it — see EquityMarketsTable.
   const views = viewsFor(rows.filter((r) => !r.datedHistory).every((r) => (r.daily?.length ?? 0) >= 2));
@@ -148,34 +149,10 @@ export default function AssetTable({
                 >
                   <td className="px-4 py-3">
                     <div className="flex items-center gap-2">
-                      <span className="text-base">{row.icon}</span>
+                      <span className="text-base" aria-hidden="true">{row.icon}</span>
                       <div className="min-w-0">
-                        {row.href ? (
-                          <a
-                            href={row.href}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            title={row.hrefTitle}
-                            className="group inline-flex items-center gap-1 font-semibold text-[var(--color-text-primary)] transition-colors hover:text-[var(--color-neon-cyan)]"
-                          >
-                            <span className="underline-offset-2 group-hover:underline">
-                              {row.name}
-                            </span>
-                            <ArrowUpRight
-                              size={11}
-                              strokeWidth={2.5}
-                              className="opacity-35 transition-opacity group-hover:opacity-100"
-                              aria-hidden
-                            />
-                          </a>
-                        ) : (
-                          <span
-                            className="font-semibold"
-                            style={{ color: "var(--color-text-primary)" }}
-                          >
-                            {row.name}
-                          </span>
-                        )}
+                        <MarketQuoteTrigger preview={preview} quote={row} expanded={preview.active?.quote.key === row.key}
+                          href={row.href} hrefTitle={row.hrefTitle}>{row.name}</MarketQuoteTrigger>
                         <div
                           style={{
                             color: "var(--color-text-muted)",
@@ -237,6 +214,14 @@ export default function AssetTable({
           </tbody>
         </table>
       </div>
+      <MarketQuotePopover preview={preview} renderQuote={(row, headingId, close) => {
+        const dated = row.datedHistory && filterByHorizon(row.datedHistory, "3M");
+        return <MarketQuoteDetails quote={{ ...row, ...row.range52w, symbol: row.key, flag: row.icon }}
+          name={row.name} subtitle={row.sub} price={row.price} asOf={row.datedHistory?.at(-1)?.date ?? row.dailyDates?.at(-1)}
+          headingId={headingId} href={row.href} close={close} format={(value) => formatTooltip(value, row)}
+          history={dated && { values: dated.map(({ value }) => value), labels: dated.map(({ date }) => marketDate(date)) }}
+          source={dated ? row.range52w?.range52wSource : undefined} />;
+      }} />
       <p className="border-t px-4 py-3 text-[10px] leading-5" style={{ color: "var(--color-text-muted)", borderColor: "var(--color-space-border)" }}>
         {rangeNote ?? "52W bars show daily closing highs and lows over 52 calendar weeks, in the row’s quoted units. Source: Yahoo Finance. A full range is shown as unavailable when it cannot be verified."}
       </p>

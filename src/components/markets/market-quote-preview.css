@@ -81,7 +81,7 @@
 }
 .market-focus-stats dt { color: var(--quote-muted); font-size: 10px; }
 .market-focus-stats dd { margin: 3px 0 0; font: 400 11px var(--quote-mono); }
-.market-focus-range, .market-focus-volatility { grid-column: span 2; }
+.market-focus-stat-wide { grid-column: span 2; }
 .market-focus-source { margin: 9px 0 0; color: var(--quote-muted); font-size: 10px; }
 .market-quote-trigger-group { display: flex; align-items: center; gap: 2px; }
 .market-quote-trigger {

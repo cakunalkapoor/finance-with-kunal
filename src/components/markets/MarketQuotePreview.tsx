@@ -1,10 +1,10 @@
 "use client";
 
-import { useEffect, useId, useLayoutEffect, useRef, useState } from "react";
+import { useEffect, useId, useLayoutEffect, useRef, useState, type ComponentProps, type ReactNode } from "react";
 import { ArrowUpRight, X } from "lucide-react";
 import { labelsFor, seriesFor } from "@/lib/chart-window";
 import { formatChange, formatNumber } from "@/lib/utils";
-import type { AIStock, IndexQuote } from "@/types";
+import type { IndexQuote, MarketRange52w } from "@/types";
 import { MarketTrend } from "./MarketCharts";
 import { changeTone, marketDate, marketRowId } from "./terminal-data";
 import "./market-quote-preview.css";
@@ -20,14 +20,71 @@ function indexPrice(value: number) {
   return formatNumber(value, value > 10000 ? 0 : 2);
 }
 
-type PriceQuote = Pick<IndexQuote | AIStock,
-  "symbol" | "flag" | "value" | "sparkline" | "low52w" | "high52w" | "realizedVol" |
-  (typeof INDEX_RETURN_PERIODS)[number]["key"]
->;
+type QuoteTrend = Omit<ComponentProps<typeof MarketTrend>, "expanded">;
+export type QuoteStat = { label: string; value: string; tone?: ReturnType<typeof changeTone>; wide?: boolean };
+
+export function MarketQuoteCard({
+  name, icon, subtitle, value, asOf, asOfLabel, headingId, href, close,
+  historyLabel, trend, stats, source,
+}: {
+  name: string;
+  icon?: string;
+  subtitle: string;
+  value: string;
+  asOf?: string;
+  asOfLabel: string;
+  headingId: string;
+  href?: string;
+  close?: () => void;
+  historyLabel: string;
+  trend: QuoteTrend;
+  stats: QuoteStat[];
+  source: string;
+}) {
+  return (
+    <div className="market-quote-content">
+      <div className="market-board-focus-title">
+        <div>
+          <h3 id={headingId}>{icon && <span aria-hidden="true">{icon} </span>}{name}</h3>
+          <p>{subtitle}</p>
+        </div>
+        <div className="market-quote-actions">
+          {href && <a className="market-quote-link" href={href}
+            target={href.startsWith("#") ? undefined : "_blank"}
+            rel={href.startsWith("#") ? undefined : "noopener noreferrer"}
+            onClick={close}>Full quote <ArrowUpRight size={14} aria-hidden="true" /></a>}
+          {close && <button type="button" className="market-quote-close" aria-label="Close quote preview" onClick={close}><X size={16} aria-hidden="true" /></button>}
+        </div>
+      </div>
+      <div className="market-focus-price">
+        <strong>{value}</strong>
+        <span>{asOfLabel} {asOf && <>· <time dateTime={asOf}>{marketDate(asOf)}</time></>}</span>
+      </div>
+      <div className="market-focus-trend">
+        <h4>{historyLabel}</h4>
+        <MarketTrend {...trend} expanded />
+      </div>
+      <dl className="market-focus-stats">
+        {stats.map(({ label, value, tone, wide }) => (
+          <div key={label} className={wide ? "market-focus-stat-wide" : undefined}>
+            <dt>{label}</dt>
+            <dd className={tone ? `market-${tone}` : undefined}>{value}</dd>
+          </div>
+        ))}
+      </dl>
+      <p className="market-focus-source">{source}</p>
+    </div>
+  );
+}
+
+type PriceQuote = Pick<IndexQuote, "symbol" | "value" | "realizedVol"> & MarketRange52w & {
+  flag?: string;
+  sparkline: (number | null)[];
+} & Record<(typeof INDEX_RETURN_PERIODS)[number]["key"], number | null>;
 
 export function MarketQuoteDetails({
-  quote, name, subtitle, asOf, asOfLabel = "Close", headingId, href, close,
-  format = indexPrice, historyLabel = "3M closing history", source = "Yahoo Finance · weekly refresh",
+  quote, name, subtitle, asOf, asOfLabel, headingId, href, close, price, history,
+  format = indexPrice, historyLabel, source = "Yahoo Finance · weekly refresh",
 }: {
   quote: PriceQuote;
   name: string;
@@ -35,48 +92,36 @@ export function MarketQuoteDetails({
   asOf?: string;
   asOfLabel?: string;
   headingId: string;
-  href: string;
+  href?: string;
   close?: () => void;
+  price?: string;
+  history?: Pick<QuoteTrend, "values" | "labels">;
   format?: (value: number) => string;
   historyLabel?: string;
   source?: string;
 }) {
-  const history = seriesFor("3M", quote.sparkline);
+  const assessments = quote.range52wBasis === "daily-assessments";
+  const values = history?.values ?? seriesFor("3M", quote.sparkline);
+  const labels = history?.labels ?? labelsFor("3M", values.length, undefined, asOf);
+  const stats: QuoteStat[] = INDEX_RETURN_PERIODS.map(({ label, key }) => {
+    const change = quote[key];
+    return { label: `${label} return`, value: change != null && Number.isFinite(change) ? formatChange(change) : "—", tone: changeTone(change) };
+  });
+  stats.push({
+    label: assessments ? "52W assessment range" : "52W closing range",
+    value: quote.low52w != null && quote.high52w != null ? `${format(quote.low52w)} – ${format(quote.high52w)}` : "Unavailable",
+    wide: true,
+  });
+  if (quote.realizedVol != null) {
+    stats.push({ label: "30D realized vol.", value: `${quote.realizedVol.toFixed(1)}%`, wide: true });
+  }
 
-  return (
-    <div className="market-quote-content">
-      <div className="market-board-focus-title">
-        <div>
-          <h3 id={headingId}><span aria-hidden="true">{quote.flag}</span> {name}</h3>
-          <p>{subtitle}</p>
-        </div>
-        <div className="market-quote-actions">
-          <a className="market-quote-link" href={href}
-            target={href.startsWith("#") ? undefined : "_blank"}
-            rel={href.startsWith("#") ? undefined : "noopener noreferrer"}
-            onClick={close}>Full quote <ArrowUpRight size={14} aria-hidden="true" /></a>
-          {close && <button type="button" className="market-quote-close" aria-label="Close quote preview" onClick={close}><X size={16} aria-hidden="true" /></button>}
-        </div>
-      </div>
-      <div className="market-focus-price">
-        <strong>{format(quote.value)}</strong>
-        <span>{asOfLabel} {asOf && <>· <time dateTime={asOf}>{marketDate(asOf)}</time></>}</span>
-      </div>
-      <div className="market-focus-trend">
-        <h4>{historyLabel}</h4>
-        <MarketTrend key={quote.symbol} values={history} labels={labelsFor("3M", history.length, undefined, asOf)} ariaLabel={`Explore ${name} historical closes`} format={format} expanded />
-      </div>
-      <dl className="market-focus-stats">
-        {INDEX_RETURN_PERIODS.map(({ label, key }) => {
-          const change = quote[key];
-          return <div key={key}><dt>{label} return</dt><dd className={`market-${changeTone(change)}`}>{Number.isFinite(change) ? formatChange(change) : "—"}</dd></div>;
-        })}
-        <div className="market-focus-range"><dt>52W closing range</dt><dd>{quote.low52w != null && quote.high52w != null ? `${format(quote.low52w)} – ${format(quote.high52w)}` : "Unavailable"}</dd></div>
-        <div className="market-focus-volatility"><dt>30D realized vol.</dt><dd>{quote.realizedVol == null ? "—" : `${quote.realizedVol.toFixed(1)}%`}</dd></div>
-      </dl>
-      <p className="market-focus-source">{source}</p>
-    </div>
-  );
+  return <MarketQuoteCard key={quote.symbol} name={name} icon={quote.flag} subtitle={subtitle}
+    value={price ?? format(quote.value)} asOf={asOf} asOfLabel={asOfLabel ?? (assessments ? "Assessment" : "Close")}
+    headingId={headingId} href={href} close={close} source={source}
+    historyLabel={historyLabel ?? (assessments ? "3M assessment history" : "3M closing history")}
+    trend={{ values, labels, ariaLabel: `Explore ${name} historical ${assessments ? "assessments" : "closes"}`, format }}
+    stats={stats} />;
 }
 
 export function MarketIndexPreview({
@@ -172,11 +217,36 @@ export function useMarketQuotePopover<T>() {
   return { id, panel, active, show, retain, leave, close };
 }
 
+export function MarketQuoteTrigger<T>({
+  preview, quote, expanded, children, href, hrefTitle,
+}: {
+  preview: ReturnType<typeof useMarketQuotePopover<T>>;
+  quote: T;
+  expanded: boolean;
+  children: ReactNode;
+  href?: string;
+  hrefTitle?: string;
+}) {
+  return (
+    <div className="market-quote-trigger-group">
+      <button type="button" className="market-quote-trigger"
+        aria-haspopup="dialog" aria-controls={preview.id} aria-expanded={expanded}
+        onPointerEnter={(event) => { if (event.pointerType === "mouse") preview.show(quote, event.currentTarget); }}
+        onPointerLeave={preview.leave}
+        onClick={(event) => preview.show(quote, event.currentTarget, true)}>{children}</button>
+      {href && <a href={href} target="_blank" rel="noopener noreferrer"
+        className="market-quote-source-link" aria-label={hrefTitle ?? "Full quote"} title={hrefTitle}>
+        <ArrowUpRight size={13} aria-hidden="true" />
+      </a>}
+    </div>
+  );
+}
+
 export function MarketQuotePopover<T>({
   preview, renderQuote,
 }: {
   preview: ReturnType<typeof useMarketQuotePopover<T>>;
-  renderQuote: (quote: T, headingId: string, close: () => void) => React.ReactNode;
+  renderQuote: (quote: T, headingId: string, close: () => void) => ReactNode;
 }) {
   const { id, panel, active, retain, leave, close } = preview;
   return (

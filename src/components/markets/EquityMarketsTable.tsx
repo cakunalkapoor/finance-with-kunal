@@ -1,7 +1,6 @@
 "use client";
 
 import { useState } from "react";
-import { ArrowUpRight } from "lucide-react";
 import { EQUITY_INDICES } from "@/lib/site-data";
 import { INVESTING_INDEX_URL } from "@/lib/external-links";
 import { formatNumber, formatChange, getChangeColor, FONT_MONO } from "@/lib/utils";
@@ -15,7 +14,7 @@ import {
 import { MarketTrend as TrendSparkline } from "./MarketCharts";
 import { MarketTableControls, QuoteDate, useMarketRows } from "./MarketTableControls";
 import { marketRowId } from "./terminal-data";
-import { MarketIndexPreview, MarketQuotePopover, useMarketQuotePopover } from "./MarketQuotePreview";
+import { MarketIndexPreview, MarketQuotePopover, MarketQuoteTrigger, useMarketQuotePopover } from "./MarketQuotePreview";
 import type { IndexQuote } from "@/types";
 import ChartViewTabs from "@/components/markets/ChartViewTabs";
 import { ChangeStack } from "@/components/markets/StatStack";
@@ -157,18 +156,10 @@ export default function EquityMarketsTable() {
                     <div className="flex items-center gap-2">
                       <span className="text-base" aria-hidden="true">{idx.flag}</span>
                       <div>
-                        <div className="market-quote-trigger-group">
-                          <button type="button" className="market-quote-trigger"
-                            aria-haspopup="dialog" aria-controls={preview.id}
-                            aria-expanded={preview.active?.quote.symbol === idx.symbol}
-                            onPointerEnter={(event) => { if (event.pointerType === "mouse") preview.show(idx, event.currentTarget); }}
-                            onPointerLeave={preview.leave}
-                            onClick={(event) => preview.show(idx, event.currentTarget, true)}>{idx.name}</button>
-                          {INVESTING_INDEX_URL[idx.symbol] && <a
-                            href={INVESTING_INDEX_URL[idx.symbol]} target="_blank" rel="noopener noreferrer"
-                            className="market-quote-source-link" aria-label={`${idx.name} on Investing.com`}
-                            title={`${idx.name} on Investing.com`}><ArrowUpRight size={13} aria-hidden="true" /></a>}
-                        </div>
+                        <MarketQuoteTrigger preview={preview} quote={idx} expanded={preview.active?.quote.symbol === idx.symbol}
+                          href={INVESTING_INDEX_URL[idx.symbol]} hrefTitle={`${idx.name} on Investing.com`}>
+                          {idx.name}
+                        </MarketQuoteTrigger>
                         <div style={{ color: "var(--color-text-muted)", fontFamily: FONT_MONO, fontSize: "10px" }}>
                           {idx.region}
                         </div>

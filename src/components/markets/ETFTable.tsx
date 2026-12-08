@@ -1,7 +1,6 @@
 "use client";
 
 import { useState } from "react";
-import { ArrowUpRight } from "lucide-react";
 import { ETFS } from "@/lib/site-data";
 import { yahooEtfUrl } from "@/lib/external-links";
 import { formatChange, getChangeColor, FONT_MONO } from "@/lib/utils";
@@ -14,6 +13,7 @@ import {
 } from "@/lib/chart-window";
 import { MarketTrend as TrendSparkline } from "./MarketCharts";
 import { MarketTableControls, QuoteDate, useMarketRows } from "./MarketTableControls";
+import { MarketQuoteDetails, MarketQuotePopover, MarketQuoteTrigger, useMarketQuotePopover } from "./MarketQuotePreview";
 import { marketRowId } from "./terminal-data";
 import ChartViewTabs from "@/components/markets/ChartViewTabs";
 import { ChangeStack } from "@/components/markets/StatStack";
@@ -39,6 +39,7 @@ const COLUMN_COUNT = 4;
 
 export default function ETFTable() {
   const [chartView, setChartView] = useState<ChartView>("YTD");
+  const preview = useMarketQuotePopover<ETF>();
 
   // 1W only when every row can draw it — see EquityMarketsTable.
   const views = viewsFor(ETFS.every((r) => (r.daily?.length ?? 0) >= 2));
@@ -131,28 +132,11 @@ export default function ETFTable() {
                         i < rows.length - 1 ? "1px solid var(--market-border)" : "none",
                     }}
                   >
-                    {/* Ticker — opens the quote on Yahoo, which is also the price source */}
                     <td className="px-4 py-3">
-                      <a
-                        href={yahooEtfUrl(etf.symbol)}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        title={`${etf.ticker} on Yahoo Finance`}
-                        className="group inline-flex items-center gap-1 font-semibold text-[var(--color-text-primary)] transition-colors hover:text-[var(--color-neon-cyan)]"
-                      >
-                        <span
-                          className="underline-offset-2 group-hover:underline"
-                          style={{ fontFamily: FONT_MONO }}
-                        >
-                          {etf.ticker}
-                        </span>
-                        <ArrowUpRight
-                          size={11}
-                          strokeWidth={2.5}
-                          className="opacity-35 transition-opacity group-hover:opacity-100"
-                          aria-hidden
-                        />
-                      </a>
+                      <MarketQuoteTrigger preview={preview} quote={etf} expanded={preview.active?.quote.symbol === etf.symbol}
+                        href={yahooEtfUrl(etf.symbol)} hrefTitle={`${etf.ticker} on Yahoo Finance`}>
+                        <span style={{ fontFamily: FONT_MONO }}>{etf.ticker}</span>
+                      </MarketQuoteTrigger>
                       <div
                         style={{
                           color: "var(--color-text-muted)",
@@ -251,6 +235,10 @@ export default function ETFTable() {
           </tbody>
         </table>
       </div>
+      <MarketQuotePopover preview={preview} renderQuote={(etf, headingId, close) =>
+        <MarketQuoteDetails quote={etf} name={etf.ticker} subtitle={`${etf.name} · ${etf.currency}`}
+          asOf={etf.dailyDates?.at(-1)} headingId={headingId} href={yahooEtfUrl(etf.symbol)} close={close}
+          format={(value) => `${value.toFixed(2)} ${etf.currency}`} />} />
 
       <p
         className="px-4 py-3 leading-5"
