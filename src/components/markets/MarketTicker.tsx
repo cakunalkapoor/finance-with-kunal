@@ -1,3 +1,4 @@
+import { Pause, Play } from "lucide-react";
 import { EQUITY_INDICES, COMMODITIES } from "@/lib/site-data";
 import { formatNumber, formatCommodityPrice, formatChange, FONT_MONO } from "@/lib/utils";
 
@@ -16,28 +17,26 @@ const marketItems: TickerItem[] = [
   })),
 ].sort((a, b) => a.label.localeCompare(b.label, "en"));
 
-export default function MarketTicker({ items = marketItems, label, scrollable = false }: {
+export default function MarketTicker({ items = marketItems, label }: {
   items?: readonly TickerItem[];
   label?: string;
-  scrollable?: boolean;
 }) {
   if (items.length === 0) return null;
 
-  // Double for seamless loop
-  const displayed = scrollable ? items : [...items, ...items];
+  const displayed = [...items, ...items];
 
   return (
     <section
       aria-label={label ?? "Market ticker"}
-      className="flex items-center border-b border-space-border bg-space-black py-2"
+      className="market-ticker flex items-center border-b border-space-border bg-space-black py-2"
     >
       {label && (
         <span className="shrink-0 whitespace-nowrap border-r border-space-border px-3 text-[10px] font-bold uppercase tracking-wide text-text-secondary sm:px-5">
           {label}
         </span>
       )}
-      <div className={scrollable ? "market-ticker-scroll min-w-0 flex-1" : "ticker-mask min-w-0 flex-1 overflow-hidden"} tabIndex={scrollable ? 0 : undefined} role={scrollable ? "region" : undefined} aria-label={scrollable ? "Market ticker quotations" : undefined}>
-        <div className={scrollable ? "flex w-max" : "ticker-track flex w-max"} style={scrollable ? undefined : { animationDuration: `${items.length * 2.5}s` }}>
+      <div className="ticker-mask min-w-0 flex-1" tabIndex={0} role="region" aria-label="Ticker quotes">
+        <div className="ticker-track flex w-max" style={{ animationDuration: `${items.length * 2.5}s` }}>
           {displayed.map((item, i) => (
             <div
               key={i}
@@ -58,6 +57,12 @@ export default function MarketTicker({ items = marketItems, label, scrollable = 
           ))}
         </div>
       </div>
+      <label className="ticker-pause relative grid min-h-6 w-9 shrink-0 cursor-pointer place-items-center self-stretch border-l border-space-border text-text-secondary hover:text-text-primary" title="Pause or resume ticker">
+        <input type="checkbox" className="sr-only" />
+        <span className="sr-only">Pause ticker</span>
+        <Pause className="ticker-pause-icon" size={15} aria-hidden="true" />
+        <Play className="ticker-play-icon" size={15} aria-hidden="true" />
+      </label>
     </section>
   );
 }

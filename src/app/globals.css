@@ -179,10 +179,26 @@ body {
   100% { transform: translateX(-50%); }
 }
 .ticker-track {
-  animation: ticker-slide linear infinite;
+  animation: var(--ticker-animation, ticker-slide linear infinite);
 }
-.ticker-track:hover {
-  animation-play-state: paused;
+.ticker-track > [aria-hidden="true"] {
+  display: var(--ticker-duplicate-display, flex);
+}
+@media (hover: hover) {
+  .ticker-mask:hover .ticker-track {
+    animation-play-state: paused;
+  }
+}
+.ticker-play-icon,
+.ticker-pause:has(input:checked) .ticker-pause-icon {
+  display: none;
+}
+.ticker-pause:has(input:checked) .ticker-play-icon {
+  display: block;
+}
+.ticker-pause:has(input:focus-visible) {
+  outline: 2px solid var(--color-neon-cyan);
+  outline-offset: -2px;
 }
 
 /* Pulse dot */
@@ -698,8 +714,18 @@ html.js .rule-grid.is-revealed .rule-cell-body {
 /* ---- Ticker edge fade ----
    Masks the hard cut at both ends so items dissolve instead of clipping. */
 .ticker-mask {
-  -webkit-mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent);
-  mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent);
+  overflow: var(--ticker-overflow, clip);
+  scrollbar-width: thin;
+  --ticker-edge-fade: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent);
+  -webkit-mask-image: var(--ticker-mask-image, var(--ticker-edge-fade));
+  mask-image: var(--ticker-mask-image, var(--ticker-edge-fade));
+}
+.ticker-mask:focus-visible,
+.market-ticker:has(.ticker-pause input:checked) .ticker-mask {
+  --ticker-animation: none;
+  --ticker-duplicate-display: none;
+  --ticker-overflow: auto hidden;
+  --ticker-mask-image: none;
 }
 
 /* ---- Scroll progress bar ---- */
@@ -772,15 +798,14 @@ html.js .rule-grid.is-revealed .rule-cell-body {
     opacity: 1 !important;
     transform: none !important;
   }
-  .ticker-track {
-    animation: none;
-  }
-  .ticker-track > [aria-hidden="true"] {
-    display: none;
-  }
   .ticker-mask {
-    overflow-x: auto;
-    mask-image: none;
+    --ticker-animation: none;
+    --ticker-duplicate-display: none;
+    --ticker-overflow: auto hidden;
+    --ticker-mask-image: none;
+  }
+  .ticker-pause {
+    display: none;
   }
   /* A wash chasing the cursor is exactly the kind of incidental movement this
      preference is asking us to drop. */

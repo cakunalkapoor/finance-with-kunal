@@ -157,9 +157,8 @@ html.dark .market-terminal {
 .market-update time { font-family: var(--market-mono); color: var(--market-text); }
 .market-ticker-window section { min-height: 36px; padding-block: 0; }
 .market-ticker-window section > span { padding-inline: 18px; }
-.market-ticker-scroll { overflow: auto hidden; scrollbar-width: thin; scrollbar-color: var(--market-border-strong) transparent; }
-.market-ticker-scroll > div > div { min-height: 29px; padding-inline: 15px; }
-.market-ticker-scroll > div > div > span { font-size: 11px; }
+.market-ticker-window .ticker-track > div { min-height: 29px; padding-inline: 15px; }
+.market-ticker-window .ticker-track > div > span { font-size: 11px; }
 
 .market-workspace {
   display: grid;

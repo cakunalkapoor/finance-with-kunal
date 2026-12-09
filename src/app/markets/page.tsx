@@ -60,7 +60,7 @@ export default function MarketsPage() {
         snapshot={DATA_UPDATED_AT}
         snapshotIso={new Date(`${DATA_UPDATED_AT} UTC`).toISOString().slice(0, 10)}
         searchItems={searchItems}
-        ticker={<MarketTicker label="1D close" scrollable />}
+        ticker={<MarketTicker label="1D close" />}
       >
         <MarketOverview />
         <div className="market-detail-sections">
