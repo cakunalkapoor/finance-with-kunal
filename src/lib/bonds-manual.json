@@ -7,7 +7,7 @@
     "When advancing a headline date, also retrieve both anniversary anchors from sourceUrl; recent-session observations alone leave 1M/1Y blank.",
     "Monthly history is merged by date. Missing months and unsupported moves stay unavailable."
   ],
-  "readAt": "2026-12-09",
+  "readAt": "2026-12-10",
   "bonds": {
     "uk10y": {
       "country": "United Kingdom",
@@ -1239,14 +1239,14 @@
     },
     "in10y": {
       "country": "India",
-      "value": 7.241,
-      "asOf": "2026-12-09",
+      "value": 7.252,
+      "asOf": "2026-12-10",
       "source": "Investing.com India 10Y",
       "crossCheck": {
-        "source": "Trading Economics 10Y",
-        "sourceUrl": "https://tradingeconomics.com/india/government-bond-yield",
-        "value": 7.26,
-        "asOf": "2026-12-09"
+        "source": "MarketScreener INDIA 10Y Cash",
+        "sourceUrl": "https://www.marketscreener.com/quote/interest/INDIA-10Y-CASH-146043358/",
+        "value": 7.252,
+        "asOf": "2026-12-10"
       },
       "sourceUrl": "https://www.investing.com/rates-bonds/india-10-year-bond-yield-historical-data",
       "observations": [
@@ -2493,20 +2493,24 @@
         {
           "date": "2026-12-09",
           "value": 7.241
+        },
+        {
+          "date": "2026-12-10",
+          "value": 7.252
         }
       ],
       "note": "Daily closing history re-read from sourceUrl on October 24, 2026, covering October 2025 through the latest completed session. Period moves use distinct same-source sessions and dated calendar-anniversary anchors."
     },
     "kr10y": {
       "country": "South Korea",
-      "value": 3.777,
-      "asOf": "2026-12-09",
+      "value": 3.724,
+      "asOf": "2026-12-10",
       "source": "Investing.com South Korea 10Y",
       "crossCheck": {
-        "source": "Trading Economics 10Y",
-        "sourceUrl": "https://tradingeconomics.com/south-korea/government-bond-yield",
-        "value": 3.78,
-        "asOf": "2026-12-09"
+        "source": "Aju Press Korea 10Y · 3:30 p.m. Seoul",
+        "sourceUrl": "https://m.ajupress.com/view/20261210154229674",
+        "value": 3.724,
+        "asOf": "2026-12-10"
       },
       "sourceUrl": "https://www.investing.com/rates-bonds/south-korea-10-year-bond-yield-historical-data",
       "observations": [
@@ -3669,6 +3673,10 @@
         {
           "date": "2026-12-09",
           "value": 3.777
+        },
+        {
+          "date": "2026-12-10",
+          "value": 3.724
         }
       ],
       "note": "Daily closing history re-read from sourceUrl on October 24, 2026, covering October 2025 through the latest completed session. Period moves use distinct same-source sessions and dated calendar-anniversary anchors."
@@ -6139,15 +6147,15 @@
     },
     "cn10y": {
       "country": "China",
-      "value": 1.538,
-      "asOf": "2026-12-09",
+      "value": 1.523,
+      "asOf": "2026-12-10",
       "source": "Investing.com China 10Y",
       "sourceUrl": "https://www.investing.com/rates-bonds/china-10-year-bond-yield-historical-data",
       "crossCheck": {
-        "source": "China Ministry of Finance 10Y curve",
-        "sourceUrl": "https://yield.chinabond.com.cn/cbweb-czb-web/czb/moreInfo?locale=en_US&nameType=1",
-        "value": 1.54,
-        "asOf": "2026-12-09"
+        "source": "ChinaBond 10Y government yield curve",
+        "sourceUrl": "https://yield.chinabond.com.cn/cbweb-cbrc-web/cbrc/showCbrc",
+        "value": 1.5245,
+        "asOf": "2026-12-10"
       },
       "observations": [
         {
@@ -7317,21 +7325,25 @@
         {
           "date": "2026-12-09",
           "value": 1.538
+        },
+        {
+          "date": "2026-12-10",
+          "value": 1.523
         }
       ],
       "note": "Daily closing history re-read from sourceUrl on October 24, 2026, covering October 2025 through the latest completed session. Period moves use distinct same-source sessions and dated calendar-anniversary anchors."
     },
     "hk10y": {
       "country": "Hong Kong",
-      "value": 3.976,
-      "asOf": "2026-12-09",
+      "value": 3.944,
+      "asOf": "2026-12-10",
       "source": "Investing.com Hong Kong 10Y",
-      "sourceUrl": "https://hk.investing.com/rates-bonds/hong-kong-10-year-bond-yield-historical-data",
+      "sourceUrl": "https://www.investing.com/rates-bonds/hong-kong-10-year-bond-yield-historical-data",
       "crossCheck": {
         "source": "Trading Economics 10Y",
         "sourceUrl": "https://tradingeconomics.com/hong-kong/government-bond-yield",
-        "value": 3.98,
-        "asOf": "2026-12-09"
+        "value": 3.941,
+        "asOf": "2026-12-10"
       },
       "observations": [
         {
@@ -8573,21 +8585,25 @@
         {
           "date": "2026-12-09",
           "value": 3.976
+        },
+        {
+          "date": "2026-12-10",
+          "value": 3.944
         }
       ],
       "note": "Daily closing history re-read from sourceUrl on October 24, 2026, covering October 2025 through the latest completed session. Period moves use distinct same-source sessions and dated calendar-anniversary anchors."
     },
     "id10y": {
       "country": "Indonesia",
-      "value": 7.975,
-      "asOf": "2026-12-09",
+      "value": 7.976,
+      "asOf": "2026-12-10",
       "source": "Investing.com Indonesia 10Y",
       "sourceUrl": "https://www.investing.com/rates-bonds/indonesia-10-year-bond-yield-historical-data",
       "crossCheck": {
         "source": "Trading Economics 10Y",
         "sourceUrl": "https://tradingeconomics.com/indonesia/government-bond-yield",
-        "value": 7.98,
-        "asOf": "2026-12-09"
+        "value": 7.976,
+        "asOf": "2026-12-10"
       },
       "observations": [
         {
@@ -9749,6 +9765,10 @@
         {
           "date": "2026-12-09",
           "value": 7.975
+        },
+        {
+          "date": "2026-12-10",
+          "value": 7.976
         }
       ],
       "note": "Daily closing history re-read from sourceUrl on October 24, 2026, covering October 2025 through the latest completed session. Period moves use distinct same-source sessions and dated calendar-anniversary anchors."
@@ -13486,5 +13506,5 @@
       "note": "Daily closing history re-read from sourceUrl on October 24, 2026, covering October 2025 through the latest completed session. Period moves use distinct same-source sessions and dated calendar-anniversary anchors."
     }
   },
-  "snapshotNote": "December 9 daily closes and independent benchmark cross-checks. China’s December 7 provider row was omitted because its closing value was below the reported daily low. Taiwan was cross-checked from the comparison provider’s next-session report, which identifies the previous session’s unchanged yield."
+  "snapshotNote": "December 10 independently cross-checked daily closes for India, South Korea, China, Hong Kong and Indonesia. Verified December 9 source snapshots are retained, including the South Korean and Chinese closes that still agree with local benchmarks. China’s December 7 provider row remains omitted because its closing value was below its daily low. The December 10 China range is withheld because the source range low reflects an unreconciled historical revision. Taiwan’s December 9 close and range are retained while the December 10 range remains unverified."
 }

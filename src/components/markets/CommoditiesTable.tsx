@@ -55,7 +55,7 @@ export default function CommoditiesTable() {
       section="commodities"
       title="Commodities"
       subtitle="Futures and physical basket prices · OPEC uses published daily basket assessments · each quote retains its own observation date"
-      rangeNote={`52W bars cover 52 calendar weeks. Futures: Yahoo Finance daily closes. OPEC: daily basket-price assessments from the site owner’s supplied export, through ${latest.asOf}, in USD/bbl.`}
+      rangeNote={`52W bars cover 52 calendar weeks. Futures: Yahoo Finance daily closes. OPEC: ${opecData.sourceLabel}. Latest assessment ${latest.asOf}, in USD/bbl.`}
       rows={rows}
       formatTooltip={(value, row) => row.sub === "US¢/bu" ? formatCommodityPrice(value, row.sub) : formatNumber(value, value >= 1000 ? 0 : 2)}
     />

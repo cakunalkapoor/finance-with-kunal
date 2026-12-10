@@ -101,6 +101,16 @@ test('three full years require sufficient dated observations rather than two dis
   assert.equal(view.hasEconomyHistory(indicator({id:'china-mfg-pmi',category:'pmi',timeSeries:history(13,3)})),false);
   assert.equal(view.hasEconomyHistory(indicator({timeSeries:[history(37)[0],history(37).at(-1)]})),false);
 });
+test('the US annual CPI chart can show three years with the two documented shutdown gaps',()=>{
+  const timeSeries=Array.from({length:37},(_,index)=>({
+    date:new Date(Date.UTC(2023,10+index,1)).toISOString().slice(0,7),
+    value:2,
+  })).filter(point=>!['2025-10','2026-10'].includes(point.date));
+  assert.equal(timeSeries.length,35);
+  assert.equal(view.hasEconomyHistory({id:'us-cpi',timeSeries}),true);
+  assert.equal(view.hasEconomyHistory({id:'ca-cpi',timeSeries}),false);
+  assert.equal(view.hasEconomyHistory({id:'us-cpi',timeSeries:timeSeries.filter(point=>point.date!=='2024-02')}),false);
+});
 test('duplicates, invalid values and insufficient recent coverage cannot qualify a history',()=>{
   const points=history(37);
   assert.equal(view.hasEconomyHistory(indicator({timeSeries:[...points.slice(0,-1),points[0]]})),false);

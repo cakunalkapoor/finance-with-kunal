@@ -44,7 +44,16 @@ export function hasEconomyHistory(indicator: Pick<EconomicIndicator, "timeSeries
   // Weekly series need 156 genuine readings, monthly series 36 (one unpublished
   // source month may remain absent), quarterly series all 13 quarterly anchors.
   if (cadence <= 10) return recent >= 156;
-  if (cadence <= 40) return recent >= 36;
+  if (cadence <= 40) {
+    if (recent >= 36) return true;
+    // BLS did not collect October 2025 CPI, so neither the October 2025
+    // annual rate nor its October 2026 comparison can appear in this series.
+    return indicator.id === "us-cpi" && recent === 35
+      && ["2025-10", "2026-10"].every(period => {
+        const stamp = economicTimestamp(period);
+        return stamp >= cutoff.getTime() && stamp <= end.getTime() && !times.includes(stamp);
+      });
+  }
   if (cadence <= 100 && (!indicator.id || QUARTERLY.has(indicator.id) || indicator.id === "india-gdp")) return recent >= 13;
   return false;
 }

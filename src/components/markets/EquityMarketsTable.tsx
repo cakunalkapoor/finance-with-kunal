@@ -65,12 +65,9 @@ export default function EquityMarketsTable() {
   const views = viewsFor(
     SORTED_EQUITY_INDICES.every((r) => (r.daily?.length ?? 0) >= 2)
   );
-  /* The span named in the header. For 1W these are one row's real sessions:
-     exchanges keep different calendars, so a Tokyo row's six sessions can end a
-     day either side of New York's. Each row's own tooltip carries its own
-     dates; this is the same order of approximation the weekly labels already
-     make, and it is stated to the day rather than the month. */
   const headerDays = SORTED_EQUITY_INDICES[0]?.dailyDates;
+  const sharedWeek = SORTED_EQUITY_INDICES.every(({ dailyDates }) =>
+    dailyDates?.[0] === headerDays?.[0] && dailyDates?.at(-1) === headerDays?.at(-1));
   const tableName = "indices";
   const preview = useMarketQuotePopover<IndexQuote>();
   const controls = useMarketRows(SORTED_EQUITY_INDICES, "indices", (row) => `${row.name} ${row.symbol} ${marketName(row.region)}`, [
@@ -134,7 +131,8 @@ export default function EquityMarketsTable() {
                     textTransform: "none",
                   }}
                 >
-                  {windowLabel(chartView, 156, headerDays)}
+                  {chartView === "1W" && !sharedWeek
+                    ? "7 days to each quote date" : windowLabel(chartView, 156, headerDays)}
                 </div>
               </th>
             </tr>
@@ -206,7 +204,7 @@ export default function EquityMarketsTable() {
                       return (
                         <TrendSparkline
                           values={slice}
-                          labels={labelsFor(chartView, slice.length, idx.dailyDates)}
+                          labels={labelsFor(chartView, slice.length, idx.dailyDates, idx.dailyDates?.at(-1))}
                           ariaLabel={`${idx.name} price, ${windowLabel(chartView, 156, idx.dailyDates)}`}
                           format={(n) => formatNumber(n, 2)}
                         />

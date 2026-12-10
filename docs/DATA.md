@@ -3,6 +3,23 @@
 Deep reference for data sources and component internals. The quick overview is in
 [`../CLAUDE.md`](../CLAUDE.md) — read this file only when touching data or a specific component.
 
+## December 10, 2026 pre-close refresh
+
+The DAX, FTSE 100 and CAC 40 use verified December 10 closes. North American
+equities, ETFs, futures, currency and AI quotes use December 9 closes, and the
+four cryptoassets use December 9 UTC closes. The saved heatmap remains through
+December 9. Five Asian benchmark yields have independently checked December 10
+observations. China's latest quote uses a December 10 close and its range is
+unavailable pending verification of the updated published range.
+
+The US CPI chart shows 3.73% year over year from the seasonally adjusted
+November index and leaves the October annual comparison empty. The BLS
+release's unadjusted annual headline is 3.7%. Initial jobless claims were
+193,000 for the week ending December 5. The HKMA raised its Base Rate to 4.50%.
+Counterpoint's Q3 2026 hardware release updates the HBM revenue shares. OPEC
+extends to December 9 using dated public mirrors, with the source bridge
+recorded in [the basket's provenance notes](opec-basket.md).
+
 ## December 9, 2026 daily refresh
 
 Equity indices, ETFs, currencies and all 13 sovereign yields use December 9 observations.
