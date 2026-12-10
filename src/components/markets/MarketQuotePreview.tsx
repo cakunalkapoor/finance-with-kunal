@@ -84,7 +84,7 @@ type PriceQuote = Pick<IndexQuote, "symbol" | "value" | "realizedVol"> & MarketR
 
 export function MarketQuoteDetails({
   quote, name, subtitle, asOf, asOfLabel, headingId, href, close, price, history,
-  format = indexPrice, historyLabel, source = "Yahoo Finance · weekly refresh",
+  format = indexPrice, historyLabel, source = "Yahoo Finance · closing observations",
 }: {
   quote: PriceQuote;
   name: string;

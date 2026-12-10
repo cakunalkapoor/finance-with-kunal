@@ -1577,12 +1577,12 @@
       "flag": "🇲🇽",
       "category": "inflation",
       "unit": "% YoY",
-      "value": 3.75,
-      "previousValue": 3.45,
-      "change": 0.3,
+      "value": 3.88,
+      "previousValue": 3.75,
+      "change": 0.13,
       "direction": "up",
       "isPositiveGood": false,
-      "period": "Oct 2026",
+      "period": "Nov 2026",
       "timeSeries": [
         {
           "date": "2026-07",
@@ -1599,12 +1599,16 @@
         {
           "date": "2026-10",
           "value": 3.75
+        },
+        {
+          "date": "2026-11",
+          "value": 3.88
         }
       ],
       "context": "This annual inflation rate compares consumer prices with the same month a year earlier. A lower rate means prices are rising more slowly; it does not necessarily mean prices fell.",
-      "sourceUrl": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/inpc/inpc_2q2026_11.pdf",
-      "reviewedAt": "2026-11-13",
-      "description": "National all-items INPC, change from the same month a year earlier; July 2018 reference base with 2024 basket updates. Full-month releases are used; first-half-month inflation releases are excluded. Source: INEGI. Reviewed 2026-11-13.",
+      "sourceUrl": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/inpc/inpc_2q2026_12.pdf",
+      "reviewedAt": "2026-12-09",
+      "description": "National all-items INPC, change from the same month a year earlier; July 2018 reference base with 2024 basket updates. Full-month releases are used; first-half-month inflation releases are excluded. Source: INEGI. Reviewed 2026-12-09.",
       "sourceReferences": [
         {
           "label": "July and August 2026 full-month CPI releases",
@@ -1619,9 +1623,14 @@
           "label": "October 2026 full-month CPI release",
           "url": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/inpc/inpc_2q2026_11.pdf",
           "releaseDate": "2026-11-09"
+        },
+        {
+          "label": "November 2026 full-month CPI release",
+          "url": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/inpc/inpc_2q2026_12.pdf",
+          "releaseDate": "2026-12-09"
         }
       ],
-      "historyNote": "Limited history · 4 verified observations from the cited releases."
+      "historyNote": "Limited history · 5 verified observations from the cited releases."
     },
     {
       "id": "mx-unemployment",

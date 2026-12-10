@@ -1,5 +1,5 @@
 {
-  "reviewedAt": "2026-12-08",
+  "reviewedAt": "2026-12-09",
   "indicators": [
     {
       "id": "vn-gdp",
@@ -531,6 +531,10 @@
         {
           "date": "2026-10",
           "value": 3.75
+        },
+        {
+          "date": "2026-11",
+          "value": 3.88
         }
       ],
       "sourceReferences": [
@@ -547,11 +551,16 @@
           "label": "October 2026 full-month CPI release",
           "url": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/inpc/inpc_2q2026_11.pdf",
           "releaseDate": "2026-11-09"
+        },
+        {
+          "label": "November 2026 full-month CPI release",
+          "url": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/inpc/inpc_2q2026_12.pdf",
+          "releaseDate": "2026-12-09"
         }
       ],
-      "sourceUrl": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/inpc/inpc_2q2026_11.pdf",
-      "historyNote": "Limited history · 4 verified observations from the cited releases.",
-      "reviewedAt": "2026-11-13"
+      "sourceUrl": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/inpc/inpc_2q2026_12.pdf",
+      "historyNote": "Limited history · 5 verified observations from the cited releases.",
+      "reviewedAt": "2026-12-09"
     },
     {
       "id": "mx-unemployment",

@@ -33,7 +33,8 @@ SECTORS = PROJECT / "src" / "lib" / "heatmap-sectors.json"
 DATA = PROJECT / "src" / "lib" / "heatmap-data.json"
 SITE = PROJECT / "src" / "lib" / "site-data.ts"
 RETURN_HISTORY = PROJECT / "src" / "lib" / "heatmap-return-history.json"
-MAX_SNAPSHOTS = 12
+RECENT_SNAPSHOTS = 12
+HISTORY_WEEKS = 12
 
 SECTOR_ORDER = [
     "Technology", "Financials", "Consumer Disc.", "Consumer Staples",
@@ -111,7 +112,10 @@ def archive_returns(live, returns):
     if dated.get(observed_date, {}).get("indices") == returns:
         return
     dated[observed_date] = {"date": observed_date, "indices": returns}
-    history = [dated[day] for day in sorted(dated)[-MAX_SNAPSHOTS:]]
+    days = sorted(dated)
+    latest_by_week = {date.fromisoformat(day).isocalendar()[:2]: day for day in days}
+    retained = set(days[-RECENT_SNAPSHOTS:]) | set(list(latest_by_week.values())[-HISTORY_WEEKS:])
+    history = [dated[day] for day in sorted(retained)]
     with NamedTemporaryFile(mode="w", encoding="utf-8", dir=RETURN_HISTORY.parent, delete=False) as staged:
         json.dump(history, staged, indent=2)
         staged.write("\n")

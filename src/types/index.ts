@@ -323,6 +323,8 @@ export interface AIStock extends MarketRange52w {
   listingCurrency: AICurrency;
   /** Latest close, in USD. */
   value: number;
+  /** Exchange-local date of the price, independent of the shared chart grid. */
+  asOf?: string;
   dailyChange: number;
   weekChange: number;
   monthChange: number;

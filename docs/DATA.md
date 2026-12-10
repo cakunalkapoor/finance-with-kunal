@@ -3,6 +3,23 @@
 Deep reference for data sources and component internals. The quick overview is in
 [`../CLAUDE.md`](../CLAUDE.md) — read this file only when touching data or a specific component.
 
+## December 9, 2026 daily refresh
+
+Equity indices, ETFs, currencies and all 13 sovereign yields use December 9 observations.
+Heatmaps have 1,610 dated returns out of 1,611 constituents. Yahoo’s December 9 futures
+rows differed from reported settlements and included thin overnight volume, so the futures
+use December 8 closes. Yahoo’s completed crypto candles also end December 8. The AI stock
+snapshot ends December 9 except Schneider Electric, whose latest available Yahoo close is
+December 8. Both official yield curves end December 8. The weekly commentary covers the
+week ended December 4.
+
+The Bank of Canada raised its overnight target to 2.75%. The Federal Reserve announced
+a 4.00%–4.25% target range effective December 10. The December 8 effective federal funds
+rate was 3.89%. Canadian October merchandise trade recorded a C$4.5B surplus after
+a revised C$5.7B in September. The December 9 Broadcom and NVIDIA filings source the
+AI revenue updates. OPEC’s public feed returned HTTP 403, so the basket uses the December 4
+assessment from the owner’s official export.
+
 ## December 8, 2026 public-source review
 
 The weekly market snapshot uses December 4 closes. One-month returns compare with the close
@@ -499,8 +516,9 @@ The weekly refresh runs stages 3 and 4. Stages 1 and 2 run when index membership
 **Tile return charts** plot the one-week percentage moves from the saved heatmap snapshots.
 They include six archived publications from Oct 24 through Nov 27, 2026, with each source
 revision recorded in `heatmap-return-history.json`. The patch step adds the latest refresh
-under its newest included close date, replaces a rerun on the same date, and keeps the
-12 most recent snapshots. It uses the same sector aggregates and exchange-qualified
+under its newest included close date and replaces a rerun on the same date. It keeps the
+12 most recent snapshots and the last snapshot from each of the 12 most recent observed
+weeks. It uses the same sector aggregates and exchange-qualified
 symbols as the tiles. Missing quotes leave gaps and the plotted dates identify snapshots.
 
 **Membership and weights** come from `data/index-constituents.xlsx` — published index weights for all

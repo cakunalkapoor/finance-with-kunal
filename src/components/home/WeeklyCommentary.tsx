@@ -2,7 +2,6 @@ import Link from "next/link";
 import { ArrowRight, Quote } from "lucide-react";
 import Reveal from "@/components/ui/Reveal";
 import { WEEKLY_COMMENTARY } from "@/lib/site-data";
-import { LAST_UPDATED_LABEL } from "@/lib/briefing";
 import { FONT_MONO } from "@/lib/utils";
 
 export default function WeeklyCommentary() {
@@ -23,11 +22,8 @@ export default function WeeklyCommentary() {
               decoded.
             </h2>
             <div className="mt-7 flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.12em]" style={{ color: "var(--color-neon-cyan)", fontFamily: FONT_MONO }}>
-              {LAST_UPDATED_LABEL}
-            </div>
-            <p className="mt-2 text-xs leading-5" style={{ color: "var(--color-text-muted)" }}>
               {weekRange}
-            </p>
+            </div>
             <div className="mt-8 border-l pl-5" style={{ borderColor: "var(--color-neon-cyan)" }}>
               <Quote size={18} className="mb-4" style={{ color: "var(--color-neon-cyan)" }} />
               <p className="text-base leading-7 sm:text-lg" style={{ color: "var(--color-text-secondary)" }}>

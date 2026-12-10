@@ -57,7 +57,7 @@ export function MarketOverview() {
           <h1 id="market-overview-heading">Market overview</h1>
           <p>Global equities, rates and cross-asset performance.</p>
         </div>
-        <div className="market-snapshot-badge"><CalendarDays size={15} aria-hidden="true" /> Weekly snapshot <time className="market-overview-date" dateTime={new Date(`${DATA_UPDATED_AT} UTC`).toISOString().slice(0, 10)}>· {DATA_UPDATED_AT}</time></div>
+        <div className="market-snapshot-badge"><CalendarDays size={15} aria-hidden="true" /> Market snapshot <time className="market-overview-date" dateTime={new Date(`${DATA_UPDATED_AT} UTC`).toISOString().slice(0, 10)}>· {DATA_UPDATED_AT}</time></div>
       </div>
 
       <MarketIndexBoard indices={EQUITY_INDICES} />
@@ -125,7 +125,7 @@ export function MarketVolatility() {
 export function MarketSources() {
   return (
     <footer className="market-sources">
-      <p>Weekly snapshot · Observation dates vary by instrument. Returns use the source series’ quoted currency.</p>
+      <p>Observation dates vary by instrument. Returns use the currency shown in each quote.</p>
       <Link href="/dashboard/">Economic indicators <ArrowUpRight size={13} aria-hidden="true" /></Link>
     </footer>
   );

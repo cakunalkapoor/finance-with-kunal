@@ -124,6 +124,7 @@ const stockLiteral = (s) =>
     flag: ${JSON.stringify(s.flag)},
     listingCurrency: ${JSON.stringify(s.listingCurrency)},
     value: ${s.value},
+    asOf: ${JSON.stringify(s.asOf)},
     dailyChange: ${s.dailyChange},
     weekChange: ${s.weekChange},
     monthChange: ${s.monthChange},

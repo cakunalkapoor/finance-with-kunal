@@ -23,6 +23,7 @@ import TrendSparkline from "@/components/markets/TrendSparkline";
 import ChartViewTabs from "@/components/markets/ChartViewTabs";
 import { ChangeStack } from "@/components/markets/StatStack";
 import RangeBar from "@/components/markets/RangeBar";
+import { QuoteDate } from "@/components/markets/MarketTableControls";
 import { MarketQuoteDetails, MarketQuotePopover, useMarketQuotePopover } from "@/components/markets/MarketQuotePreview";
 import type { CSSProperties } from "react";
 import type { AIStock, AIStockLayer } from "@/types";
@@ -72,7 +73,7 @@ export default function AIStockTable() {
     <SciFiCard glow="cyan" cornerAccent>
       <CardHeader
         title="The AI stack, priced"
-        subtitle={`${AI_STOCKS.length} listings · all prices and returns in USD · grouped by layer, not sector · not ranked · hover or select a ticker for a quote preview · close of ${AI_STOCKS_ASOF}`}
+        subtitle={`${AI_STOCKS.length} listings · prices and returns in USD · latest closes through ${AI_STOCKS_ASOF} · hover or select a ticker for its quote date`}
       />
       <div className="overflow-x-auto">
         <table className="w-full text-xs" style={{ tableLayout: "fixed", minWidth: 620 }}>
@@ -241,6 +242,7 @@ export default function AIStockTable() {
                             {formatChange(stock.dailyChange)} 1D
                           </span>
                         </div>
+                        {stock.asOf && stock.asOf !== AI_STOCKS_ASOF && <QuoteDate asOf={stock.asOf} />}
                         <RangeBar value={stock.value} range={stock} label={`${stock.company} (${stock.ticker}, USD)`}
                           format={(value) => `$${value.toFixed(2)}`} />
                       </td>
@@ -274,7 +276,7 @@ export default function AIStockTable() {
       <MarketQuotePopover preview={preview} renderQuote={(stock, headingId, close) =>
         <MarketQuoteDetails quote={stock} name={stock.company}
           subtitle={`${stock.ticker} · ${stock.country} · Listed in ${stock.listingCurrency}`}
-          asOf={AI_STOCKS_ASOF} asOfLabel="USD snapshot" headingId={headingId}
+          asOf={stock.asOf ?? AI_STOCKS_ASOF} asOfLabel="USD close" headingId={headingId}
           href={yahooSymbolUrl(stock.symbol)} close={close}
           format={(value) => `$${value.toFixed(2)}`} historyLabel="3M closing history · USD"
           source="Yahoo Finance · closes converted to USD" />} />
