@@ -11,14 +11,14 @@
   "bonds": {
     "uk10y": {
       "country": "United Kingdom",
-      "value": 5.1182,
-      "asOf": "2026-12-09",
+      "value": 5.1093,
+      "asOf": "2026-12-10",
       "source": "Investing.com UK 10Y",
       "crossCheck": {
-        "source": "Trading Economics 10Y",
-        "sourceUrl": "https://tradingeconomics.com/united-kingdom/government-bond-yield",
-        "value": 5.12,
-        "asOf": "2026-12-09"
+        "source": "CountryEconomy 10Y",
+        "sourceUrl": "https://countryeconomy.com/countries/compare/australia/uk",
+        "value": 5.11,
+        "asOf": "2026-12-10"
       },
       "sourceUrl": "https://www.investing.com/rates-bonds/uk-10-year-bond-yield-historical-data",
       "observations": [
@@ -1233,6 +1233,10 @@
         {
           "date": "2026-12-09",
           "value": 5.1182
+        },
+        {
+          "date": "2026-12-10",
+          "value": 5.1093
         }
       ],
       "note": "Daily closing history re-read from sourceUrl on October 24, 2026, covering October 2025 through the latest completed session. Period moves use distinct same-source sessions and dated calendar-anniversary anchors."
@@ -3683,15 +3687,15 @@
     },
     "de10y": {
       "country": "Germany",
-      "value": 3.1836,
-      "asOf": "2026-12-09",
+      "value": 3.1474,
+      "asOf": "2026-12-10",
       "source": "Investing.com Germany 10Y",
       "sourceUrl": "https://www.investing.com/rates-bonds/germany-10-year-bond-yield-historical-data",
       "crossCheck": {
-        "source": "Trading Economics 10Y",
-        "sourceUrl": "https://tradingeconomics.com/germany/government-bond-yield",
-        "value": 3.18,
-        "asOf": "2026-12-09"
+        "source": "CountryEconomy 10Y",
+        "sourceUrl": "https://countryeconomy.com/bonds/germany?dr=2026-12",
+        "value": 3.15,
+        "asOf": "2026-12-10"
       },
       "observations": [
         {
@@ -4937,21 +4941,25 @@
         {
           "date": "2026-12-09",
           "value": 3.1836
+        },
+        {
+          "date": "2026-12-10",
+          "value": 3.1474
         }
       ],
       "note": "Daily closing history re-read from sourceUrl on October 24, 2026, covering October 2025 through the latest completed session. Period moves use distinct same-source sessions and dated calendar-anniversary anchors."
     },
     "ca10y": {
       "country": "Canada",
-      "value": 3.629,
-      "asOf": "2026-12-09",
+      "value": 3.597,
+      "asOf": "2026-12-10",
       "source": "Investing.com Canada 10Y",
       "sourceUrl": "https://www.investing.com/rates-bonds/canada-10-year-bond-yield-historical-data",
       "crossCheck": {
         "source": "Trading Economics 10Y",
         "sourceUrl": "https://tradingeconomics.com/canada/government-bond-yield",
-        "value": 3.63,
-        "asOf": "2026-12-09"
+        "value": 3.597,
+        "asOf": "2026-12-10"
       },
       "observations": [
         {
@@ -6141,6 +6149,10 @@
         {
           "date": "2026-12-09",
           "value": 3.629
+        },
+        {
+          "date": "2026-12-10",
+          "value": 3.597
         }
       ],
       "note": "Daily closing history re-read from sourceUrl on October 24, 2026, covering October 2025 through the latest completed session. Period moves use distinct same-source sessions and dated calendar-anniversary anchors."
@@ -9775,15 +9787,15 @@
     },
     "fr10y": {
       "country": "France",
-      "value": 4.493,
-      "asOf": "2026-12-09",
+      "value": 4.453,
+      "asOf": "2026-12-10",
       "source": "Investing.com France 10Y",
       "sourceUrl": "https://www.investing.com/rates-bonds/france-10-year-bond-yield-historical-data",
       "crossCheck": {
-        "source": "Trading Economics 10Y",
-        "sourceUrl": "https://tradingeconomics.com/france/government-bond-yield",
-        "value": 4.49,
-        "asOf": "2026-12-09"
+        "source": "CountryEconomy 10Y",
+        "sourceUrl": "https://countryeconomy.com/bonds/france?dr=2026-12",
+        "value": 4.45,
+        "asOf": "2026-12-10"
       },
       "observations": [
         {
@@ -11029,6 +11041,10 @@
         {
           "date": "2026-12-09",
           "value": 4.493
+        },
+        {
+          "date": "2026-12-10",
+          "value": 4.453
         }
       ],
       "note": "Daily closing history re-read from sourceUrl on October 24, 2026, covering October 2025 through the latest completed session. Period moves use distinct same-source sessions and dated calendar-anniversary anchors."
@@ -13493,18 +13509,22 @@
         {
           "date": "2026-12-09",
           "value": 8.72
+        },
+        {
+          "date": "2026-12-10",
+          "value": 8.71
         }
       ],
       "crossCheck": {
-        "source": "Trading Economics 10Y",
+        "source": "Trading Economics 10Y · previous session",
         "sourceUrl": "https://tradingeconomics.com/south-africa/government-bond-yield",
-        "value": 8.72,
-        "asOf": "2026-12-09"
+        "value": 8.71,
+        "asOf": "2026-12-10"
       },
-      "value": 8.72,
-      "asOf": "2026-12-09",
+      "value": 8.71,
+      "asOf": "2026-12-10",
       "note": "Daily closing history re-read from sourceUrl on October 24, 2026, covering October 2025 through the latest completed session. Period moves use distinct same-source sessions and dated calendar-anniversary anchors."
     }
   },
-  "snapshotNote": "December 10 independently cross-checked daily closes for India, South Korea, China, Hong Kong and Indonesia. Verified December 9 source snapshots are retained, including the South Korean and Chinese closes that still agree with local benchmarks. China’s December 7 provider row remains omitted because its closing value was below its daily low. The December 10 China range is withheld because the source range low reflects an unreconciled historical revision. Taiwan’s December 9 close and range are retained while the December 10 range remains unverified."
+  "snapshotNote": "December 10 daily closes were independently cross-checked, including evening additions for the United Kingdom, Germany, France, Canada and South Africa. Earlier source snapshots are preserved. China’s December 7 provider row was omitted because its closing value was below its daily low. China’s December 10 52-week range is withheld pending reconciliation of the provider’s historical revisions. Taiwan retains its December 9 snapshot pending verification of the December 10 range."
 }

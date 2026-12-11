@@ -3,6 +3,24 @@
 Deep reference for data sources and component internals. The quick overview is in
 [`../CLAUDE.md`](../CLAUDE.md) — read this file only when touching data or a specific component.
 
+## December 10, 2026 closing snapshot
+
+Equity indices, ETFs and futures use December 10 closing observations. Crypto uses
+December 10 UTC closes and currencies use Yahoo Finance's dated daily quotes.
+The refreshed heatmaps contain 1,610 of 1,611 dated constituent returns. Schneider
+Electric's latest verified quote in the AI table is December 9. The weekly
+commentary still covers the week ended December 4.
+
+Japan's Ministry of Finance confirmed its December 10 10-year yield at 2.681%.
+Taiwan's benchmark and range use December 9. China's range remains unavailable.
+The US and Canadian paired official curves end December 9.
+
+The New York Fed published the December 10 effective federal funds rate of 4.14%
+on December 11. The Economy chart uses the November monthly average. The Treasury
+reported a $182.6B November deficit in its monthly statement. OPEC's December 10
+assessment is $81.15 per barrel, verified through the two public mirrors documented
+in [the basket's provenance notes](opec-basket.md).
+
 ## December 10, 2026 pre-close refresh
 
 The DAX, FTSE 100 and CAC 40 use verified December 10 closes. North American

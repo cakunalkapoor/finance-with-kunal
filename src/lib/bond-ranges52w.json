@@ -1,17 +1,17 @@
 {
-  "reviewedAt": "2026-12-10",
+  "reviewedAt": "2026-12-11",
   "basis": "Published 52-week benchmark yield ranges, including intraday quotes; not bond-price ranges or extremes inferred from monthly charts.",
   "bonds": {
     "United States": {
       "low": 3.926,
       "high": 5.365,
-      "asOf": "2026-12-09",
+      "asOf": "2026-12-11",
       "sourceUrl": "https://www.investing.com/rates-bonds/u.s.-10-year-bond-yield"
     },
     "United Kingdom": {
       "low": 4.233,
       "high": 5.5267,
-      "asOf": "2026-12-09",
+      "asOf": "2026-12-10",
       "sourceUrl": "https://www.investing.com/rates-bonds/uk-10-year-bond-yield"
     },
     "India": {
@@ -23,19 +23,19 @@
     "Germany": {
       "low": 2.637,
       "high": 3.6526,
-      "asOf": "2026-12-09",
+      "asOf": "2026-12-10",
       "sourceUrl": "https://www.investing.com/rates-bonds/germany-10-year-bond-yield"
     },
     "Canada": {
       "low": 3.128,
       "high": 4.042,
-      "asOf": "2026-12-09",
+      "asOf": "2026-12-10",
       "sourceUrl": "https://www.investing.com/rates-bonds/canada-10-year-bond-yield"
     },
     "Japan": {
-      "low": 1.914,
+      "low": 1.918,
       "high": 3.122,
-      "asOf": "2026-12-09",
+      "asOf": "2026-12-11",
       "sourceUrl": "https://www.investing.com/rates-bonds/japan-10-year-bond-yield"
     },
     "South Korea": {
@@ -47,7 +47,7 @@
     "South Africa": {
       "low": 7.725,
       "high": 9.435,
-      "asOf": "2026-12-09",
+      "asOf": "2026-12-10",
       "sourceUrl": "https://www.investing.com/rates-bonds/south-africa-10-year-bond-yield"
     },
     "China": {
@@ -71,7 +71,7 @@
     "France": {
       "low": 3.217,
       "high": 5.141,
-      "asOf": "2026-12-09",
+      "asOf": "2026-12-10",
       "sourceUrl": "https://www.investing.com/rates-bonds/france-10-year-bond-yield"
     },
     "Taiwan": {

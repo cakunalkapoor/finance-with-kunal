@@ -4,13 +4,14 @@ The Global Economy Energy section uses each month's last available daily assessm
 
 The December 7, 2026 import used a site-owner-supplied OPEC XML extract covering September 18 through December 4. It added 31 daily observations, revised 16 overlapping October values, and retained the earlier history. The October 22 assessment was revised from $115.09 to $114.84. The final assessments for October and November were $115.64 and $85.08, respectively.
 
-The December 10 review added three daily assessments from [CountryEconomy](https://countryeconomy.com/raw-materials/opec) while the official feed was unavailable. [OilMonster](https://www.oilmonster.com/crude-oil-prices/opec-basket-price/102/3) independently shows the December 8 and 9 rows.
+The December 10 and 11 reviews added four daily assessments from [CountryEconomy](https://countryeconomy.com/raw-materials/opec) while the official feed was unavailable. The [OilMonster public table](https://www.oilmonster.com/crude-oil-prices/opec-basket-price/102/3) also shows the December 8–10 rows.
 
 | Assessment date | USD per barrel | Verification |
 | --- | ---: | --- |
 | December 7, 2026 | $83.80 | CountryEconomy |
 | December 8, 2026 | $82.20 | CountryEconomy and OilMonster |
 | December 9, 2026 | $82.77 | CountryEconomy and OilMonster |
+| December 10, 2026 | $81.15 | CountryEconomy and OilMonster |
 
 CountryEconomy matches the owner-supplied export on December 2 ($87.20), December 3 ($85.79) and December 4 ($82.94). OilMonster also matches December 3 and 4 in its public table. Both public tables show $84.13 on December 1. The archive retains the $84.15 observation from the owner-supplied OPEC export pending direct verification from OPEC.
 
