@@ -1135,9 +1135,9 @@
       "category": "inflation",
       "unit": "% YoY",
       "context": "HICP provides a harmonised European measure of consumer-price inflation. Its coverage and weights can differ from the national CPI.",
-      "value": 3.2,
+      "value": 3.1,
       "previousValue": 3.7,
-      "change": -0.5,
+      "change": -0.6,
       "direction": "down",
       "isPositiveGood": false,
       "period": "Nov 2026",
@@ -1288,12 +1288,18 @@
         },
         {
           "date": "2026-11",
-          "value": 3.2
+          "value": 3.1
         }
       ],
-      "description": "All-items harmonised consumer-price inflation, COICOP 2018; annual rate of change. HICP is not the national CPI. Source: Eurostat. Reviewed 2026-12-07.",
-      "sourceUrl": "https://ec.europa.eu/eurostat/databrowser/view/prc_hicp_minr/default/table?lang=en",
-      "apiUrl": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/prc_hicp_minr?format=JSON&geo=FR&unit=RCH_A&coicop18=TOTAL&lastTimePeriod=37"
+      "description": "All-items harmonised consumer-price inflation, COICOP 2018, annual rate of change. Eurostat supplies the history through October 2026. INSEE published the final November reading on December 11, replacing the Eurostat flash estimate. Reviewed 2026-12-11.",
+      "sourceUrl": "https://www.insee.fr/en/statistiques/9189497",
+      "reviewedAt": "2026-12-11",
+      "sourceReferences": [
+        {
+          "label": "Eurostat HICP history through October 2026",
+          "url": "https://ec.europa.eu/eurostat/databrowser/view/prc_hicp_minr/default/table?lang=en"
+        }
+      ]
     },
     {
       "id": "fr-unemployment",

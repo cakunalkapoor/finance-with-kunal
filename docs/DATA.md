@@ -3,6 +3,25 @@
 Deep reference for data sources and component internals. The quick overview is in
 [`../CLAUDE.md`](../CLAUDE.md) — read this file only when touching data or a specific component.
 
+## December 11, 2026 closing snapshot
+
+The S&P 500, Nasdaq-100 and S&P/TSX Composite use December 11 closes. Other
+equity indices, crypto, iron ore and Schneider Electric retain December 10
+observations because the next daily closes were unavailable from Yahoo Finance.
+For the affected U.S. ETFs and AI stocks, the refresh uses Yahoo Finance's final
+regular-session bar and checks representative prices against published closes.
+The six currency quotes carry their Yahoo daily dates. Brent and WTI use the
+provider's closing trades. The heatmap has 1,609 of 1,611 returns dated December 11.
+Japan's official 10-year yield and the official paired US and Canadian curves
+end December 10. China's 52-week range remains unavailable. OPEC's latest
+verified assessment is $81.15 per barrel on December 10.
+
+Brazil's November IPCA was 4.82% year over year, Malaysia's October unemployment
+rate was 3.0%, and France's final November HICP was 3.1% year over year. The
+France headline uses INSEE's final release while Eurostat still carries its
+flash estimate. Vantage AI adds Karman Industries' $320M Series B. The weekly
+commentary covers the week ended December 4.
+
 ## December 10, 2026 closing snapshot
 
 Equity indices, ETFs and futures use December 10 closing observations. Crypto uses

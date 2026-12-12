@@ -328,12 +328,12 @@
       "flag": "🇲🇾",
       "category": "employment",
       "unit": "%",
-      "value": 2.9,
+      "value": 3.0,
       "previousValue": 2.9,
-      "change": 0.0,
-      "direction": "neutral",
+      "change": 0.1,
+      "direction": "up",
       "isPositiveGood": false,
-      "period": "Sep 2026",
+      "period": "Oct 2026",
       "timeSeries": [
         {
           "date": "2022-10",
@@ -526,12 +526,16 @@
         {
           "date": "2026-09",
           "value": 2.9
+        },
+        {
+          "date": "2026-10",
+          "value": 3.0
         }
       ],
       "context": "This is a survey-based unemployment rate. Population coverage, seasonal adjustment and reference windows can differ between countries.",
       "sourceUrl": "https://open.dosm.gov.my/data-catalogue/lfs_month",
-      "reviewedAt": "2026-12-08",
-      "description": "National Labour Force Survey unemployment rate, not seasonally adjusted. Population weights change from the 2010 Census to the 2020 Census from 2025, creating a potential break in the history. Source: Department of Statistics Malaysia; CC BY 4.0. Reviewed 2026-12-08.",
+      "reviewedAt": "2026-12-11",
+      "description": "National Labour Force Survey unemployment rate, not seasonally adjusted. Population weights change from the 2010 Census to the 2020 Census from 2025, creating a potential break in the history. Source: Department of Statistics Malaysia; CC BY 4.0. Reviewed 2026-12-11.",
       "apiUrl": "https://storage.dosm.gov.my/labour/lfs_month.csv"
     },
     {
@@ -644,12 +648,12 @@
       "flag": "🇧🇷",
       "category": "inflation",
       "unit": "% YoY",
-      "value": 4.63,
-      "previousValue": 4.58,
-      "change": 0.05,
+      "value": 4.82,
+      "previousValue": 4.63,
+      "change": 0.19,
       "direction": "up",
       "isPositiveGood": false,
-      "period": "Oct 2026",
+      "period": "Nov 2026",
       "timeSeries": [
         {
           "date": "2023-10",
@@ -798,12 +802,16 @@
         {
           "date": "2026-10",
           "value": 4.63
+        },
+        {
+          "date": "2026-11",
+          "value": 4.82
         }
       ],
       "context": "This annual inflation rate compares consumer prices with the same month a year earlier. A lower rate means prices are rising more slowly; it does not necessarily mean prices fell.",
       "sourceUrl": "https://sidra.ibge.gov.br/tabela/7060",
-      "reviewedAt": "2026-12-08",
-      "description": "IPCA all-items consumer inflation, accumulated change over the preceding 12 months, national Brazil aggregate. Source: IBGE / SIDRA. Reviewed 2026-12-08.",
+      "reviewedAt": "2026-12-11",
+      "description": "IPCA all-items consumer inflation, accumulated change over the preceding 12 months, national Brazil aggregate. Source: IBGE / SIDRA. Reviewed 2026-12-11.",
       "apiUrl": "https://apisidra.ibge.gov.br/values/t/7060/n1/all/v/2265/p/last%2037/c315/7169"
     },
     {
