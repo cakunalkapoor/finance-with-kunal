@@ -3,6 +3,19 @@
 Deep reference for data sources and component internals. The quick overview is in
 [`../CLAUDE.md`](../CLAUDE.md) — read this file only when touching data or a specific component.
 
+## December 12, 2026 weekend refresh
+
+Yahoo Finance's December 11 daily closes update the remaining overseas equity
+indices, iron ore and Schneider Electric. The daily records also supersede the
+provisional final session bars for U.S. ETFs and AI stocks and the last-trade
+prices for oil futures. Crypto includes completed December 12 UTC closes.
+The December 11 heatmap has 1,609 of 1,611 dated returns. Southern Cross Gold
+Consolidated was [halted before the Toronto session](https://www.newswire.ca/fr/news-releases/canadian-investment-regulatory-organization-trading-halt-sxgc-867185191.html).
+Mercuries Life was [delisted in September](https://www.twse.com.tw/rwd/en/company/suspendListing?response=html).
+
+OPEC's latest verified assessment remains $81.15 per barrel on December 10.
+The weekly commentary covers the week ended December 4.
+
 ## December 11, 2026 closing snapshot
 
 The S&P 500, Nasdaq-100 and S&P/TSX Composite use December 11 closes. Other
