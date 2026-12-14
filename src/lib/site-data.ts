@@ -313,7 +313,7 @@ export const POLICY_RATES: PolicyRate[] = [
     country: "United States",
     rate: 4.14,
     name: "Effective federal funds rate",
-    asOf: "2026-12-10",
+    asOf: "2026-12-11",
     source: "Federal Reserve Bank of New York · effective federal funds rate",
   },
   {
@@ -5930,16 +5930,15 @@ export const ECONOMIC_INDICATORS: EconomicIndicator[] = [
     category: "inflation",
     country: "Canada",
     flag: "🇨🇦",
-    value: 3.09,
+    value: 2.36,
     unit: "% YoY",
     previousValue: 3.09,
-    change: 0,
-    direction: "neutral",
+    change: -0.73,
+    direction: "down",
     isPositiveGood: false,
-    period: "Oct 2026",
-    description: "Canada’s total CPI index implies 3.09% year-over-year inflation in both October and September. These calculated values use Bank of Canada series V41690973. Statistics Canada’s November 16 release reports 3.1% for both months.",
+    period: "Nov 2026",
+    description: "Canada’s total CPI index implies 2.36% year-over-year inflation in November, down from 3.09% in October. These calculated values use the unadjusted Bank of Canada series V41690973. Statistics Canada’s December 14 release rounds these rates to 2.4% and 3.1%.",
     timeSeries: [
-      { date: "2022-11", value: 6.8 },
       { date: "2022-12", value: 6.32 },
       { date: "2023-01", value: 5.92 },
       { date: "2023-02", value: 5.25 },
@@ -5986,7 +5985,8 @@ export const ECONOMIC_INDICATORS: EconomicIndicator[] = [
       { date: "2026-07", value: 3.03 },
       { date: "2026-08", value: 3.03 },
       { date: "2026-09", value: 3.09 },
-      { date: "2026-10", value: 3.09 }
+      { date: "2026-10", value: 3.09 },
+      { date: "2026-11", value: 2.36 }
     ],
   },
 
@@ -7166,12 +7166,12 @@ export const YIELD_CURVES: YieldCurve[] = [
   {
     country: "United States",
     flag: "🇺🇸",
-    asOf: "2026-12-10",
-    spreadBps: 37,
+    asOf: "2026-12-11",
+    spreadBps: 38,
     short: {
       label: "10Y",
       name: "the 10-year Treasury",
-      value: 4.93,
+      value: 4.88,
       series: [
         { date: "2023-01-31", value: 3.52 },
         { date: "2023-02-28", value: 3.92 },
@@ -7220,13 +7220,13 @@ export const YIELD_CURVES: YieldCurve[] = [
         { date: "2026-09-30", value: 5.29 },
         { date: "2026-10-30", value: 4.94 },
         { date: "2026-11-30", value: 4.93 },
-        { date: "2026-12-10", value: 4.93 },
+        { date: "2026-12-11", value: 4.88 },
       ],
     },
     long: {
       label: "30Y",
       name: "the 30-year Treasury",
-      value: 5.3,
+      value: 5.26,
       series: [
         { date: "2023-01-31", value: 3.65 },
         { date: "2023-02-28", value: 3.93 },
@@ -7275,7 +7275,7 @@ export const YIELD_CURVES: YieldCurve[] = [
         { date: "2026-09-30", value: 5.64 },
         { date: "2026-10-30", value: 5.31 },
         { date: "2026-11-30", value: 5.31 },
-        { date: "2026-12-10", value: 5.3 },
+        { date: "2026-12-11", value: 5.26 },
       ],
     },
     source: "Source: FRED (DGS10, DGS30), daily.",
@@ -7283,8 +7283,8 @@ export const YIELD_CURVES: YieldCurve[] = [
   {
     country: "Canada",
     flag: "🇨🇦",
-    asOf: "2026-12-10",
-    spreadBps: 45,
+    asOf: "2026-12-11",
+    spreadBps: 42,
     short: {
       label: "10Y",
       name: "the 10-year benchmark",
@@ -7337,13 +7337,13 @@ export const YIELD_CURVES: YieldCurve[] = [
         { date: "2026-09-29", value: 3.99 },
         { date: "2026-10-30", value: 3.78 },
         { date: "2026-11-30", value: 3.7 },
-        { date: "2026-12-10", value: 3.59 },
+        { date: "2026-12-11", value: 3.59 },
       ],
     },
     long: {
       label: "Long",
       name: "the long-term benchmark",
-      value: 4.04,
+      value: 4.01,
       series: [
         { date: "2023-01-31", value: 2.98 },
         { date: "2023-02-28", value: 3.2 },
@@ -7392,7 +7392,7 @@ export const YIELD_CURVES: YieldCurve[] = [
         { date: "2026-09-29", value: 4.3 },
         { date: "2026-10-30", value: 4.11 },
         { date: "2026-11-30", value: 4.05 },
-        { date: "2026-12-10", value: 4.04 },
+        { date: "2026-12-11", value: 4.01 },
       ],
     },
     source: "Source: Bank of Canada Valet (10-year and long-term benchmark bond yields), daily.",

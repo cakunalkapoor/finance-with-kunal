@@ -33,7 +33,7 @@ export const ECONOMIC_CONTEXT: Record<string, string> = {
   "ca-tax-receipts": "The increase strengthens the reported federal revenue side. The series is total government revenue at an annualised pace, so it is broader than taxes alone and cannot establish an improvement in the budget balance.",
   "ca-gdp": "Statistics Canada reported 0.5% real growth in Q3, rounded from 0.54% in the source series. Domestic demand supported the expansion. This is ordinary quarter-over-quarter growth.",
   "ca-gdp-monthly": "Statistics Canada reported a 0.3% decline in real GDP by industry in September, rounded from 0.28% in the source series. Oil and gas extraction contributed to the decline.",
-  "ca-cpi": "Headline inflation held steady in October. Gasoline prices rose 30.9% from a year earlier, partly because of the low comparison base in October 2025.",
+  "ca-cpi": "Headline inflation eased in November. Gasoline prices rose 11.1% from a year earlier, after increasing 30.9% in October. Inflation excluding gasoline slowed to 2.0% from 2.2%.",
   "us-retail-sales": "Faster nominal sales growth supports the spending picture. Because these figures include price changes, the increase cannot be read as the same-sized gain in the volume of goods and services purchased.",
   "ca-retail-sales": "Gasoline stations and fuel vendors led September’s nominal increase. Statistics Canada’s separate October advance estimate points to a 1.5% monthly decline and is subject to revision.",
   "us-mfg-pmi": "Output and new orders expanded more slowly in November. The final index was below the 54.5 flash estimate.",

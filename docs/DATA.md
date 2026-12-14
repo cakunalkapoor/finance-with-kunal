@@ -3,6 +3,19 @@
 Deep reference for data sources and component internals. The quick overview is in
 [`../CLAUDE.md`](../CLAUDE.md) — read this file only when touching data or a specific component.
 
+## December 14, 2026 official releases
+
+India's November all-items CPI was a provisional 6.17% year over year, up from
+6.09% in October. Canada's November all-items CPI was 2.36% year over year, down
+from 3.09% in October using the unadjusted index. The published Canadian headline
+rounds these values to 2.4% and 3.1%. [India MoSPI](https://www.pib.gov.in/PressReleseDetailm.aspx?PRID=2349348&lang=2&reg=48)
+· [Statistics Canada](https://www150.statcan.gc.ca/n1/daily-quotidien/261214/dq261214a-eng.htm)
+
+The dated US and Canadian official yield curves now include December 11. The
+New York Fed's December 11 effective federal funds rate is 4.14%. The December 11
+OPEC basket assessment is $76.90 per barrel, confirmed on December 14 through the
+two public tables documented in [the basket's provenance notes](opec-basket.md).
+
 ## December 13, 2026 weekend market refresh
 
 All four crypto series extend through the December 13 UTC close. The equity
@@ -15,10 +28,6 @@ on December 14 in Japan, before the Sunday Vancouver cutoff. The US and
 Canadian paired yield curves end December 10. OPEC's latest verified assessment
 is $81.15 per barrel on December 10. The weekly commentary covers the week
 ended December 4.
-
-The December 14 build also includes India's November all-items CPI. The
-[MoSPI release](https://www.pib.gov.in/PressReleseDetailm.aspx?PRID=2349348&lang=2&reg=48)
-reports a provisional 6.17% year over year, up from 6.09% in October.
 
 ## December 12, 2026 weekend refresh
 
