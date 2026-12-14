@@ -1,6 +1,6 @@
 {
-  "reviewedAt": "2026-12-08",
-  "lastAttemptAt": "2026-12-08",
+  "reviewedAt": "2026-12-14",
+  "lastAttemptAt": "2026-12-14",
   "sourceStatus": "verified",
   "cacheNote": "",
   "indicators": [
@@ -10,18 +10,14 @@
       "category": "inflation",
       "country": "India",
       "flag": "🇮🇳",
-      "value": 6.09,
+      "value": 6.17,
       "unit": "% YoY",
-      "previousValue": 5.54,
-      "change": 0.55,
+      "previousValue": 6.09,
+      "change": 0.08,
       "direction": "up",
       "isPositiveGood": false,
-      "period": "Oct 2026",
+      "period": "Nov 2026",
       "timeSeries": [
-        {
-          "date": "2022-11",
-          "value": 5.88
-        },
         {
           "date": "2022-12",
           "value": 5.72
@@ -209,6 +205,10 @@
         {
           "date": "2026-10",
           "value": 6.09
+        },
+        {
+          "date": "2026-11",
+          "value": 6.17
         }
       ],
       "sourceUrl": "https://esankhyiki.mospi.gov.in/macroindicators?product=cpi",
@@ -822,6 +822,23 @@
         "base_year": "2024",
         "series": "Current",
         "year": "2026",
+        "month": "November",
+        "state": "All India",
+        "sector": "Combined",
+        "division": "CPI (General)",
+        "group": null,
+        "class": null,
+        "sub_class": null,
+        "item": null,
+        "code": null,
+        "index": "110.43",
+        "inflation": "6.17",
+        "imputation": null
+      },
+      {
+        "base_year": "2024",
+        "series": "Current",
+        "year": "2026",
         "month": "October",
         "state": "All India",
         "sector": "Combined",
@@ -831,7 +848,7 @@
         "sub_class": null,
         "item": null,
         "code": null,
-        "index": "110.05",
+        "index": "110.06",
         "inflation": "6.09",
         "imputation": null
       },

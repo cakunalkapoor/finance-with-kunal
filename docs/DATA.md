@@ -3,6 +3,23 @@
 Deep reference for data sources and component internals. The quick overview is in
 [`../CLAUDE.md`](../CLAUDE.md) — read this file only when touching data or a specific component.
 
+## December 13, 2026 weekend market refresh
+
+All four crypto series extend through the December 13 UTC close. The equity
+heatmaps use final December 11 daily closes where Yahoo Finance had previously
+supplied provisional bars. Coverage remains 1,609 dated returns out of 1,611.
+The December 11 archive entry uses the revised rolling one-week returns.
+
+Japan's Ministry of Finance published the December 11 10-year yield of 2.586%
+on December 14 in Japan, before the Sunday Vancouver cutoff. The US and
+Canadian paired yield curves end December 10. OPEC's latest verified assessment
+is $81.15 per barrel on December 10. The weekly commentary covers the week
+ended December 4.
+
+The December 14 build also includes India's November all-items CPI. The
+[MoSPI release](https://www.pib.gov.in/PressReleseDetailm.aspx?PRID=2349348&lang=2&reg=48)
+reports a provisional 6.17% year over year, up from 6.09% in October.
+
 ## December 12, 2026 weekend refresh
 
 Yahoo Finance's December 11 daily closes update the remaining overseas equity
