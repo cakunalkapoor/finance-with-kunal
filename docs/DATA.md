@@ -3,6 +3,31 @@
 Deep reference for data sources and component internals. The quick overview is in
 [`../CLAUDE.md`](../CLAUDE.md) — read this file only when touching data or a specific component.
 
+## December 14, 2026 closing snapshot
+
+All 13 equity indices, 16 ETFs, six currency series and 28 AI stocks have
+December 14 observations. Delayed Yahoo daily rows were filled from published
+index and ETF closes or the final regular-session bar where a final daily row
+was unavailable. The heatmaps carry 1,609 of 1,611 rolling one-week returns
+dated December 14. The weekly commentary covers the week ended December 4.
+
+Eight commodity futures use verified December 14 closing settlements, including
+Brent at $84.78 and WTI at $77.52. Iron ore retains its December 11 settlement of
+$90.39. The four crypto daily rows use the completed [CoinMarketCap UTC closes](https://coinmarketcap.com/historical/20261214/)
+while Yahoo's daily rows lagged. The two preceding CoinMarketCap closes match the
+saved Yahoo values for all four assets within the display rounding.
+
+All 13 sovereign yields are dated December 14. The U.S. curve uses the Treasury's
+published 4.86% 10-year yield and 5.24% 30-year yield, while the Canadian official
+curve ends December 11. South Africa's current published 52-week range could
+not be verified. OPEC's latest verified assessment is $76.90 on December 11.
+
+South Korea's seasonally adjusted October unemployment rate was 2.5%, down
+from 2.6% in September. The October reading comes from the [OECD release](https://www.oecd.org/content/dam/oecd/en/data/insights/statistical-releases/2026/12/unemployment-rates-oecd-12-2026.pdf#page=4).
+
+Vantage AI adds Oracle's $10.04B quarterly cloud infrastructure revenue, which
+includes non-AI workloads. NetBox Labs reported a Series C of more than $85M.
+
 ## December 14, 2026 official releases
 
 India's November all-items CPI was a provisional 6.17% year over year, up from

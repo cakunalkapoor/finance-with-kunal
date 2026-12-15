@@ -2484,13 +2484,13 @@
       "name": "South Korea Unemployment rate",
       "category": "employment",
       "unit": "%",
-      "context": "The harmonised unemployment rate supports international comparisons, with a reporting lag relative to Statistics Korea’s national release. It measures a different part of the economy from manufacturing PMI.",
-      "value": 2.6,
-      "previousValue": 2.7,
+      "context": "The harmonised unemployment rate measures the share of the labour force aged 15 and over who are unemployed. The latest reading comes directly from the OECD release.",
+      "value": 2.5,
+      "previousValue": 2.6,
       "change": -0.1,
       "direction": "down",
       "isPositiveGood": false,
-      "period": "Sep 2026",
+      "period": "Oct 2026",
       "timeSeries": [
         {
           "date": "2022-10",
@@ -2683,11 +2683,22 @@
         {
           "date": "2026-09",
           "value": 2.6
+        },
+        {
+          "date": "2026-10",
+          "value": 2.5
         }
       ],
-      "description": "Unemployment rate, total age 15+, seasonally adjusted. OECD Infra-Annual Labour Statistics, retrieved through FRED. Source: OECD Main Economic Indicators via FRED. Reviewed 2026-12-07.",
-      "sourceUrl": "https://fred.stlouisfed.org/series/LRHUTTTTKRM156S",
-      "apiUrl": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=LRHUTTTTKRM156S&cosd=2022-10-01&coed=2026-12-07"
+      "description": "Unemployment rate for ages 15 and over, seasonally adjusted. FRED supplies the OECD Infra-Annual Labour Statistics history through September 2026. The OECD published the October reading on December 10. Reviewed 2026-12-14.",
+      "sourceUrl": "https://www.oecd.org/content/dam/oecd/en/data/insights/statistical-releases/2026/12/unemployment-rates-oecd-12-2026.pdf#page=4",
+      "apiUrl": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=LRHUTTTTKRM156S&cosd=2022-10-01&coed=2026-12-07",
+      "reviewedAt": "2026-12-14",
+      "sourceReferences": [
+        {
+          "label": "OECD unemployment history through September 2026 via FRED",
+          "url": "https://fred.stlouisfed.org/series/LRHUTTTTKRM156S"
+        }
+      ]
     }
   ]
 }
