@@ -19,7 +19,7 @@ export const ECONOMIC_CONTEXT: Record<string, string> = {
   "india-services-pmi": "Activity and new business expanded faster in November. The final reading was revised up from a flash estimate of 55.3.",
   "us-cpi": "BLS reported 3.7% annual inflation before seasonal adjustment and a 0.1% seasonally adjusted monthly decline in November, led by lower gasoline prices. The chart calculates annual inflation from the seasonally adjusted index. October’s annual comparison is missing because BLS could not collect October 2025 prices during the shutdown.",
   "ea-hicp": "Eurostat’s November flash estimate eased to 3.7% year over year from 4.0% in October. November’s full HICP release is due December 17.",
-  "us-ppi": "October producer prices rose 0.3% month over month and 6.5% over 12 months in the BLS headline. This chart separately calculates 6.52% annual growth in the seasonally adjusted index. Price increases at producers do not automatically pass through to consumers.",
+  "us-ppi": "Producer prices fell 0.1% from October on a seasonally adjusted basis as energy prices fell 6.8%. The BLS reported a 5.7% unadjusted annual increase. The chart calculates 5.74% annual growth from the seasonally adjusted index.",
   "brent-oil": "Brent futures fell 3.99% over the week ended December 4 to $91.63 per barrel. WTI rose 0.08% to $83.15.",
   "natural-gas": "Henry Hub futures rose 2.66% over the week ended December 4 to $3.584 per MMBtu.",
   "us-payrolls": "The December 4 release revised September and October payroll gains down by a combined 78,000.",

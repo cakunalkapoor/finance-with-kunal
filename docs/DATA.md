@@ -3,6 +3,41 @@
 Deep reference for data sources and component internals. The quick overview is in
 [`../CLAUDE.md`](../CLAUDE.md) — read this file only when touching data or a specific component.
 
+## December 15, 2026 closing snapshot
+
+All 13 equity indices and sovereign yields, 16 ETFs, six currency series and 28
+AI stocks use December 15 observations. Published index closes and dated
+regular-session prices fill delayed Yahoo daily rows. The heatmaps carry
+1,610 of 1,611 rolling one-week returns. Southern Cross Gold resumed trading
+on December 15 and closed at C$8.00. The weekly commentary covers the week
+ended December 4. [CIRO resumption notice](https://iiroc.mediaroom.com/2026-12-15-Canadian-Investment-Regulatory-Organization-Trade-Resumption-SXGC)
+
+Eight commodity futures use December 15 settlements, including Brent at $83.17
+and WTI at $76.08. The latest verified iron ore settlement is $89.71 on
+December 14. The four crypto prices use completed December 15 UTC closes.
+[Oil settlements](https://www.dtnpf.com/agriculture/web/AG/news/world-policy/article/2026/12/15/oil-futures-settle-4-month-low-glut)
+· [CoinMarketCap](https://coinmarketcap.com/historical/20261215/)
+
+The U.S. Treasury's December 15 10-year and 30-year yields were 4.84% and
+5.24%. Canada's official curve ends December 14 at 3.55% and 3.99%. The
+latest verified OPEC basket assessment is $76.71 per barrel on December 14.
+[U.S. Treasury](https://home.treasury.gov/resource-center/data-chart-center/interest-rates/pages/xml?data=daily_treasury_yield_curve&field_tdr_date_value_month=202612)
+· [Bank of Canada](https://www.bankofcanada.ca/rates/interest-rates/canadian-bonds/)
+· [OPEC basket provenance](opec-basket.md)
+
+U.S. producer price inflation was 5.74% year over year using the seasonally
+adjusted index, down from a revised 6.31% in October. The BLS unadjusted
+annual headline was 5.7%. UK unemployment was 4.7% for August through October.
+South Korea's seasonally adjusted unemployment rate was 2.6% in November.
+The latest final readings for tracked PMI series cover November.
+[BLS](https://www.bls.gov/news.release/archives/ppi_12152026.htm)
+· [ONS](https://www.ons.gov.uk/releases/uklabourmarketdecember2026)
+· [Korean Ministry of Data and Statistics](https://www.korea.kr/briefing/pressReleaseView.do?newsId=156793939)
+
+Vantage AI adds the Halter, Irregular and ClickHouse funding rounds. OpenAI's
+November enterprise data put the agentic share of measured output tokens at 76%.
+[OpenAI Enterprise Signals](https://openai.com/signals/enterprise-data/)
+
 ## December 14, 2026 closing snapshot
 
 All 13 equity indices, 16 ETFs, six currency series and 28 AI stocks have

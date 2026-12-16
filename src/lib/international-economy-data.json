@@ -1,5 +1,5 @@
 {
-  "reviewedAt": "2026-12-07",
+  "reviewedAt": "2026-12-15",
   "indicators": [
     {
       "id": "uk-gdp",
@@ -309,12 +309,12 @@
       "category": "employment",
       "unit": "%",
       "context": "The labour-market reading is a rolling three-month estimate, so it should not be treated as a single-month rate. Overlapping windows smooth short-term changes.",
-      "value": 4.6,
-      "previousValue": 4.7,
-      "change": -0.1,
-      "direction": "down",
+      "value": 4.7,
+      "previousValue": 4.6,
+      "change": 0.1,
+      "direction": "up",
       "isPositiveGood": false,
-      "period": "2026 JUL-SEP (3-month average)",
+      "period": "2026 AUG-OCT (3-month average)",
       "timeSeries": [
         {
           "date": "2022-10",
@@ -503,9 +503,13 @@
         {
           "date": "2026-08",
           "value": 4.6
+        },
+        {
+          "date": "2026-09",
+          "value": 4.7
         }
       ],
-      "description": "ILO unemployment rate, age 16+, seasonally adjusted, rolling three-month average. The API dates observations by the middle month of each window. Source: Office for National Statistics. Reviewed 2026-12-07.",
+      "description": "ILO unemployment rate, age 16+, seasonally adjusted, rolling three-month average. The API dates observations by the middle month of each window. Source: Office for National Statistics. Released and reviewed 2026-12-15.",
       "sourceUrl": "https://www.ons.gov.uk/employmentandlabourmarket/peoplenotinwork/unemployment/timeseries/mgsx/lms",
       "apiUrl": "https://www.ons.gov.uk/employmentandlabourmarket/peoplenotinwork/unemployment/timeseries/mgsx/lms/data",
       "observationLabels": {
@@ -555,8 +559,16 @@
         "2026-05": "2026 APR-JUN (3-month average)",
         "2026-06": "2026 MAY-JUL (3-month average)",
         "2026-07": "2026 JUN-AUG (3-month average)",
-        "2026-08": "2026 JUL-SEP (3-month average)"
-      }
+        "2026-08": "2026 JUL-SEP (3-month average)",
+        "2026-09": "2026 AUG-OCT (3-month average)"
+      },
+      "reviewedAt": "2026-12-15",
+      "sourceReferences": [
+        {
+          "label": "Office for National Statistics December labour market release",
+          "url": "https://www.ons.gov.uk/releases/uklabourmarketdecember2026"
+        }
+      ]
     },
     {
       "id": "de-gdp",
@@ -2484,13 +2496,13 @@
       "name": "South Korea Unemployment rate",
       "category": "employment",
       "unit": "%",
-      "context": "The harmonised unemployment rate measures the share of the labour force aged 15 and over who are unemployed. The latest reading comes directly from the OECD release.",
-      "value": 2.5,
-      "previousValue": 2.6,
-      "change": -0.1,
-      "direction": "down",
+      "context": "The seasonally adjusted unemployment rate measures the share of the labour force aged 15 and over who are unemployed. Korea’s national release supplies the latest reading.",
+      "value": 2.6,
+      "previousValue": 2.5,
+      "change": 0.1,
+      "direction": "up",
       "isPositiveGood": false,
-      "period": "Oct 2026",
+      "period": "Nov 2026",
       "timeSeries": [
         {
           "date": "2022-10",
@@ -2687,13 +2699,21 @@
         {
           "date": "2026-10",
           "value": 2.5
+        },
+        {
+          "date": "2026-11",
+          "value": 2.6
         }
       ],
-      "description": "Unemployment rate for ages 15 and over, seasonally adjusted. FRED supplies the OECD Infra-Annual Labour Statistics history through September 2026. The OECD published the October reading on December 10. Reviewed 2026-12-14.",
-      "sourceUrl": "https://www.oecd.org/content/dam/oecd/en/data/insights/statistical-releases/2026/12/unemployment-rates-oecd-12-2026.pdf#page=4",
+      "description": "Seasonally adjusted unemployment rate for ages 15 and over. The OECD supplies the history through October 2026. Korea’s Ministry of Data and Statistics published the November reading on December 16 local time. Reviewed December 15 in Vancouver.",
+      "sourceUrl": "https://m.korea.kr/briefing/pressReleaseView.do?newsId=156793939&pWise=mSub&pWiseSub=C5",
       "apiUrl": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=LRHUTTTTKRM156S&cosd=2022-10-01&coed=2026-12-07",
-      "reviewedAt": "2026-12-14",
+      "reviewedAt": "2026-12-15",
       "sourceReferences": [
+        {
+          "label": "OECD unemployment release for October 2026",
+          "url": "https://www.oecd.org/content/dam/oecd/en/data/insights/statistical-releases/2026/12/unemployment-rates-oecd-12-2026.pdf#page=4"
+        },
         {
           "label": "OECD unemployment history through September 2026 via FRED",
           "url": "https://fred.stlouisfed.org/series/LRHUTTTTKRM156S"
