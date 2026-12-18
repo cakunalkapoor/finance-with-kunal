@@ -297,7 +297,7 @@ export default function AIPage() {
           <SciFiCard>
             <CardHeader
               title="How to read this page"
-              subtitle={`Research reviewed ${AI_DATA_ASOF} · stock quotes refresh weekly`}
+              subtitle={`Research reviewed ${AI_DATA_ASOF} · stock quotes checked daily`}
             />
             <div
               className="space-y-3 px-4 pb-4 text-[12px] leading-6"
@@ -321,8 +321,8 @@ export default function AIPage() {
               </p>
               <p>
                 The {AI_STOCKS.length} listings in the stack table and the
-                basket chart use Yahoo Finance observations on the site&rsquo;s weekly cadence.
-                The AI comparison converts each daily close to USD before computing returns;
+                basket chart use completed trading sessions from Yahoo Finance.
+                The AI comparison converts each daily close to USD before computing returns.
                 Markets retains each instrument&rsquo;s quoted currency. Different date windows,
                 currency bases and equal-weighting can therefore produce different comparisons.
               </p>

@@ -16,9 +16,10 @@ The December 10 and 11 reviews added four daily assessments from [CountryEconomy
 | December 14, 2026 | $76.71 | CountryEconomy and OilMonster |
 | December 15, 2026 | $75.90 | CountryEconomy and OilMonster |
 | December 16, 2026 | $76.30 | CountryEconomy and OilMonster |
+| December 17, 2026 | $80.05 | CountryEconomy and OilMonster |
 
 CountryEconomy matches the owner-supplied export on December 2 ($87.20), December 3 ($85.79) and December 4 ($82.94). OilMonster also matches December 3 and 4 in its public table. Both public tables show $84.13 on December 1. The archive retains the $84.15 observation from the owner-supplied OPEC export pending direct verification from OPEC.
 
-The December 17 review found a revised December 10 value of $81.00 in CountryEconomy and $81.15 in OilMonster. The saved December 10 assessment remains $81.15 pending the official OPEC assessment. The December 15 and 16 prices agree in both public tables.
+The December 17 review found a revised December 10 value of $81.00 in CountryEconomy and $81.15 in OilMonster. The saved December 10 assessment remains $81.15 pending the official OPEC assessment. The December 18 review confirmed the discrepancy and found matching December 15–17 prices in both public tables.
 
 Run `npm run fetch:opec` to refresh from the [official OPEC feed](https://www.opec.org/opec-basket-price.html), or use `npm run fetch:opec -- --file /path/to/export.xml` to import a full XML archive. For a partial extract, validate the observations and reconcile overlapping dates with the saved daily history before passing the merged archive to the importer.

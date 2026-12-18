@@ -3,6 +3,49 @@
 Deep reference for data sources and component internals. The quick overview is in
 [`../CLAUDE.md`](../CLAUDE.md) — read this file only when touching data or a specific component.
 
+## Refresh schedule
+
+Check Markets and Vantage AI daily after the close. Check shared tickers, the
+Market Brief, related labels and chart commentary with each change. Saturday
+is the full weekly review of the site, including Economy releases, sources,
+headlines and a newly written week in review. Sunday covers missed work and
+new releases. Keep each release date and weekly coverage period distinct.
+Historical articles retain their original dates.
+
+## December 18, 2026 closing snapshot
+
+The [US market close](https://apnews.com/article/d4b680a5fa081093dd08a4b022ae55ac)
+and the full set of 13 equity benchmarks, 16 ETFs, six FX series and 28 Vantage
+AI stocks cover December 18. Seven delayed Asian index rows use exchange-dated
+closing quotes. The heatmap retains 1,610 of 1,611 rolling one-week returns.
+All 50 Nifty returns use NSE closing prices from [December 11](https://archives.nseindia.com/content/cm/BhavCopy_NSE_CM_0_0_0_20261211_F_0000.csv.zip)
+and [December 18](https://archives.nseindia.com/content/cm/BhavCopy_NSE_CM_0_0_0_20261218_F_0000.csv.zip).
+Crypto retains the last complete UTC day, December 17. The weekly commentary
+and five homepage headlines cover the week ended December 18.
+
+[Brent](https://apnews.com/article/a75a8821396d828af35003cb0aafb3b7) settled at
+$90.02 and [WTI](https://stockmarketwatch.com/live/stock-market-today) at $81.25.
+[January soybeans](https://mnbl.websol.barchart.com/?module=futureDetail&override=&popup=1&region=US&symbol=ZSF27)
+settled at 1,271.25 cents per bushel. February gold, March silver, copper and
+aluminum, and January natural gas use exchange-dated last trades from Yahoo
+Finance, subject to reconciliation when final settlements are available.
+Iron ore retains its December 17 price of $89.62. The [OPEC basket](opec-basket.md)
+rose to $80.05 on December 17.
+
+Twelve 10-year yields are dated December 18. Japan retains the December 17
+Ministry of Finance observation. Investing.com revised the December 11 and 17
+China and Korea comparisons. The [US Treasury curve](https://home.treasury.gov/resource-center/data-chart-center/interest-rates/pages/xml?data=daily_treasury_yield_curve&field_tdr_date_value_month=202612)
+is 4.98% for 10 years and 5.37% for 30 years. Canada’s paired curve ends
+December 16. The [New York Fed](https://markets.newyorkfed.org/api/rates/unsecured/effr/last/5.json)
+reported 4.14% for December 17.
+
+[Canadian retail sales](https://www150.statcan.gc.ca/n1/daily-quotidien/261218/dq261218a-eng.htm)
+fell 1.0% in October from September. Nominal annual growth was 6.1% after a
+revised 7.2%. [Malaysia’s November CPI](https://www.dosm.gov.my/portal-main/release-content/consumer-price-index-nov2026)
+rose 1.9% year over year. Vantage AI adds the [reported Physical Intelligence
+financing](https://news.crunchbase.com/venture/biggest-funding-rounds-databricks-ramp-physical-intelligence/)
+of $1.5 billion at a $20.6 billion valuation.
+
 ## December 17, 2026 closing snapshot
 
 All 13 equity indices and sovereign yields, 16 ETFs, nine commodity futures, six
@@ -819,7 +862,7 @@ the wrong company on those tiles.
 - The Last column includes a shared `RangeBar`: high, low and a marker for the current quote. ETFs, government yields, commodities, currencies and crypto use the same component.
 - Yahoo ranges use daily closing observations over **52 calendar weeks**, including weekends for crypto. `market_ranges.py` requires near-full-year daily coverage; a short listing or sparse monthly history produces an unavailable range. These ranges do not change with the chart horizon.
 - `bond-ranges52w.json` records separately reviewed, published 52-week benchmark yield ranges from Investing.com, including intraday observations. Each bond links to its range source and discloses its date in the tooltip. Yield ranges are percentages, not bond-price ranges. The current yield retains its own source/date. The patcher withholds a range if it ends before the current quote, is more than seven days ahead of that quote, or does not contain the current yield. Review this file during each weekly refresh.
-- OPEC now has 990 daily basket-price assessments from the site owner's supplied `BasketList` export, December 21, 2022–October 22, 2026. Its 52-week range uses 258 daily observations: low $58.39, high $146.05; latest $115.09. Daily, weekly, calendar-month and YTD returns use dated daily anchors. Markets charts use the full daily history; the Economy chart retains month-end snapshots derived from it. Source provenance and the last supplied date are disclosed. The original official endpoint remained unavailable, so this import does not claim a fresh official fetch.
+- The OPEC chart uses daily observations for market returns and ranges and the latest assessment of each month for Economy. See [basket provenance](opec-basket.md) for dates, supplements and discrepancies.
 - Import an updated export with `REFRESH_AS_OF=YYYY-MM-DD npm run fetch:opec -- --file /path/to/export.xml`. Both `BasketList` XML and the legacy numeric `Date.UTC` format are parsed without executing feed content. Invalid, conflicting, short or older history fails before replacing the saved data. Daily observations are retained for future ranges and period calculations.
 - `node src/lib/patch-site-data.mjs --ranges-only` patches only range fields and provenance from the provider cache, preserving the published weekly prices, returns, histories, commentary and snapshot date. A normal patch also carries the range fields forward.
 - Chart toggle in the header switches all sparklines simultaneously across the site-wide ladder (1W / 3M / YTD / 2Y / 3Y); sparkline color follows the trend of the *visible* window. 1W reads the six-point `daily` series rather than the weekly sparkline — see the ladder notes in CLAUDE.md

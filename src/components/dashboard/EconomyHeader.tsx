@@ -1,8 +1,8 @@
-import { LAST_UPDATED_LABEL } from "@/lib/briefing";
+import { COMMENTARY_REVIEWED_AT } from "@/lib/commentary";
 import { FONT_MONO } from "@/lib/utils";
 import { ECONOMY_COVERAGE, type EconomyScope } from "@/lib/economy-view";
 
-export default function EconomyHeader({ scope, eyebrow, title, description, onScopeChange, updatedLabel = LAST_UPDATED_LABEL }: {
+export default function EconomyHeader({ scope, eyebrow, title, description, onScopeChange, updatedLabel = `Economy reviewed: ${COMMENTARY_REVIEWED_AT}` }: {
   scope: EconomyScope; eyebrow: string; title: string; description: string;
   onScopeChange?: (scope: EconomyScope) => void;
   updatedLabel?: string;

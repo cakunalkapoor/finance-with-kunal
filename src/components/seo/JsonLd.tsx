@@ -50,7 +50,7 @@ export function SiteJsonLd() {
             alternateName: SITE_TAGLINE,
             url: `${SITE_URL}/`,
             description:
-              "Weekly global markets dashboard, economic indicators, and finance commentary by Kunal Kapoor.",
+              "Daily markets and Vantage AI updates, economic indicators and weekly commentary by Kunal Kapoor.",
             inLanguage: "en",
             author: { "@id": personId },
             publisher: { "@id": personId },

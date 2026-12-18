@@ -90,7 +90,7 @@ export default function HomePage() {
             <Radar className="absolute -right-8 -top-8 h-40 w-40 opacity-10 transition-transform duration-[1200ms] ease-out group-hover:rotate-45 sm:h-56 sm:w-56" style={{ color: "var(--color-space-void)" }} />
             <div className="relative max-w-3xl">
               <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-[0.16em]" style={{ color: "var(--color-space-void)", fontFamily: FONT_MONO }}>
-                <Clock3 size={14} /> Updated weekly
+                <Clock3 size={14} /> Daily market updates · Weekly commentary
               </div>
               <h2 className="mt-4 text-3xl font-semibold sm:text-5xl" style={{ color: "var(--color-space-void)", letterSpacing: "-0.05em" }}>
                 Less noise. Better questions.

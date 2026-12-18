@@ -77,7 +77,7 @@ export default function MarketHeatmap() {
       <div className="market-panel-head">
         <div>
           <h2>Sector heatmaps</h2>
-          <p>{active.description}{active.quoteAsOf && ` · Yahoo Finance weekly returns through ${marketDate(active.quoteAsOf)}`}</p>
+          <p>{active.description}{active.quoteAsOf && ` · Rolling one-week returns through ${marketDate(active.quoteAsOf)}`}</p>
         </div>
         <div className="market-heatmap-actions">
           <label className="market-select">

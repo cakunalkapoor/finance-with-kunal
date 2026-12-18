@@ -1,5 +1,5 @@
 {
-  "reviewedAt": "2026-12-08",
+  "reviewedAt": "2026-12-18",
   "indicators": [
     {
       "id": "my-gdp",
@@ -112,11 +112,11 @@
       "category": "inflation",
       "unit": "% YoY",
       "value": 1.9,
-      "previousValue": 1.8,
-      "change": 0.1,
-      "direction": "up",
+      "previousValue": 1.9,
+      "change": 0.0,
+      "direction": "neutral",
       "isPositiveGood": false,
-      "period": "Oct 2026",
+      "period": "Nov 2026",
       "timeSeries": [
         {
           "date": "2022-10",
@@ -313,12 +313,16 @@
         {
           "date": "2026-10",
           "value": 1.9
+        },
+        {
+          "date": "2026-11",
+          "value": 1.9
         }
       ],
-      "context": "This annual inflation rate compares consumer prices with the same month a year earlier. A lower rate means prices are rising more slowly; it does not necessarily mean prices fell.",
+      "context": "Annual inflation held at 1.9% in November. Consumer prices fell 0.1% from October after rising 0.1% the previous month.",
       "sourceUrl": "https://open.dosm.gov.my/data-catalogue/cpi_headline_inflation",
-      "reviewedAt": "2026-12-08",
-      "description": "National all-items CPI, percentage change from the same month a year earlier. Source: Department of Statistics Malaysia; CC BY 4.0. Reviewed 2026-12-08.",
+      "reviewedAt": "2026-12-18",
+      "description": "National all-items CPI, percentage change from the same month a year earlier. Source: Department of Statistics Malaysia; CC BY 4.0. Reviewed 2026-12-18.",
       "apiUrl": "https://storage.dosm.gov.my/cpi/cpi_2d_inflation.csv"
     },
     {

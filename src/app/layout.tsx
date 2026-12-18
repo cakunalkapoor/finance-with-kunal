@@ -32,7 +32,7 @@ const spaceMono = localFont({
 });
 
 const HOME_DESCRIPTION =
-  "Curated weekly global markets dashboard, economic indicators, and finance commentary by Kunal Kapoor. Equities, bond yields, commodities, GDP, inflation and central bank policy in one place.";
+  "Daily global markets and Vantage AI updates, economic indicators and weekly commentary by Kunal Kapoor. Track equities, yields, commodities, inflation and central bank policy.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),

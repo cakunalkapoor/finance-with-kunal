@@ -13,10 +13,10 @@ function lastModified(): Date {
 }
 
 /* Legacy country and blog routes are noindex forwarding stubs. */
-const ROUTES: { path: string; priority: number; changeFrequency: "weekly" | "monthly" }[] = [
-  { path: "/", priority: 1, changeFrequency: "weekly" },
-  { path: "/markets", priority: 0.9, changeFrequency: "weekly" },
-  { path: "/ai", priority: 0.9, changeFrequency: "weekly" },
+const ROUTES: { path: string; priority: number; changeFrequency: "daily" | "weekly" | "monthly" }[] = [
+  { path: "/", priority: 1, changeFrequency: "daily" },
+  { path: "/markets", priority: 0.9, changeFrequency: "daily" },
+  { path: "/ai", priority: 0.9, changeFrequency: "daily" },
   { path: "/dashboard", priority: 0.9, changeFrequency: "weekly" },
   { path: "/decisions", priority: 0.8, changeFrequency: "monthly" },
   { path: "/decisions/buy-vs-rent", priority: 0.8, changeFrequency: "monthly" },
