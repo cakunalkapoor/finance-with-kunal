@@ -1,7 +1,7 @@
 import type { EconomicIndicator } from "@/types";
 
 /** Editorial review date; market observations keep DATA_UPDATED_AT and their own dates. */
-export const COMMENTARY_REVIEWED_AT = "Dec 10, 2026";
+export const COMMENTARY_REVIEWED_AT = "Dec 17, 2026";
 
 /** Interpretation of the sourced observations shown beside each economic chart. */
 export const ECONOMIC_CONTEXT: Record<string, string> = {
@@ -10,15 +10,15 @@ export const ECONOMIC_CONTEXT: Record<string, string> = {
   "ea-gdp": "Eurostat’s December 7 estimate put Q3 growth at 0.4% quarter over quarter and revised Q2 growth to 0.7%.",
   "china-gdp": "Q3 annual growth strengthened modestly. The November manufacturing survey stayed below 50 and covers a more recent period than the GDP report.",
   "india-gdp": "The November release attributed much of July–September growth to the secondary and services sectors. The 7.9% headline compares output with the same quarter a year earlier.",
-  "us-jobless-claims": "Seasonally adjusted initial claims rose by 12,000 to 193,000 in the week ending December 5. The prior week’s 181,000 was unrevised, and the four-week average fell from 194,000 to 191,750.",
+  "us-jobless-claims": "Seasonally adjusted initial claims fell by 14,000 to 181,000 in the week ending December 12. The previous week was revised to 195,000 and the four-week average was 187,000.",
   "us-unemployment": "The household survey put labour-force participation at 61.8% in November and the employment-to-population ratio at 59.3%.",
   "china-mfg-pmi": "The production index improved to 50.5 in November, while new orders stayed below 50 at 49.4.",
-  "india-mfg-pmi": "New orders grew at their fastest pace since February. The final reading came in below the 56.0 flash estimate.",
+  "india-mfg-pmi": "The December flash survey reported faster factory output growth and stronger domestic new orders.",
   "taiwan-mfg-pmi": "Firms reported stronger domestic and export orders in November. This reading comes from the S&P Global survey. Taiwan’s CIER publishes a separate PMI.",
   "south-korea-mfg-pmi": "Manufacturers reported faster production growth, supported by orders for semiconductors, related electronics and automobiles.",
-  "india-services-pmi": "Activity and new business expanded faster in November. The final reading was revised up from a flash estimate of 55.3.",
+  "india-services-pmi": "The December flash survey indicated faster expansion in services activity.",
   "us-cpi": "BLS reported 3.7% annual inflation before seasonal adjustment and a 0.1% seasonally adjusted monthly decline in November, led by lower gasoline prices. The chart calculates annual inflation from the seasonally adjusted index. October’s annual comparison is missing because BLS could not collect October 2025 prices during the shutdown.",
-  "ea-hicp": "Eurostat’s November flash estimate eased to 3.7% year over year from 4.0% in October. November’s full HICP release is due December 17.",
+  "ea-hicp": "Eurostat’s final November release confirmed 3.7% annual harmonised inflation, down from 4.0% in October.",
   "us-ppi": "Producer prices fell 0.1% from October on a seasonally adjusted basis as energy prices fell 6.8%. The BLS reported a 5.7% unadjusted annual increase. The chart calculates 5.74% annual growth from the seasonally adjusted index.",
   "brent-oil": "Brent futures fell 3.99% over the week ended December 4 to $91.63 per barrel. WTI rose 0.08% to $83.15.",
   "natural-gas": "Henry Hub futures rose 2.66% over the week ended December 4 to $3.584 per MMBtu.",
@@ -34,10 +34,10 @@ export const ECONOMIC_CONTEXT: Record<string, string> = {
   "ca-gdp": "Statistics Canada reported 0.5% real growth in Q3, rounded from 0.54% in the source series. Domestic demand supported the expansion. This is ordinary quarter-over-quarter growth.",
   "ca-gdp-monthly": "Statistics Canada reported a 0.3% decline in real GDP by industry in September, rounded from 0.28% in the source series. Oil and gas extraction contributed to the decline.",
   "ca-cpi": "Headline inflation eased in November. Gasoline prices rose 11.1% from a year earlier, after increasing 30.9% in October. Inflation excluding gasoline slowed to 2.0% from 2.2%.",
-  "us-retail-sales": "Faster nominal sales growth supports the spending picture. Because these figures include price changes, the increase cannot be read as the same-sized gain in the volume of goods and services purchased.",
+  "us-retail-sales": "The December 16 advance release showed sales flat month over month and 6.2% higher year over year in nominal terms. The chart uses the calculated annual rate from the seasonally adjusted series.",
   "ca-retail-sales": "Gasoline stations and fuel vendors led September’s nominal increase. Statistics Canada’s separate October advance estimate points to a 1.5% monthly decline and is subject to revision.",
-  "us-mfg-pmi": "Output and new orders expanded more slowly in November. The final index was below the 54.5 flash estimate.",
-  "us-services-pmi": "The index stayed above 50, with the weakest pace of services expansion since June. New business growth also slowed.",
+  "us-mfg-pmi": "The December flash survey reported the first decline in factory output since May 2025. The preliminary headline index stayed above 50.",
+  "us-services-pmi": "The December flash services index indicated the slowest expansion since June. The December reading is preliminary.",
   "ca-mfg-pmi": "The headline moved just above 50 in November, while respondents reported a second consecutive monthly drop in output.",
   "ca-services-pmi": "The November survey marked a sixth consecutive monthly decline in services activity. New business also contracted.",
 };

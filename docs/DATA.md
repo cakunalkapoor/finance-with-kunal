@@ -3,6 +3,63 @@
 Deep reference for data sources and component internals. The quick overview is in
 [`../CLAUDE.md`](../CLAUDE.md) — read this file only when touching data or a specific component.
 
+## December 17, 2026 closing snapshot
+
+All 13 equity indices and sovereign yields, 16 ETFs, nine commodity futures, six
+currency series and 28 AI stocks have December 17 observations. Eleven delayed
+AI stock daily rows use exchange-dated regular-session prices. The four crypto
+daily rows use completed December 17 UTC closes, with the two preceding
+CoinMarketCap observations matching the Yahoo history. The heatmaps carry
+1,610 of 1,611 rolling one-week returns. All 50 Nifty constituents reconcile to
+official NSE December 10 and 17 closing prices.
+[CoinMarketCap](https://coinmarketcap.com/historical/20261217/)
+· [NSE December 17 bhavcopy](https://archives.nseindia.com/content/cm/BhavCopy_NSE_CM_0_0_0_20261217_F_0000.csv.zip)
+
+December 17 settlements include Brent at $89.66, WTI at $81.51, iron ore at
+$89.62 and January soybeans at 1,259.50 cents per bushel. The generic aluminum
+futures series rolls from February to March between December 15 and 16. Its
+March daily comparison uses $2,719.50 and $2,778.00 per tonne. Longer returns
+on the continuous series can include the effect of rolling contracts.
+[Oil settlements](https://pflpetroleum.com/reports/petroleum-daily-report-12-17-2026/)
+· [CME aluminum settlements](https://www.cmegroup.com/markets/metals/base/aluminum/settlements)
+· [CME soybean settlements](https://www.cmegroup.com/markets/agriculture/oilseeds/soybean/settlements)
+
+The U.S. Treasury's December 17 official curve uses 4.99% for 10 years and
+5.38% for 30 years. Canada's official curve ends December 16 at 3.58% and
+4.02%. All 13 benchmark yield ranges have December 17 observations. The
+New York Fed's latest effective federal funds rate is 4.14% on December 16.
+The Bank of England held 4.00% on December 17. Bank Indonesia raised its
+BI-Rate to 6.25% on December 16. Taiwan's discount rate of 2.125% took effect
+December 18 local time, before this refresh cutoff. The ECB announced a 2.75%
+deposit rate effective December 23. The Bank of Japan announced a 1.50% target
+effective December 21, following its December 18 local decision.
+[U.S. Treasury](https://home.treasury.gov/resource-center/data-chart-center/interest-rates/pages/xml?data=daily_treasury_yield_curve&field_tdr_date_value_month=202612)
+· [Bank Indonesia](https://www.bi.go.id/en/publikasi/ruang-media/news-release/Pages/sp_2827126.aspx)
+· [Taiwan CBC](https://www.cbc.gov.tw/en/cp-448-197377-c4caa-2.html)
+
+The OPEC basket assessment was $75.90 on December 15 and $76.30 per barrel on
+December 16. U.S. jobless claims fell to 181,000 for the week ending December
+12, and the preceding week was revised to 195,000. November U.S. retail sales
+grew 6.25% year over year on the adjusted nominal series, after a revised 6.89%.
+Eurostat confirmed November euro area HICP at 3.7%. November CPI was 3.6% in
+the UK and 2.5% in Japan. Australia's unemployment rate fell to 4.8%.
+[US Department of Labor](https://www.dol.gov/ui/data.pdf)
+· [Eurostat](https://ec.europa.eu/eurostat/web/products-euro-indicators/w/2-17122026-ap)
+· [OPEC basket provenance](opec-basket.md)
+
+The December 16 flash PMIs were 52.2 for U.S. manufacturing, 51.7 for U.S.
+services, 56.5 for India manufacturing and 57.6 for India services. Each
+December point is labelled flash and preliminary. November final observations
+remain in the history.
+[S&P Global U.S. commentary](https://www.spglobal.com/market-intelligence/en/news-insights/research/2026/12/us-flash-pmi-signals-abrupt-economic-slowdown-as-manufacturing-output-contracts)
+· [India flash PMI report](https://www.business-standard.com/amp/economy/news/india-s-flash-composite-pmi-rises-to-58-2-in-december-as-orders-pick-up-126121600274_1.html?isa=yes)
+
+Vantage AI includes the December 17 Census BTOS release, with current AI use
+at 24.7% and expected use at 29.0%. Micron's Q1 FY27 results, Jabil's FY27
+guidance and Databricks revenue disclosure update the research indicators.
+The Databricks, Ramp, Cyera and Terray rounds enter the funding table. The
+weekly commentary covers the week ended December 4.
+
 ## December 15, 2026 closing snapshot
 
 All 13 equity indices and sovereign yields, 16 ETFs, six currency series and 28

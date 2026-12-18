@@ -1,5 +1,5 @@
 {
-  "reviewedAt": "2026-12-15",
+  "reviewedAt": "2026-12-17",
   "indicators": [
     {
       "id": "uk-gdp",
@@ -94,11 +94,11 @@
       "unit": "% YoY",
       "context": "This is annual consumer-price inflation, not the monthly price change. A lower rate means slower price increases, not necessarily falling prices.",
       "value": 3.6,
-      "previousValue": 3.5,
-      "change": 0.1,
-      "direction": "up",
+      "previousValue": 3.6,
+      "change": 0.0,
+      "direction": "neutral",
       "isPositiveGood": false,
-      "period": "Oct 2026",
+      "period": "Nov 2026",
       "timeSeries": [
         {
           "date": "2022-10",
@@ -295,11 +295,22 @@
         {
           "date": "2026-10",
           "value": 3.6
+        },
+        {
+          "date": "2026-11",
+          "value": 3.6
         }
       ],
-      "description": "All-items CPI, percentage change over 12 months; not seasonally adjusted. Source: Office for National Statistics. Reviewed 2026-12-07.",
+      "description": "All-items CPI, percentage change over 12 months; not seasonally adjusted. Source: Office for National Statistics. Reviewed 2026-12-17.",
       "sourceUrl": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/d7g7/mm23",
-      "apiUrl": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/d7g7/mm23/data"
+      "apiUrl": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/d7g7/mm23/data",
+      "reviewedAt": "2026-12-17",
+      "sourceReferences": [
+        {
+          "label": "ONS November CPI release, 16 December 2026",
+          "url": "https://www.ons.gov.uk/economy/inflationandpriceindices/bulletins/consumerpriceinflation/november2026"
+        }
+      ]
     },
     {
       "id": "uk-unemployment",
@@ -1621,12 +1632,12 @@
       "category": "inflation",
       "unit": "% YoY",
       "context": "All-items inflation includes fresh food and energy. It should not be confused with Japan’s commonly quoted CPI excluding fresh food.",
-      "value": 2.3,
-      "previousValue": 2.1,
+      "value": 2.5,
+      "previousValue": 2.3,
       "change": 0.2,
       "direction": "up",
       "isPositiveGood": false,
-      "period": "Oct 2026",
+      "period": "Nov 2026",
       "timeSeries": [
         {
           "date": "2023-01",
@@ -1811,11 +1822,22 @@
         {
           "date": "2026-10",
           "value": 2.3
+        },
+        {
+          "date": "2026-11",
+          "value": 2.5
         }
       ],
-      "description": "All-items consumer price inflation, 2025 base, change from the same month a year earlier; original series. This service uses the API feature of Statistics Dashboard, but the contents of this service are not guaranteed by the Statistics Bureau of Japan. Source: Statistics Bureau / Cabinet Office of Japan. Reviewed 2026-12-07.",
+      "description": "All-items consumer price inflation, 2025 base, change from the same month a year earlier; original series. This service uses the API feature of Statistics Dashboard, but the contents of this service are not guaranteed by the Statistics Bureau of Japan. Source: Statistics Bureau / Cabinet Office of Japan. Reviewed 2026-12-17.",
       "sourceUrl": "https://dashboard.e-stat.go.jp/en/",
-      "apiUrl": "https://dashboard.e-stat.go.jp/api/1.0/Json/getData?Lang=EN&RegionalRank=2&RegionCode=00000&MetaGetFlg=Y&SectionHeaderFlg=1&IndicatorCode=0703010601010030000&Cycle=1&IsSeasonalAdjustment=1&TimeFrom=20230100"
+      "apiUrl": "https://dashboard.e-stat.go.jp/api/1.0/Json/getData?Lang=EN&RegionalRank=2&RegionCode=00000&MetaGetFlg=Y&SectionHeaderFlg=1&IndicatorCode=0703010601010030000&Cycle=1&IsSeasonalAdjustment=1&TimeFrom=20230100",
+      "reviewedAt": "2026-12-17",
+      "sourceReferences": [
+        {
+          "label": "Statistics Bureau November national CPI report, 18 December 2026 JST",
+          "url": "https://www.stat.go.jp/data/cpi/sokuhou/tsuki/pdf/zenkoku.pdf?period=2026-11"
+        }
+      ]
     },
     {
       "id": "jp-unemployment",
@@ -2209,12 +2231,12 @@
       "category": "employment",
       "unit": "%",
       "context": "Use the seasonally adjusted reading to assess labour-market direction. Small monthly changes can reflect sampling variability as well as changes in employment conditions.",
-      "value": 4.9,
-      "previousValue": 4.7,
-      "change": 0.2,
-      "direction": "up",
+      "value": 4.8,
+      "previousValue": 4.9,
+      "change": -0.1,
+      "direction": "down",
       "isPositiveGood": false,
-      "period": "Oct 2026",
+      "period": "Nov 2026",
       "timeSeries": [
         {
           "date": "2023-01",
@@ -2399,11 +2421,22 @@
         {
           "date": "2026-10",
           "value": 4.9
+        },
+        {
+          "date": "2026-11",
+          "value": 4.8
         }
       ],
-      "description": "Unemployment rate, persons age 15+, Australia, seasonally adjusted monthly Labour Force Survey; rounded to the published one decimal place. Source: Australian Bureau of Statistics. Reviewed 2026-12-07.",
+      "description": "Unemployment rate, persons age 15+, Australia, seasonally adjusted monthly Labour Force Survey; rounded to the published one decimal place. Source: Australian Bureau of Statistics. Reviewed 2026-12-17.",
       "sourceUrl": "https://www.abs.gov.au/statistics/labour/employment-and-unemployment/labour-force-australia/latest-release",
-      "apiUrl": "https://data.api.abs.gov.au/rest/data/LF/M13.3.1599.20.AUS.M?startPeriod=2023-01&format=csv"
+      "apiUrl": "https://data.api.abs.gov.au/rest/data/LF/M13.3.1599.20.AUS.M?startPeriod=2023-01&format=csv",
+      "reviewedAt": "2026-12-17",
+      "sourceReferences": [
+        {
+          "label": "ABS November Labour Force release, 17 December 2026",
+          "url": "https://www.abs.gov.au/statistics/labour/employment-and-unemployment/labour-force-australia/nov-2026"
+        }
+      ]
     },
     {
       "id": "kr-gdp",
