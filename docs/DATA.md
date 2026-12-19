@@ -20,8 +20,15 @@ AI stocks cover December 18. Seven delayed Asian index rows use exchange-dated
 closing quotes. The heatmap retains 1,610 of 1,611 rolling one-week returns.
 All 50 Nifty returns use NSE closing prices from [December 11](https://archives.nseindia.com/content/cm/BhavCopy_NSE_CM_0_0_0_20261211_F_0000.csv.zip)
 and [December 18](https://archives.nseindia.com/content/cm/BhavCopy_NSE_CM_0_0_0_20261218_F_0000.csv.zip).
-Crypto retains the last complete UTC day, December 17. The weekly commentary
-and five homepage headlines cover the week ended December 18.
+The weekly commentary and five homepage headlines cover the week ended December 18.
+
+The four crypto series now use the completed [December 18 UTC closes](https://coinmarketcap.com/historical/20261218/)
+from CoinMarketCap. Bitcoin closed at $45,702.83, Ethereum at $1,514.79,
+Solana at $57.6936 and BNB at $442.88. The December 11–17 observations
+reconcile with the published history within rounding. The evening Yahoo feed
+had delayed daily bars for several markets. The verified December 18 equity
+closes, currency conversions, AI quotes and rolling one-week heatmaps are
+unchanged.
 
 [Brent](https://apnews.com/article/a75a8821396d828af35003cb0aafb3b7) settled at
 $90.02 and [WTI](https://stockmarketwatch.com/live/stock-market-today) at $81.25.
