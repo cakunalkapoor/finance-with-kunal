@@ -5,12 +5,34 @@ Deep reference for data sources and component internals. The quick overview is i
 
 ## Refresh schedule
 
-Check Markets and Vantage AI daily after the close. Check shared tickers, the
-Market Brief, related labels and chart commentary with each change. Saturday
-is the full weekly review of the site, including Economy releases, sources,
-headlines and a newly written week in review. Sunday covers missed work and
-new releases. Keep each release date and weekly coverage period distinct.
-Historical articles retain their original dates.
+The scheduled refresh runs at noon in Vancouver, Monday through Saturday.
+Weekdays cover Markets, Vantage AI and the associated copy, ticker and Market
+Brief. Saturday adds all Economy releases, research, headlines, sources and
+the weekly commentary. Skip Sundays. Use the most recent completed session
+by the cutoff for each market and only completed UTC days for crypto. Keep
+each release date and weekly coverage period distinct. Historical articles
+retain their original dates.
+
+## December 19, 2026 weekend review
+
+Friday’s final futures data replace the preliminary metal quotes below.
+February gold closed at $3,677.90 per ounce, March silver at $43.139 per
+ounce, March copper at $5.45 per pound and March aluminum at $2,814 per
+tonne. The December 18 iron ore close was $89.51 per tonne. The continuous
+histories retain earlier contract rolls and the verified December 17 closes.
+[Gold](https://finance.yahoo.com/quote/GCG27.CMX/history/)
+· [Silver](https://finance.yahoo.com/quote/SIH27.CMX/history/)
+· [Copper](https://finance.yahoo.com/quote/HGH27.CMX/history/)
+· [Aluminum](https://finance.yahoo.com/quote/ALIH27.CMX/history/)
+· [Iron ore](https://trading-commodity.com/download/tio/)
+
+The [US Dollar Index](https://finance.yahoo.com/quote/DX-Y.NYB/history/)
+closed at 106.29. The final Friday euro and sterling quotes, stamped Saturday
+by the provider, flow through to Schneider Electric and the three affected
+benchmark comparisons in Vantage AI. For CAD and JPY the dated closing quotes
+remain in place. All 11 heatmaps agree with the December 18 archive. The weekly
+brief retains its Friday end date. The Canadian CPI and euro area GDP links
+now cover the figures shown.
 
 ## December 18, 2026 closing snapshot
 
