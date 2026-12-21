@@ -232,7 +232,7 @@ export default function AIStockTable() {
                         >
                           {stock.listingCurrency !== "USD" && (
                             <span
-                              title={`Trades in ${stock.listingCurrency}; converted to USD at the rate on each close`}
+                              title={`Trades in ${stock.listingCurrency}. Converted using the latest available closing exchange rate`}
                               style={{ color: "var(--color-text-muted)", fontSize: "9px" }}
                             >
                               ← {stock.listingCurrency}
@@ -293,10 +293,10 @@ export default function AIStockTable() {
         judgement call, not a definition — there is no official &ldquo;AI sector&rdquo;, and most of
         these companies earn plenty of revenue that has nothing to do with AI. Prices and returns
         are in <strong style={{ color: "var(--color-text-secondary)" }}>US dollars</strong>{" "}
-        for every row, including the Korean, Japanese, Taiwanese and European listings: each daily close is
-        converted at that day&rsquo;s rate before anything is derived from it, so a return here is
-        what a dollar investor actually earned, currency move included. An arrow marks the currency
-        a row trades in. The 52W bars show daily closing highs and lows over 52 calendar weeks,
+        for every listing. We convert each close using the latest completed exchange rate available
+        for that date. An arrow marks the trading currency. Returns in the table end on each
+        stock&rsquo;s quote date. The comparison charts carry the last close forward while a market
+        is still trading. The 52W bars show daily closing highs and lows over 52 calendar weeks,
         with the current price marked in the range. They use the same USD-converted daily
         prices, sourced from Yahoo Finance stock and FX history, and stay fixed when the chart
         window changes. Each bar&rsquo;s tooltip gives its observation date and source.

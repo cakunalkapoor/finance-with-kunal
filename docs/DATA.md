@@ -13,6 +13,34 @@ by the cutoff for each market and only completed UTC days for crypto. Keep
 each release date and weekly coverage period distinct. Historical articles
 retain their original dates.
 
+## December 21, 2026 noon refresh
+
+Ten Asian and European benchmarks, five Vantage AI listings and nine USD
+benchmark comparisons reflect Monday closes. The comparison charts carry
+forward the last completed close for markets still trading. FX conversions
+use Friday’s closing rates. US and Canadian equities, ETFs, futures and FX
+retain December 18 quotes. The Market Brief still covers the week ended
+December 18. The four crypto series include the completed
+[December 19](https://coinmarketcap.com/historical/20261219/) and
+[December 20](https://coinmarketcap.com/historical/20261220/) UTC sessions.
+
+Eight heatmaps compare December 21 with December 14. Exchange-stamped closing
+quotes replace incomplete hourly prices. The Nifty uses NSE archives for
+[December 14](https://archives.nseindia.com/content/cm/BhavCopy_NSE_CM_0_0_0_20261214_F_0000.csv.zip)
+and [December 21](https://archives.nseindia.com/content/cm/BhavCopy_NSE_CM_0_0_0_20261221_F_0000.csv.zip).
+Naver Finance shows unchanged prices and zero volume for
+[020560](https://m.stock.naver.com/api/stock/020560/price?pageSize=10&page=1)
+and [348950](https://m.stock.naver.com/api/stock/348950/price?pageSize=10&page=1).
+Across 11 indices, 1,609 of 1,611 tiles have returns. 417310.KS and 2867.TW
+lack verified Monday quotes and are excluded from sector returns.
+
+Ten sovereign yields reflect Monday closes. Japan’s Ministry of Finance
+published the December 18 yield. The [Bank of Japan](https://www.boj.or.jp/en/mopo/mpmdeci/mpr_2026/k261218a.pdf)
+overnight target rose to 1.50% effective December 21. The
+[New York Fed](https://markets.newyorkfed.org/api/rates/unsecured/effr/last/5.json)
+reported 4.14% for December 18. Both [OPEC basket tables](opec-basket.md)
+show $80.19 per barrel for December 18.
+
 ## December 19, 2026 weekend review
 
 Friday’s final futures data replace the preliminary metal quotes below.

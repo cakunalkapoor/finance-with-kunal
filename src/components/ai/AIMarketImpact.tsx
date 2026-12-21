@@ -539,8 +539,9 @@ export default function AIMarketImpact() {
         the basket answers how the typical AI name did rather than restating the index. Every line
         is in{" "}
         <strong style={{ color: "var(--color-text-secondary)" }}>US dollars</strong>{" "}
-        — each daily close converted at that day&rsquo;s rate before anything is derived — so returns for
-        non-US listings and indices include exchange-rate movements against the dollar. Price
+        using the latest completed exchange rate available for each date. When a market has yet
+        to close, the chart carries its last close forward. Returns for non-US listings and
+        indices include exchange-rate movements against the dollar. Price
         returns only, so dividends are excluded. Membership is a judgement call and the basket is
         not investable.
       </p>

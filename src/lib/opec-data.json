@@ -14,11 +14,12 @@
       "2026-12-14": ["CountryEconomy", "OilMonster"],
       "2026-12-15": ["CountryEconomy", "OilMonster"],
       "2026-12-16": ["CountryEconomy", "OilMonster"],
-      "2026-12-17": ["CountryEconomy", "OilMonster"]
+      "2026-12-17": ["CountryEconomy", "OilMonster"],
+      "2026-12-18": ["CountryEconomy", "OilMonster"]
     }
   },
-  "reviewedAt": "2026-12-18",
-  "refreshNote": "The public tables match the owner-supplied export wherever they overlap on December 2–4. The December 1 owner-export value of $84.15 was retained. Both public tables show $84.13 for that date. CountryEconomy’s December 18 table gives $81.00 for December 10, while OilMonster retains $81.15. The archive retains the previously corroborated $81.15 pending the official assessment.",
+  "reviewedAt": "2026-12-21",
+  "refreshNote": "The public tables match the owner-supplied export wherever they overlap on December 2–4. The December 1 owner-export value of $84.15 was retained. Both public tables show $84.13 for that date. CountryEconomy’s December 21 table gives $81.00 for December 10, while OilMonster retains $81.15. The archive retains the previously corroborated $81.15 pending the official assessment.",
   "frequency": "Last available published daily quote in each month; not monthly averages",
   "timeSeries": [
     {
@@ -214,11 +215,11 @@
       "value": 85.08
     },
     {
-      "date": "2026-12-17",
-      "value": 80.05
+      "date": "2026-12-18",
+      "value": 80.19
     }
   ],
-  "sourceLabel": "OPEC daily export through December 4, supplemented by public tables for available December 7–17 assessments",
+  "sourceLabel": "OPEC daily export through December 4, supplemented by public tables for available December 7–18 assessments",
   "sourceUrl": "https://www.opec.org/opec-basket-price.html",
   "dailyObservations": [
     {
@@ -4340,6 +4341,10 @@
     {
       "date": "2026-12-17",
       "value": 80.05
+    },
+    {
+      "date": "2026-12-18",
+      "value": 80.19
     }
   ]
 }

@@ -50,7 +50,7 @@ const groups = [
     rows: [["NVIDIA", "NVDA"], ["AMD", "AMD"], ["Microsoft", "MSFT"]].map(([label, symbol]) => {
       const quote = AI_STOCKS.find(stock => stock.symbol === symbol);
       const dateIndex = quote?.daily?.findLastIndex(value => value !== null) ?? -1;
-      return priceRow(label, quote, true, AI_DAILY_DATES[dateIndex]);
+      return priceRow(label, quote, true, quote?.asOf ?? AI_DAILY_DATES[dateIndex]);
     }),
   },
   {
