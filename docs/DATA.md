@@ -13,6 +13,31 @@ by the cutoff for each market and only completed UTC days for crypto. Keep
 each release date and weekly coverage period distinct. Historical articles
 retain their original dates.
 
+## December 22, 2026 noon refresh
+
+The noon Vancouver cutoff includes Tuesday closes for ten Asian and European
+indices and five AI listings. North American indices, 16 ETFs, US-listed AI
+stocks, nine futures, FX and the [four crypto series](https://coinmarketcap.com/historical/20261221/)
+end December 21. The [TSX close](https://www.investing.com/indices/s-p-tsx-composite-historical-data)
+was 34,956.56. Monday’s final FX quotes now apply to the Monday and Tuesday
+AI comparisons. The weekly commentary still covers the week ended December 18.
+[Yonhap](https://en.yna.co.kr/view/AEN20261222006000320?section=economy-finance%2Feconomy)
+reports Tuesday’s KOSPI close.
+
+The three North American heatmaps compare December 14 and 21. The other
+eight compare December 15 and 22. The [NSE](https://archives.nseindia.com/content/cm/BhavCopy_NSE_CM_0_0_0_20261222_F_0000.csv.zip)
+and [TWSE](https://www.twse.com.tw/rwd/en/afterTrading/MI_INDEX?date=20261222&type=ALLBUT0999&response=json)
+archives provide daily closes for both dates. The heatmaps retain 1,609 of
+1,611 returns. No December 22 close was verified for 417310.KS or 2867.TW.
+
+The US, Canadian and Japanese ten-year yields cover December 21. The other
+ten cover December 22. The [New York Fed](https://markets.newyorkfed.org/api/rates/unsecured/effr/last/5.json)
+reported a 4.14% effective rate for December 21. The ECB change takes effect
+December 23. The [OPEC basket](opec-basket.md) was $80.12 on December 21.
+The expiring [January WTI](https://finance.yahoo.com/quote/CLF27.NYM/history/)
+settled at $81.94. Silver, copper and aluminum retain the March 2027 contracts
+used on Friday.
+
 ## December 21, 2026 noon refresh
 
 Ten Asian and European benchmarks, five Vantage AI listings and nine USD
