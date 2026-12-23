@@ -13,6 +13,36 @@ by the cutoff for each market and only completed UTC days for crypto. Keep
 each release date and weekly coverage period distinct. Historical articles
 retain their original dates.
 
+## December 23, 2026 noon refresh
+
+Ten Asian and European indices and five AI listings reflect Wednesday
+closes. North American equities, ETFs, futures, FX and the four
+[crypto assets](https://coinmarketcap.com/historical/20261222/) end December 22.
+The USD comparison charts use Tuesday’s completed FX data. The December 22
+North American closes missing from the daily feed were checked against
+Tuesday’s saved closing quotes and Wednesday’s previous-close fields. The
+heatmaps use unadjusted closes for DHR, MDT and STX. WTI rolled from
+January to February. Its 2.93% change includes the contract roll.
+
+The three North American heatmaps compare December 15 and 22. Eight others
+use December 16 and 23, including the [NSE](https://archives.nseindia.com/content/cm/BhavCopy_NSE_CM_0_0_0_20261223_F_0000.csv.zip)
+and [TWSE](https://www.twse.com.tw/rwd/en/afterTrading/MI_INDEX?date=20261223&type=ALLBUT0999&response=json)
+closing archives. Tingyi uses the December 15 close because December 16
+had no closing price. Of 1,611 tiles, 1,609 have verified returns. The
+exceptions remain 417310.KS and 2867.TW.
+
+The [ECB deposit facility rate](https://www.ecb.europa.eu/press/pr/date/2026/html/ecb.mp261217~97b834c192.en.html)
+rose to 2.75% effective December 23. The [New York Fed](https://markets.newyorkfed.org/api/rates/unsecured/effr/last/5.json)
+reported 4.14% for December 22. Both [OPEC basket tables](opec-basket.md)
+reported $81.89 per barrel. US, Canadian and Japanese yields end December 22.
+The other ten yields end December 23. South Africa uses December 15 as its
+weekly anchor because December 16 was a holiday.
+
+[Crunchbase’s December 23 report](https://news.crunchbase.com/ai/venture-funding-startups-2026-charts-data/)
+covers private funding for frontier AI labs through December 7. Its 70%
+concentration figure uses a different period and denominator from the
+first-half comparison. The weekly commentary still ends December 18.
+
 ## December 22, 2026 noon refresh
 
 The noon Vancouver cutoff includes Tuesday closes for ten Asian and European
