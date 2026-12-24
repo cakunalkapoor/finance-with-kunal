@@ -367,7 +367,7 @@ export const TICKER_NAMES: Record<string, string> = {
   "GMIN.TO": "G Mining Ventures Corp.",
   "FTT.TO": "Finning International Inc.",
   "CTC-A.TO": "Canadian Tire Corporation, Limited",
-  "BEP-UN.TO": "Brookfield Renewable Partners L.P.",
+  "BEP.TO": "Brookfield Renewable Partners Inc.",
   "DSG.TO": "The Descartes Systems Group Inc.",
   "SAP.TO": "Saputo Inc.",
   "DPM.TO": "DPM Metals Inc.",

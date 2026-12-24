@@ -13,6 +13,35 @@ by the cutoff for each market and only completed UTC days for crypto. Keep
 each release date and weekly coverage period distinct. Historical articles
 retain their original dates.
 
+## December 24, 2026 noon refresh
+
+The [US](https://www.nyse.com/trade/hours-calendars) and
+[Toronto](https://www.tsx.com/en/news/?id=1201&year=2026) exchanges closed
+at 1 p.m. Eastern on Christmas Eve. Eleven indices, all 16 ETFs and 28 AI
+stocks use Thursday closes. Frankfurt and Jakarta retained Wednesday’s
+closes. The 12 AI comparisons use the same trading calendar as the stocks.
+Currency quotes and USD conversions use December 23 as the last completed
+FX day. [Crypto](https://coinmarketcap.com/historical/20261223/) ends at
+the December 23 UTC close. The weekly brief still covers December 18.
+
+Ten heatmaps compare December 17 and 24. The DAX retains December 16–23.
+The [NSE](https://archives.nseindia.com/content/cm/BhavCopy_NSE_CM_0_0_0_20261224_F_0000.csv.zip)
+and [TWSE](https://www.twse.com.tw/rwd/en/afterTrading/MI_INDEX?date=20261224&type=ALLBUT0999&response=json)
+provided official closes. [Brookfield Renewable](https://www.sec.gov/Archives/edgar/data/1533232/000110465926140590/tm2632436d1_ex99-17.htm)
+converted one for one. The TSX return compares BEP.UN at C$50.06 with
+BEP at C$48.76. Use the former symbol for pre-December 24 anchors when
+the successor history is incomplete. Of 1,611 tiles, 1,609 have verified
+returns. The exceptions remain 417310.KS and 2867.TW.
+
+The [CME holiday schedule](https://www.cmegroup.com/tools-information/holiday-calendar/files/2026/christmas-holiday-settlement-times-2026.pdf)
+allowed eight futures closes by noon. February Brent and January natural
+gas and soybeans use BZG27, NGF27 and ZSF27 to avoid mixing contracts
+across December 23 and 24. Iron ore remains at December 23 and the
+[OPEC basket](opec-basket.md) at December 22. US, Indonesian and Japanese
+10-year yields end December 23. The other ten end December 24.
+The [New York Fed](https://markets.newyorkfed.org/api/rates/unsecured/effr/last/5.json)
+reported a 4.14% effective rate for December 23.
+
 ## December 23, 2026 noon refresh
 
 Ten Asian and European indices and five AI listings reflect Wednesday
