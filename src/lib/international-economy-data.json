@@ -1,5 +1,5 @@
 {
-  "reviewedAt": "2026-12-17",
+  "reviewedAt": "2026-12-26",
   "indicators": [
     {
       "id": "uk-gdp",
@@ -8,10 +8,10 @@
       "name": "UK Real GDP growth",
       "category": "growth",
       "unit": "% QoQ",
-      "context": "Quarterly real growth measures output momentum. It is not annualized, so compare its basis before comparing it with the US GDP headline.",
-      "value": 0.7,
+      "context": "The December 22 national accounts revised third-quarter growth from 0.7% to 0.6%. Second-quarter growth remained at 0.5%.",
+      "value": 0.6,
       "previousValue": 0.5,
-      "change": 0.2,
+      "change": 0.1,
       "direction": "up",
       "isPositiveGood": true,
       "period": "Jul 2026",
@@ -66,7 +66,7 @@
         },
         {
           "date": "2025-10",
-          "value": 0.0
+          "value": 0.1
         },
         {
           "date": "2026-01",
@@ -78,12 +78,13 @@
         },
         {
           "date": "2026-07",
-          "value": 0.7
+          "value": 0.6
         }
       ],
-      "description": "Real GDP, chain-volume measure, seasonally adjusted; quarterly growth, not annualized. Q3 2026 first quarterly estimate, released November 12; subject to revision. Source: Office for National Statistics. Reviewed 2026-12-07.",
-      "sourceUrl": "https://www.ons.gov.uk/economy/grossdomesticproductgdp/timeseries/ihyq/pn2",
-      "apiUrl": "https://www.ons.gov.uk/economy/grossdomesticproductgdp/timeseries/ihyq/pn2/data"
+      "description": "Quarterly growth in real GDP, seasonally adjusted and measured in chain-linked volumes. Source: Office for National Statistics, December 22 quarterly national accounts. Reviewed 2026-12-26.",
+      "sourceUrl": "https://www.ons.gov.uk/economy/grossdomesticproductgdp/bulletins/quarterlynationalaccounts/julytoseptember2026",
+      "apiUrl": "https://www.ons.gov.uk/economy/grossdomesticproductgdp/timeseries/ihyq/qna/data",
+      "reviewedAt": "2026-12-26"
     },
     {
       "id": "uk-cpi",
@@ -1846,13 +1847,13 @@
       "name": "Japan Unemployment rate",
       "category": "employment",
       "unit": "%",
-      "context": "The seasonally adjusted unemployment rate helps distinguish labour-market changes from recurring seasonal patterns.",
-      "value": 2.4,
+      "context": "Unemployment rose from 2.4% in October to 2.5% in November, according to the December 25 Labour Force Survey release.",
+      "value": 2.5,
       "previousValue": 2.4,
-      "change": 0.0,
-      "direction": "neutral",
+      "change": 0.1,
+      "direction": "up",
       "isPositiveGood": false,
-      "period": "Oct 2026",
+      "period": "Nov 2026",
       "timeSeries": [
         {
           "date": "2023-01",
@@ -2037,11 +2038,16 @@
         {
           "date": "2026-10",
           "value": 2.4
+        },
+        {
+          "date": "2026-11",
+          "value": 2.5
         }
       ],
-      "description": "Unemployment rate, both sexes, seasonally adjusted, monthly Labour Force Survey. This service uses the API feature of Statistics Dashboard, but the contents of this service are not guaranteed by the Statistics Bureau of Japan. Source: Statistics Bureau / Cabinet Office of Japan. Reviewed 2026-12-07.",
-      "sourceUrl": "https://dashboard.e-stat.go.jp/en/",
-      "apiUrl": "https://dashboard.e-stat.go.jp/api/1.0/Json/getData?Lang=EN&RegionalRank=2&RegionCode=00000&MetaGetFlg=Y&SectionHeaderFlg=1&IndicatorCode=0301010000020020010&Cycle=1&IsSeasonalAdjustment=2&TimeFrom=20230100"
+      "description": "Unemployment rate, both sexes, seasonally adjusted, monthly Labour Force Survey. This service uses the API feature of Statistics Dashboard, but the contents of this service are not guaranteed by the Statistics Bureau of Japan. Source: Statistics Bureau / Cabinet Office of Japan. Reviewed 2026-12-26.",
+      "sourceUrl": "https://www.stat.go.jp/data/roudou/sokuhou/tsuki/index.html",
+      "apiUrl": "https://dashboard.e-stat.go.jp/api/1.0/Json/getData?Lang=EN&RegionalRank=2&RegionCode=00000&MetaGetFlg=Y&SectionHeaderFlg=1&IndicatorCode=0301010000020020010&Cycle=1&IsSeasonalAdjustment=2&TimeFrom=20230100",
+      "reviewedAt": "2026-12-26"
     },
     {
       "id": "au-gdp",
@@ -2445,10 +2451,10 @@
       "name": "South Korea Real GDP growth",
       "category": "growth",
       "unit": "% QoQ",
-      "context": "This series measures real quarterly output growth. OECD/FRED can lag the Bank of Korea’s newest release; retain the observation date when comparing it with the manufacturing survey.",
-      "value": 0.97,
+      "context": "The revised OECD series puts third-quarter growth at 1.06%, up from 0.63% in the second quarter. Both figures measure growth from the previous quarter.",
+      "value": 1.06,
       "previousValue": 0.63,
-      "change": 0.34,
+      "change": 0.43,
       "direction": "up",
       "isPositiveGood": true,
       "period": "Jul 2026",
@@ -2515,12 +2521,13 @@
         },
         {
           "date": "2026-07",
-          "value": 0.97
+          "value": 1.06
         }
       ],
-      "description": "Real GDP, expenditure approach, seasonally adjusted quarterly growth; not annualized. OECD Main Economic Indicators, retrieved through FRED. Source: OECD Main Economic Indicators via FRED. Reviewed 2026-12-07.",
+      "description": "Real GDP, expenditure approach, seasonally adjusted quarterly growth; not annualized. OECD Main Economic Indicators, retrieved through FRED. Source: OECD Main Economic Indicators via FRED. Reviewed 2026-12-26.",
       "sourceUrl": "https://fred.stlouisfed.org/series/NAEXKP01KRQ657S",
-      "apiUrl": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=NAEXKP01KRQ657S&cosd=2022-10-01&coed=2026-12-07"
+      "apiUrl": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=NAEXKP01KRQ657S&cosd=2022-10-01&coed=2026-12-26",
+      "reviewedAt": "2026-12-26"
     },
     {
       "id": "kr-unemployment",

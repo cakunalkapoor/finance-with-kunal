@@ -202,9 +202,7 @@ def build_snapshot(source_data, as_of):
                                  'through December 2025 retains the published 2012-basket headline rates. '
                                  'The 2024-basket headline rates begin in January 2026. This is a history of '
                                  'reported headline rates, not a constant-basket reconstructed series.',
-                     sourceReferences=[dict(label='Official CPI data service', url=MCP),
-                                       dict(label='MoSPI basket revision and comparability', url=METHODOLOGY),
-                                       dict(label='Predecessor headline CPI source', url=API + '?' + urlencode(filters_for('2012', as_of)))])
+                     sourceReferences=[dict(label='MoSPI basket revision and comparability', url=METHODOLOGY)])
     return dict(reviewedAt=as_of.isoformat(), lastAttemptAt=as_of.isoformat(), sourceStatus='verified', cacheNote='',
                 indicators=[indicator], sourceData=source_data)
 

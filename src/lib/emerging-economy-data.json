@@ -1,5 +1,5 @@
 {
-  "reviewedAt": "2026-12-18",
+  "reviewedAt": "2026-12-26",
   "indicators": [
     {
       "id": "my-gdp",
@@ -1651,12 +1651,12 @@
       "flag": "🇲🇽",
       "category": "employment",
       "unit": "%",
-      "value": 3.0,
-      "previousValue": 2.8,
-      "change": 0.2,
-      "direction": "up",
+      "value": 2.8,
+      "previousValue": 3.0,
+      "change": -0.2,
+      "direction": "down",
       "isPositiveGood": false,
-      "period": "Oct 2026",
+      "period": "Nov 2026",
       "timeSeries": [
         {
           "date": "2026-08",
@@ -1669,12 +1669,16 @@
         {
           "date": "2026-10",
           "value": 3.0
+        },
+        {
+          "date": "2026-11",
+          "value": 2.8
         }
       ],
-      "context": "This is a survey-based unemployment rate. Population coverage, seasonal adjustment and reference windows can differ between countries.",
-      "sourceUrl": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/iooe/IOE2026_11.pdf",
-      "reviewedAt": "2026-11-27",
-      "description": "National unemployment rate, ENOE population aged 15+, original not seasonally adjusted series. This differs from the OECD harmonised seasonally adjusted rate. Source: INEGI. Reviewed 2026-11-27.",
+      "context": "Mexico’s unadjusted unemployment rate fell from 3.0% in October to 2.8% in November. It was 2.7% in November 2025.",
+      "sourceUrl": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/iooe/IOE2026_12.pdf",
+      "reviewedAt": "2026-12-26",
+      "description": "National unemployment rate, ENOE population aged 15+, original not seasonally adjusted series. This differs from the OECD harmonised seasonally adjusted rate. Source: INEGI. Reviewed 2026-12-26.",
       "sourceReferences": [
         {
           "label": "August 2026 national unemployment observation",
@@ -1689,9 +1693,14 @@
           "label": "October 2026 ENOE release",
           "url": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/iooe/IOE2026_11.pdf",
           "releaseDate": "2026-11-26"
+        },
+        {
+          "label": "November 2026 ENOE release",
+          "url": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/iooe/IOE2026_12.pdf",
+          "releaseDate": "2026-12-24"
         }
       ],
-      "historyNote": "Limited history · 3 verified observations from the cited releases."
+      "historyNote": "Limited history · 4 verified observations from the cited releases."
     },
     {
       "id": "cl-gdp",

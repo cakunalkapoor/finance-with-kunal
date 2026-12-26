@@ -1,5 +1,5 @@
 {
-  "reviewedAt": "2026-12-09",
+  "reviewedAt": "2026-12-26",
   "indicators": [
     {
       "id": "vn-gdp",
@@ -584,6 +584,10 @@
         {
           "date": "2026-10",
           "value": 3.0
+        },
+        {
+          "date": "2026-11",
+          "value": 2.8
         }
       ],
       "sourceReferences": [
@@ -600,11 +604,17 @@
           "label": "October 2026 ENOE release",
           "url": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/iooe/IOE2026_11.pdf",
           "releaseDate": "2026-11-26"
+        },
+        {
+          "label": "November 2026 ENOE release",
+          "url": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/iooe/IOE2026_12.pdf",
+          "releaseDate": "2026-12-24"
         }
       ],
-      "sourceUrl": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/iooe/IOE2026_11.pdf",
-      "historyNote": "Limited history · 3 verified observations from the cited releases.",
-      "reviewedAt": "2026-11-27"
+      "sourceUrl": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/iooe/IOE2026_12.pdf",
+      "historyNote": "Limited history · 4 verified observations from the cited releases.",
+      "reviewedAt": "2026-12-26",
+      "context": "Mexico’s unadjusted unemployment rate fell from 3.0% in October to 2.8% in November. It was 2.7% in November 2025."
     },
     {
       "id": "cl-gdp",

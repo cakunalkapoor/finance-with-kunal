@@ -1,11 +1,11 @@
 {
-  "reviewedAt": "2026-12-24",
+  "reviewedAt": "2026-12-26",
   "basis": "Published 52-week benchmark yield ranges, including intraday quotes; not bond-price ranges or extremes inferred from monthly charts.",
   "bonds": {
     "United States": {
       "low": 3.926,
-      "high": 5.365,
-      "asOf": "2026-12-23",
+      "high": 5.364,
+      "asOf": "2026-12-24",
       "sourceUrl": "https://www.investing.com/rates-bonds/u.s.-10-year-bond-yield"
     },
     "United Kingdom": {
@@ -33,9 +33,9 @@
       "sourceUrl": "https://www.investing.com/rates-bonds/canada-10-year-bond-yield"
     },
     "Japan": {
-      "low": 1.999,
+      "low": 2.032,
       "high": 3.122,
-      "asOf": "2026-12-23",
+      "asOf": "2026-12-24",
       "sourceUrl": "https://www.investing.com/rates-bonds/japan-10-year-bond-yield"
     },
     "South Korea": {
@@ -53,7 +53,7 @@
     "China": {
       "low": 1.48,
       "high": 1.952,
-      "asOf": "2026-12-24",
+      "asOf": "2026-12-25",
       "sourceUrl": "https://uk.investing.com/rates-bonds/china-10-year-bond-yield"
     },
     "Hong Kong": {

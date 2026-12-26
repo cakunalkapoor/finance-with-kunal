@@ -13,6 +13,51 @@ by the cutoff for each market and only completed UTC days for crypto. Keep
 each release date and weekly coverage period distinct. Historical articles
 retain their original dates.
 
+## December 26, 2026 weekend review
+
+The December 25 weekly read compares the last trading session of the week
+with December 18. The Market Brief and heatmaps keep rolling seven-day
+comparisons by instrument. This matters for the S&P 500. Its last close
+was December 24, up 1.78% from December 18 and 3.26% from December 17.
+[Tokyo and Shanghai](https://apnews.com/article/479c58d8cc02b7e8fdba1d3caa8e09d1)
+traded Friday. The Nikkei heatmap has 223 December 18–25 returns.
+The other ten maps keep their verified holiday dates. The
+[December 17](https://www.hkex.com.hk/eng/stat/smstat/dayquot/d261217e.htm)
+and [December 24](https://www.hkex.com.hk/eng/stat/smstat/dayquot/d261224e.htm)
+exchange sheets confirmed all 95 Hong Kong returns. Two tiles remain
+unquoted, 417310.KS and 2867.TW.
+
+[Crypto](https://coinmarketcap.com/historical/20261225/) ends December 25
+UTC. The FX series use completed Friday quotes, including the last hourly
+observations for missing daily bars. DXY and iron ore end December 24.
+The AI chart covers December 18–25, carrying the last converted close
+forward on exchange holidays. The stock table keeps returns relative to
+each stock’s own trading date. The [OPEC basket](opec-basket.md) ends
+December 22 at $81.89. Both secondary tables end there and the official
+feed returned HTTP 403. The effective federal funds rate remains dated
+December 23. The [Treasury](https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_yield_curve&field_tdr_date_value_month=202612)
+and [Bank of Canada](https://www.bankofcanada.ca/rates/interest-rates/canadian-bonds/)
+curves end December 24. The Treasury par yield and the Markets benchmark
+are separate series.
+
+The [US third estimate](https://www.bea.gov/index.php/news/2026/gdp-third-estimate-industries-corporate-profits-state-gdp-and-state-personal-income-3rd)
+confirmed 4.3% annualized Q3 growth. Initial claims were unchanged at
+181,000 for December 19. [Canadian GDP](https://www150.statcan.gc.ca/n1/daily-quotidien/261223/dq261223a-eng.htm)
+grew 0.20% in October after a revised 0.27% decline.
+[UK quarterly national accounts](https://www.ons.gov.uk/economy/grossdomesticproductgdp/timeseries/ihyq/qna)
+supersede the preliminary PN2 release. [Korean GDP](https://fred.stlouisfed.org/series/NAEXKP01KRQ657S)
+grew 1.06% quarter over quarter. November unemployment reached 2.5% in
+[Japan](https://www.stat.go.jp/data/roudou/sokuhou/tsuki/index.html) and
+2.8% in [Mexico](https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/iooe/IOE2026_12.pdf).
+Mexico has only four sourced readings and remains outside the three-year
+display window. All nine PMIs retain their verified periods. The four US
+and India readings are December flash estimates.
+
+[Crunchbase](https://news.crunchbase.com/ai/venture-funding-startups-2026-charts-data/)
+reports a 56–92% monthly AI share of global venture funding through November.
+The Census adoption survey retains its December 17 release and Challenger
+job cuts retain their November period.
+
 ## December 24, 2026 noon refresh
 
 The [US](https://www.nyse.com/trade/hours-calendars) and

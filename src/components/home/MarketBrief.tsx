@@ -144,7 +144,7 @@ export default function MarketBrief() {
             <h2 id="market-brief-title" className="mt-2 text-4xl leading-none font-semibold tracking-[-0.055em] text-text-primary sm:text-6xl">Market brief</h2>
           </div>
           <div className="text-text-secondary sm:text-right">
-            <p className="text-[11px] font-bold tracking-wide uppercase">Snapshot updated</p>
+            <p className="text-[11px] font-bold tracking-wide uppercase">Latest close</p>
             <p className="mt-0.5 text-base font-bold text-text-primary sm:text-lg" style={{ fontFamily: FONT_MONO }}>{DATA_UPDATED_AT}</p>
           </div>
         </header>
@@ -152,7 +152,7 @@ export default function MarketBrief() {
           {groups.map(group => <BriefPanel key={group.title} {...group} />)}
         </div>
         <footer className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 border-t border-space-border bg-space-black px-4 py-3 text-[11px] text-text-secondary sm:px-7 sm:text-xs">
-          <p>Yahoo Finance and sovereign yield feeds · Bond moves in basis points</p>
+          <p>Each 1W move compares the dated close with the close on or before seven days earlier. Bond moves are in basis points.</p>
           <p className="font-bold text-text-primary" style={{ fontFamily: FONT_MONO }}>{new URL(SITE_URL).hostname}</p>
         </footer>
       </div>
