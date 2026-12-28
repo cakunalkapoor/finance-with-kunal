@@ -13,6 +13,36 @@ by the cutoff for each market and only completed UTC days for crypto. Keep
 each release date and weekly coverage period distinct. Historical articles
 retain their original dates.
 
+## December 28, 2026 noon refresh
+
+Nine equity indices, seven heatmaps and five non-US AI stocks use Monday
+closes. [Toronto](https://www.tsx.com/en/news?id=1201&month=12&year=2026)
+and [London](https://www.londonstockexchange.com/en/resources/markets-products/business-days)
+observed Boxing Day. US markets were still open. Their previous closes,
+all 16 ETFs and the nine futures remain dated December 24. The comparison
+chart spans December 21–28. It carries closed markets forward and uses
+Friday’s completed FX quotes for Monday’s foreign listings. The four
+[crypto series](https://coinmarketcap.com/historical/20261227/) end
+December 27 UTC. The weekly read still covers the week ending December 25.
+
+The seven new heatmaps compare December 21 and 28 closes. Sources include
+[HKEX](https://www.hkex.com.hk/eng/stat/smstat/dayquot/d261228e.htm),
+[NSE](https://archives.nseindia.com/content/cm/BhavCopy_NSE_CM_0_0_0_20261228_F_0000.csv.zip)
+and [TWSE](https://www.twse.com.tw/rwd/en/afterTrading/MI_INDEX?date=20261228&type=ALLBUT0999&response=json).
+Tokyo and Seoul use closing quotes in place of incomplete hourly bars.
+Naver supplied the dated unchanged prices for 020560 and 348950.
+The archive covers 1,609 of 1,611 constituents. The two remaining gaps
+are 417310.KS and 2867.TW.
+
+Nine sovereign yields end December 28 and Japan’s ends December 25.
+The [New York Fed](https://markets.newyorkfed.org/api/rates/unsecured/effr/last/5.json)
+reported 4.14% for December 24. [CountryEconomy](https://countryeconomy.com/raw-materials/opec)
+reported the [OPEC basket](opec-basket.md) at $81.38 on December 23 and
+$79.19 on December 24. OilMonster ended December 22 and the official
+feed returned HTTP 403. The December 10 discrepancy remains unresolved.
+[SK hynix](https://news.skhynix.com/en/mass-production-hbm4e/) announced
+mass production of its eight-layer 32 GB HBM4E stack on December 27.
+
 ## December 26, 2026 weekend review
 
 The December 25 weekly read compares the last trading session of the week
