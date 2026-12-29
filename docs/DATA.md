@@ -13,6 +13,33 @@ by the cutoff for each market and only completed UTC days for crypto. Keep
 each release date and weekly coverage period distinct. Historical articles
 retain their original dates.
 
+## December 29, 2026 noon refresh
+
+Ten equity indices and five non-US AI listings use December 29 closes.
+The US indices, four US ETFs, 23 US-listed AI stocks, futures, FX and
+[crypto](https://coinmarketcap.com/historical/20261228/) end December 28.
+January natural gas fell from $3.444 to $2.987 on the same contract.
+[Toronto](https://www.tsx.com/en/news?id=1201&month=12&year=2026)
+was closed Monday, so the TSX and Canadian ETFs retain December 24 prices.
+The AI comparison spans December 22–29. Both final dates use Monday’s
+completed FX quotes. The weekly brief still covers the week ended December 25.
+
+Eight heatmaps compare December 22 and 29, including data from
+[HKEX](https://www.hkex.com.hk/eng/stat/smstat/dayquot/d261229e.htm),
+[NSE](https://archives.nseindia.com/content/cm/BhavCopy_NSE_CM_0_0_0_20261229_F_0000.csv.zip)
+and [TWSE](https://www.twse.com.tw/rwd/en/afterTrading/MI_INDEX?date=20261229&type=ALLBUT0999&response=json).
+US heatmaps compare December 21 and 28. Toronto retains its December 24
+snapshot. Of 1,611 constituents, 1,609 have returns. Both 417310.KS and
+2867.TW remain unavailable.
+
+Ten sovereign yields end December 29. The historical tables for Germany,
+South Korea and China revised December 28 closes. Canada and Japan retain
+December 24 and 25 respectively. The US 10-year yield closed at 5.036%
+on December 28. The December 29 published 52-week range has both extremes
+outside Tuesday’s session range. The [New York Fed](https://markets.newyorkfed.org/api/rates/unsecured/effr/last/5.json)
+reported 4.14% for December 28. Two public tables confirmed that day’s
+[OPEC basket](opec-basket.md) at $79.77. The December 10 discrepancy remains open.
+
 ## December 28, 2026 noon refresh
 
 Nine equity indices, seven heatmaps and five non-US AI stocks use Monday

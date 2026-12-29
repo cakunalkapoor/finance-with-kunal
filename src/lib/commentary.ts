@@ -5,7 +5,7 @@ export const COMMENTARY_REVIEWED_AT = "Dec 26, 2026";
 
 /** Interpretation of the sourced observations shown beside each economic chart. */
 export const ECONOMIC_CONTEXT: Record<string, string> = {
-  "opec-basket": "CountryEconomy reported $79.19 a barrel on December 24, down $2.19 from December 23. The December chart point reflects the latest verified daily assessment.",
+  "opec-basket": "The OPEC basket rose $0.58 from December 24 to $79.77 a barrel on December 28. The December chart point reflects the latest verified daily assessment.",
   "us-gdp": "The December 23 third estimate confirmed annualized growth of 4.3% in Q3. Investment, consumer spending and government spending all contributed to the increase.",
   "ea-gdp": "Eurostat’s December 7 estimate put Q3 growth at 0.4% quarter over quarter and revised Q2 growth to 0.7%.",
   "china-gdp": "Q3 annual growth strengthened modestly. The November manufacturing survey stayed below 50 and covers a more recent period than the GDP report.",
