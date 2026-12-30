@@ -13,6 +13,37 @@ by the cutoff for each market and only completed UTC days for crypto. Keep
 each release date and weekly coverage period distinct. Historical articles
 retain their original dates.
 
+## December 30, 2026 noon refresh
+
+Ten equity indices and five non-US AI stocks use Wednesday closes.
+The US and Canadian indices, 16 ETFs, nine futures, FX and 23 US-listed
+AI stocks end December 29. The [TSX historical table](https://www.investing.com/indices/s-p-tsx-composite-historical-data)
+reports 35,533.16. Silver, copper and aluminum use March 2027 contracts
+and January natural gas ends at $3.08. The four [crypto series](https://coinmarketcap.com/historical/20261229/)
+end December 29 UTC. The December 23–30 AI comparisons use Tuesday’s
+completed FX rates for Wednesday’s foreign closes. The weekly brief ends
+December 25. The headlines include [Nikkei’s closing summary](https://indexes.nikkei.co.jp/en/nkave/archives/summary?dt=20261230&idx=nk225)
+and [Google’s December 29 disclosure](https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/).
+
+North American heatmaps compare December 22 and 29. Brookfield Renewable
+uses BEP.UN at C$52.23 and BEP at C$53.50 across its one-for-one conversion.
+The other eight compare December 23 and 30 using closing quotes and
+[HKEX](https://www.hkex.com.hk/eng/stat/smstat/dayquot/d261230e.htm),
+[NSE](https://archives.nseindia.com/content/cm/BhavCopy_NSE_CM_0_0_0_20261230_F_0000.csv.zip)
+and [TWSE](https://www.twse.com.tw/rwd/en/afterTrading/MI_INDEX?date=20261230&type=ALLBUT0999&response=json).
+For six Korean stocks where Naver differed, the [Korea Economic Daily](https://markets.hankyung.com/indices/kospi)
+closing tables agreed with the 15:30 Seoul quotes. Naver supplied the unchanged
+prices for 020560 and 348950. Only 417310.KS and 2867.TW lack returns.
+
+Ten yields end December 30. The UK, German, South Korean and Chinese
+tables revised their December 29 observations. The US and Canadian yields
+end December 29, with Canada cross-checked against the [Bank of Canada](https://www.bankofcanada.ca/valet/observations/BD.CDN.10YR.DQ.YLD/json?recent=10).
+[Japan’s Ministry of Finance](https://www.mof.go.jp/english/policy/jgbs/reference/interest_rate/jgbcme.csv)
+ends December 25. The [New York Fed](https://markets.newyorkfed.org/api/rates/unsecured/effr/last/5.json)
+reported 4.14% for December 29. CountryEconomy reported the [OPEC basket](opec-basket.md)
+at $79.75 for that date. OilMonster ended December 28 and the official feed
+returned HTTP 403. The December 10 discrepancy remains unresolved.
+
 ## December 29, 2026 noon refresh
 
 Ten equity indices and five non-US AI listings use December 29 closes.

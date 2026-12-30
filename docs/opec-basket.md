@@ -23,6 +23,7 @@ The December 10 and 11 reviews added four daily assessments from [CountryEconomy
 | December 23, 2026 | $81.38 | CountryEconomy |
 | December 24, 2026 | $79.19 | CountryEconomy |
 | December 28, 2026 | $79.77 | CountryEconomy and OilMonster |
+| December 29, 2026 | $79.75 | CountryEconomy |
 
 CountryEconomy matches the owner-supplied export on December 2 ($87.20), December 3 ($85.79) and December 4 ($82.94). OilMonster also matches December 3 and 4 in its public table. Both public tables show $84.13 on December 1. The archive retains the $84.15 observation from the owner-supplied OPEC export pending direct verification from OPEC.
 
