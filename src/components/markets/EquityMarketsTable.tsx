@@ -132,7 +132,10 @@ export default function EquityMarketsTable() {
                   }}
                 >
                   {chartView === "1W" && !sharedWeek
-                    ? "7 days to each quote date" : windowLabel(chartView, 156, headerDays)}
+                    ? "7 days to each quote date"
+                    : chartView === "YTD" && !sharedWeek
+                      ? "Year to each quote date"
+                      : windowLabel(chartView, 156, headerDays)}
                 </div>
               </th>
             </tr>
@@ -200,7 +203,7 @@ export default function EquityMarketsTable() {
                   {/* Chart */}
                   <td className="px-4 py-3">
                     {(() => {
-                      const slice = seriesFor(chartView, idx.sparkline, idx.daily);
+                      const slice = seriesFor(chartView, idx.sparkline, idx.daily, idx.dailyDates);
                       return (
                         <TrendSparkline
                           values={slice}

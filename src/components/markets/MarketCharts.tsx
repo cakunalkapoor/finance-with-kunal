@@ -83,7 +83,7 @@ export function MarketTrend({
 type Benchmark = Pick<IndexQuote, "symbol" | "name" | "sparkline" | "daily" | "dailyDates"> & { label: string };
 
 function comparison(benchmarks: Benchmark[], range: ChartView) {
-  const series = benchmarks.map((index) => seriesFor(range, index.sparkline, index.daily));
+  const series = benchmarks.map((index) => seriesFor(range, index.sparkline, index.daily, index.dailyDates));
   if (!series.length) return { labels: [], x: [], series: [] };
   if (range === "1W") {
     const dates = (benchmarks[0].dailyDates ?? []).filter((date) =>
@@ -99,7 +99,7 @@ function comparison(benchmarks: Benchmark[], range: ChartView) {
 
   const length = Math.min(...series.map((values) => values.length));
   return {
-    labels: labelsFor(range, length),
+    labels: labelsFor(range, length, benchmarks[0].dailyDates),
     x: Array.from({ length }, (_, i) => i / Math.max(1, length - 1)),
     series: series.map((values) => values.slice(values.length - length)),
   };

@@ -12,6 +12,7 @@ import {
 } from "@/lib/ai-data";
 import { useTheme, CHART_COLORS, withAlpha } from "@/lib/use-theme";
 import {
+  dailyWindowStart,
   labelsFor,
   seriesFor,
   viewsFor,
@@ -117,11 +118,8 @@ export default function AIMarketImpact() {
   const theme = useTheme();
   const c = CHART_COLORS[theme];
 
-  /* The footnote states the rebalancing cadence, and the 1W window genuinely
-     changes it: the basket is chained off the same points the chart draws, so
-     on that rung it rebalances daily rather than weekly. Saying "weekly" there
-     would misdescribe the number printed beside it. */
-  const cadence = view === "1W" ? "daily" : "weekly";
+  // The basket rebalances at the frequency of the points on screen.
+  const cadence = dailyWindowStart(view, AI_DAILY_DATES) >= 0 ? "daily" : "weekly";
 
   const {
     basket,
@@ -133,13 +131,13 @@ export default function AIMarketImpact() {
     buyAndHold,
     sameUniverseRebalanced,
   } = useMemo(() => {
-    const windows = AI_STOCKS.map((s) => seriesFor(view, s.sparkline, s.daily));
+    const windows = AI_STOCKS.map((s) => seriesFor(view, s.sparkline, s.daily, AI_DAILY_DATES));
     const length = Math.min(...windows.map((s) => s.length));
     const basketSeries = chainedEqualWeight(windows);
 
     const indexSeries = AI_INDEX_SERIES.map((idx) => ({
       ...idx,
-      rebased: rebase(seriesFor(view, idx.series, idx.daily)).slice(-length),
+      rebased: rebase(seriesFor(view, idx.series, idx.daily, AI_DAILY_DATES)).slice(-length),
     }));
 
     /* Dispersion is computed only over names that traded for the WHOLE window.

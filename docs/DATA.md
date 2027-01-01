@@ -13,6 +13,43 @@ by the cutoff for each market and only completed UTC days for crypto. Keep
 each release date and weekly coverage period distinct. Historical articles
 retain their original dates.
 
+## January 1, 2027 noon refresh
+
+The [NSE closing file](https://archives.nseindia.com/content/indices/ind_close_all_01012027.csv)
+shows the Nifty 50 at 25,275.50, down 0.14% for the day and year.
+The [S&P 500](https://apnews.com/article/5100e06c7dfd3bae4fc2b18021c0b273)
+finished December 31 at 7,265.61, up 6.14% for 2026. Tokyo, Seoul, Jakarta
+and Frankfurt retain December 30 index closes. Other equity indices and all
+16 ETFs end December 31. Each YTD chart follows its quote year and uses
+the prior year's final session while that close is on the daily grid.
+The weekly brief still covers the week ending December 25.
+
+Seven heatmaps compare December 24 and 31. India compares December 24
+with January 1 because December 25 was a holiday. Sources include
+[HKEX](https://www.hkex.com.hk/eng/stat/smstat/dayquot/d261231e.htm),
+[NSE](https://archives.nseindia.com/content/cm/BhavCopy_NSE_CM_0_0_0_20270101_F_0000.csv.zip)
+and [TWSE](https://www.twse.com.tw/rwd/en/afterTrading/MI_INDEX?date=20261231&type=ALLBUT0999&response=json).
+Tokyo, Seoul and Frankfurt retain December 30 returns. Only 417310.KS
+and 2867.TW are missing. The 25.77% fall in HR.UN measures price change
+and excludes the [special distribution](https://www.hr-reit.com/wp-content/uploads/2026/12/Final-NCIB-Dec-2026-Regular-and-Special-Distribution-News-Release.pdf).
+
+The AI daily grid spans December 24–January 1. Three Japanese and Korean
+stocks use December 30 closing FX, while 25 listings end December 31.
+India's January 1 comparison uses the last completed FX session. All four
+[crypto series](https://coinmarketcap.com/historical/20261231/) end December 31 UTC.
+[March Brent](https://finance.yahoo.com/quote/BZH27.NYM/history/) rose
+from $84.32 to $90.33. The rolling week includes the change from February
+to March Brent and from January to February natural gas. Silver, copper
+and aluminum retain their March contracts.
+
+The Indian 10-year yield ends January 1. Eight yields including the US and
+Canada end December 31. Germany, Indonesia and Korea retain December 30
+because the December 31 rows showed no trading range. Japan’s [official file](https://www.mof.go.jp/english/policy/jgbs/reference/interest_rate/jgbcme.csv)
+ends December 25. The [New York Fed](https://markets.newyorkfed.org/api/rates/unsecured/effr/last/5.json)
+reported 4.14% for December 30. The [OPEC basket](opec-basket.md) remains
+at $79.75 on December 29. The official feed returned HTTP 403 and the public
+tables provided no later assessment.
+
 ## December 30, 2026 noon refresh
 
 Ten equity indices and five non-US AI stocks use Wednesday closes.

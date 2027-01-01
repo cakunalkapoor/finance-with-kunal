@@ -138,7 +138,7 @@ export default function AssetTable({
             {controls.matches.map((row, i) => {
               const format = (value: number) => formatTooltip(value, row);
               const dated = row.datedHistory ? filterByHorizon(row.datedHistory, chartView) : undefined;
-              const slice = dated ? dated.map((point) => point.value) : seriesFor(chartView, row.sparkline, row.daily);
+              const slice = dated ? dated.map((point) => point.value) : seriesFor(chartView, row.sparkline, row.daily, row.dailyDates);
               return (
                 <tr
                   key={row.key} id={marketRowId(section, row.key)} tabIndex={-1}

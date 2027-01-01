@@ -218,7 +218,7 @@ export default function ETFTable() {
 
                     <td className="px-4 py-3">
                       {(() => {
-                        const slice = seriesFor(chartView, etf.sparkline, etf.daily);
+                        const slice = seriesFor(chartView, etf.sparkline, etf.daily, etf.dailyDates);
                         return (
                           <TrendSparkline
                             values={slice}

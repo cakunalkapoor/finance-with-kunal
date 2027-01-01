@@ -168,12 +168,8 @@ export const AI_STOCKS_ASOF = ${JSON.stringify(asOf)};
  *  chart-window.ts counts weeks back from the last point. */
 export const AI_SERIES_POINTS = ${rows[0].sparkline.length};
 
-/** Sessions behind the 1W window, shared by all 40 series.
- *
- *  Stored once rather than repeated on every row: the daily grid is built from
- *  one reference (the S&P 500) and every series is aligned to it, so point \`i\`
- *  is the same session everywhere. Real dates, because the weekly labels are
- *  derived by counting weeks back and would put all six on one month. */
+/** Shared dates for AI stocks and comparison indices. Closed markets carry
+ *  forward the last available USD close on each date. */
 export const AI_DAILY_DATES: string[] = ${JSON.stringify(dailyDates)};
 ${END}`;
 

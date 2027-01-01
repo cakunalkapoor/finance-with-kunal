@@ -60,10 +60,10 @@ function lastPointDate(asOf?: string): Date {
 /** Weeks from Jan 1 of the current data year to the last point. Computed rather
  *  than hard-coded: a fixed constant is only right for one month of the year,
  *  and made "YTD" start in February by August. */
-function ytdWeeks(): number {
-  const last = lastPointDate();
+function ytdWeeks(asOf?: string): number {
+  const last = lastPointDate(asOf);
   const jan1 = new Date(Date.UTC(last.getUTCFullYear(), 0, 1));
-  return Math.max(2, Math.round((last.getTime() - jan1.getTime()) / WEEK_MS) + 1);
+  return Math.max(2, Math.floor((last.getTime() - jan1.getTime()) / WEEK_MS) + 1);
 }
 
 /**
@@ -77,13 +77,13 @@ function ytdWeeks(): number {
  * 36 × 4.345 = 156, which is already all of them. This is what lets /ai keep
  * five years of history while showing the same 3Y window as everywhere else.
  */
-export function sliceLength(view: ChartView, total: number): number {
+export function sliceLength(view: ChartView, total: number, asOf?: string): number {
   // 1W is counted in sessions, not weeks. Left to the line below it would ask
   // for round(0.25 × 4.345) = 1 week, get floored to the 2-point minimum, and
   // quietly draw two WEEKLY points under a "1W" label — a fortnight, mislabelled.
   if (view === "1W") return Math.min(total, DAILY_POINTS);
   const weeks =
-    view === "YTD" ? ytdWeeks() : Math.round(FIXED_MONTHS[view] * 4.345);
+    view === "YTD" ? ytdWeeks(asOf) : Math.round(FIXED_MONTHS[view] * 4.345);
   return Math.min(total, Math.max(2, weeks));
 }
 
@@ -111,11 +111,8 @@ export function pointLabel(i: number, length: number, asOf?: string): string {
 }
 
 /* ── The 1W window ──────────────────────────────────────────────────────────
-   1W is the only rung that reads a DIFFERENT series. Every other view slices
-   the weekly sparkline; 1W reads `daily` — six real sessions carrying their
-   own real dates. The three helpers below are what lets a table stay ignorant
-   of that split: ask for the views, the values and the labels, and the right
-   series comes back either way. */
+   1W uses dated daily prices. YTD uses the same daily grid while it still
+   contains the previous year’s final close. Longer windows use weekly data. */
 
 const DAY_MONTH = new Intl.DateTimeFormat("en-US", {
   month: "short",
@@ -154,28 +151,39 @@ export function viewsFor(
   return ok ? CHART_VIEWS : CHART_VIEWS.filter((v) => v !== "1W");
 }
 
-/** The values a view draws: the daily series for 1W, a slice of the weekly one
- *  otherwise. Generic so it also handles /ai's nullable series. */
+/** During the first trading week the daily grid contains the exact prior
+ *  year-end close. A weekly approximation would start a week too early. */
+export function dailyWindowStart(view: ChartView, dates?: readonly string[] | null): number {
+  if (view === "1W") return 0;
+  if (view !== "YTD" || !dates?.length) return -1;
+  const year = dates[dates.length - 1].slice(0, 4);
+  for (let i = dates.length - 2; i >= 0; i--) {
+    if (dates[i].slice(0, 4) !== year) return i;
+  }
+  return -1;
+}
+
 export function seriesFor<T>(
   view: ChartView,
   weekly: T[],
-  daily?: readonly T[] | null
+  daily?: readonly T[] | null,
+  dailyDates?: readonly string[] | null,
 ): T[] {
-  if (view === "1W") return daily ? [...daily] : [];
-  return sliceFor(view, weekly);
+  const start = dailyWindowStart(view, dailyDates);
+  if (start >= 0) return daily?.slice(start) ?? [];
+  return weekly.slice(-sliceLength(view, weekly.length, dailyDates?.at(-1)));
 }
 
-/** Point labels to match. 1W uses the series' own dates: `pointLabel` counts
- *  WEEKS back from the last refresh, which would stamp all six sessions with
- *  the same month and put them on the wrong days besides. */
 export function labelsFor(
   view: ChartView,
   length: number,
   dailyDates?: readonly string[] | null,
   asOf?: string,
 ): string[] {
-  if (view === "1W") return (dailyDates ?? []).map((d) => dayLabel(d));
-  return Array.from({ length }, (_, i) => pointLabel(i, length, asOf));
+  const start = dailyWindowStart(view, dailyDates);
+  if (start >= 0) return (dailyDates ?? []).slice(start).map((d) => dayLabel(d));
+  const end = asOf ?? dailyDates?.at(-1);
+  return Array.from({ length }, (_, i) => pointLabel(i, length, end));
 }
 
 /* ── Monthly series (bond yield trends) ────────────────────────────────────
@@ -209,17 +217,16 @@ export function windowLabel(
   total = 156,
   dailyDates?: readonly string[] | null
 ): string {
-  // 1W spans real sessions, so it is the one window that can be stated to the
-  // day. Everything below it counts weeks back from the refresh date and is
-  // deliberately only month-accurate — see the note at the top of this file.
-  if (view === "1W") {
+  const first = dailyWindowStart(view, dailyDates);
+  if (first >= 0) {
     const days = dailyDates ?? [];
     if (days.length < 2) return "";
-    return `${dayLabel(days[0])} – ${dayLabel(days[days.length - 1], true)}`;
+    return `${dayLabel(days[first])} – ${dayLabel(days[days.length - 1], true)}`;
   }
-  const length = sliceLength(view, total);
-  const start = pointDate(0, length);
-  const end = pointDate(length - 1, length);
+  const asOf = dailyDates?.at(-1);
+  const length = sliceLength(view, total, asOf);
+  const start = pointDate(0, length, asOf);
+  const end = pointDate(length - 1, length, asOf);
 
   if (start.getUTCFullYear() === end.getUTCFullYear()) {
     const startMonth = new Intl.DateTimeFormat("en-US", {

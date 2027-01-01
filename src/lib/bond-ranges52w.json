@@ -1,23 +1,23 @@
 {
-  "reviewedAt": "2026-12-30",
+  "reviewedAt": "2027-01-01",
   "basis": "Published 52-week benchmark yield ranges, including intraday quotes; not bond-price ranges or extremes inferred from monthly charts.",
   "bonds": {
     "United States": {
       "low": 3.926,
       "high": 5.365,
-      "asOf": "2026-12-29",
+      "asOf": "2026-12-31",
       "sourceUrl": "https://www.investing.com/rates-bonds/u.s.-10-year-bond-yield"
     },
     "United Kingdom": {
       "low": 4.233,
       "high": 5.5267,
-      "asOf": "2026-12-30",
+      "asOf": "2026-12-31",
       "sourceUrl": "https://www.investing.com/rates-bonds/uk-10-year-bond-yield"
     },
     "India": {
-      "low": 6.569,
+      "low": 6.578,
       "high": 7.498,
-      "asOf": "2026-12-30",
+      "asOf": "2027-01-01",
       "sourceUrl": "https://au.investing.com/rates-bonds/india-10-year-bond-yield"
     },
     "Germany": {
@@ -29,7 +29,7 @@
     "Canada": {
       "low": 3.128,
       "high": 4.042,
-      "asOf": "2026-12-29",
+      "asOf": "2026-12-31",
       "sourceUrl": "https://www.investing.com/rates-bonds/canada-10-year-bond-yield"
     },
     "Japan": {
@@ -47,19 +47,19 @@
     "South Africa": {
       "low": 7.725,
       "high": 9.435,
-      "asOf": "2026-12-30",
+      "asOf": "2026-12-31",
       "sourceUrl": "https://uk.investing.com/rates-bonds/south-africa-10-year-bond-yield"
     },
     "China": {
       "low": 1.48,
       "high": 1.952,
-      "asOf": "2026-12-30",
+      "asOf": "2026-12-31",
       "sourceUrl": "https://uk.investing.com/rates-bonds/china-10-year-bond-yield"
     },
     "Hong Kong": {
       "low": 2.761,
-      "high": 4.219,
-      "asOf": "2026-12-30",
+      "high": 4.246,
+      "asOf": "2026-12-31",
       "sourceUrl": "https://www.investing.com/rates-bonds/hong-kong-10-year-bond-yield"
     },
     "Indonesia": {
@@ -71,13 +71,13 @@
     "France": {
       "low": 3.217,
       "high": 5.141,
-      "asOf": "2026-12-30",
+      "asOf": "2026-12-31",
       "sourceUrl": "https://www.investing.com/rates-bonds/france-10-year-bond-yield"
     },
     "Taiwan": {
-      "low": 1.39,
+      "low": 1.4,
       "high": 3.02,
-      "asOf": "2026-12-30",
+      "asOf": "2026-12-31",
       "sourceUrl": "https://www.investing.com/rates-bonds/taiwan-10-year-bond-yield"
     }
   }

@@ -12,7 +12,6 @@ import { yahooSymbolUrl } from "@/lib/external-links";
 import { formatChange, getChangeColor, FONT_MONO } from "@/lib/utils";
 import {
   labelsFor,
-  pointLabel,
   seriesFor,
   viewsFor,
   windowLabel,
@@ -60,6 +59,11 @@ const GROUPS: { layer: AIStockLayer; label: string; blurb: string }[] = [
 ];
 
 const COLUMN_COUNT = 4;
+
+// The comparison grid can include an index session after all stock markets closed.
+function stockDates(view: ChartView, asOf = AI_STOCKS_ASOF) {
+  return view === "1W" ? AI_DAILY_DATES : AI_DAILY_DATES.filter(date => date <= asOf);
+}
 
 export default function AIStockTable() {
   const [chartView, setChartView] = useState<ChartView>("YTD");
@@ -117,7 +121,7 @@ export default function AIStockTable() {
                     textTransform: "none",
                   }}
                 >
-                  {windowLabel(chartView, AI_SERIES_POINTS, AI_DAILY_DATES)}
+                  {windowLabel(chartView, AI_SERIES_POINTS, stockDates(chartView))}
                 </div>
               </th>
             </tr>
@@ -157,25 +161,15 @@ export default function AIStockTable() {
                   /* Drop the leading nulls of a listing younger than the window
                      (Arm, GE Vernova, Constellation). Nulls only ever lead, so
                      what's left is contiguous. */
-                  const raw = seriesFor(chartView, stock.sparkline, stock.daily);
+                  const dates = stockDates(chartView, stock.asOf);
+                  const raw = seriesFor(chartView, stock.sparkline, stock.daily?.slice(0, dates.length), dates);
                   const kept = raw
                     .map((v, j) => j)
                     .filter((j) => raw[j] !== null);
                   const slice = kept.map((j) => raw[j] as number);
                   if (slice.length < 2) return null;
-                  /* Two label rules, because the two series carry time
-                     differently. The weekly labels are DERIVED by counting back
-                     from the last close, so they take the SHORTER length — that
-                     is what makes an Arm sparkline read as starting at its IPO
-                     rather than five years ago. The 1W labels are REAL dates off
-                     the shared grid, so they are indexed by original position
-                     instead: renumbering them would slide each point onto the
-                     wrong day. */
-                  const allLabels = labelsFor(chartView, raw.length, AI_DAILY_DATES);
-                  const sliceLabels =
-                    chartView === "1W"
-                      ? kept.map((j) => allLabels[j])
-                      : slice.map((_, j) => pointLabel(j, slice.length));
+                  const allLabels = labelsFor(chartView, raw.length, dates);
+                  const sliceLabels = kept.map((j) => allLabels[j]);
                   return (
                     <tr
                       key={stock.symbol}
@@ -261,7 +255,7 @@ export default function AIStockTable() {
                         <TrendSparkline
                           values={slice}
                           labels={sliceLabels}
-                          ariaLabel={`${stock.ticker} price, ${windowLabel(chartView, AI_SERIES_POINTS, AI_DAILY_DATES)}`}
+                          ariaLabel={`${stock.ticker} price, ${windowLabel(chartView, AI_SERIES_POINTS, dates)}`}
                         />
                       </td>
                     </tr>
